@@ -30,8 +30,8 @@ const Contact = () => {
   }
 
   return (
-    <div className="bg-gray-50 grid grid-cols-1 lg:grid-cols-[1fr_300px] p-4">
-      <div className="max-w-2xl mx-auto my-6 px-4 sm:px-6 lg:px-8 py-8 border border-gray-300 rounded-lg">
+    <div className="bg-gray-50 grid grid-cols-1 lg:grid-cols-[1fr_400px] p-4">
+      <div className="max-w-2xl mx-auto my-6 sm:px-6 lg:px-8 py-8 border border-gray-300 rounded-lg">
         {/* Header */}
         <div className="mb-12">
           <h1 className="text-5xl font-black text-ayBlue mb-4">Contact Us</h1>
@@ -117,7 +117,7 @@ const Contact = () => {
         </div>
       </div>
       {/* Contact Information */}
-          <div className="space-y-12 justify-center my-6 place-items-center max-sm:grid max-sm:grid-cols-2">
+          <div className="justify-center my-6 place-items-center max-sm:grid max-sm:grid-cols-2">
             {/* // Visit Us */}
             <div>
               <h2 className="text-3xl font-black text-ayBlue mb-6">Visit Us</h2>
