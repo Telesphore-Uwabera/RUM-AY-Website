@@ -90,7 +90,7 @@ const Events = () => {
           month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
           dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
         },
-        location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
+        location: event.location?.city || event.location?.address || 'TBA',
         tags: event.tags || [],
         description: event.description,
         buttonColor: "bg-green-600"
@@ -108,7 +108,7 @@ const Events = () => {
           month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
           dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
         },
-        location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
+        location: event.location?.city || event.location?.address || 'TBA',
         tags: event.tags || [],
         description: event.description,
         buttonColor: "bg-blue-600"
@@ -126,7 +126,7 @@ const Events = () => {
           month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
           dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
         },
-        location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
+        location: event.location?.city || event.location?.address || 'TBA',
         tags: event.tags || [],
         description: event.description,
         buttonColor: "bg-gray-600"

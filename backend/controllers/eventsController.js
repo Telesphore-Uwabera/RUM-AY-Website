@@ -2,8 +2,6 @@ import Event from '../models/Event.js';
 import { v2 as cloudinary } from 'cloudinary';
 import multer from 'multer';
 import dotenv from 'dotenv';
-import { notifyAdmins } from '../config/mailer.js';
-import { createNotification } from './notificationsController.js';
 
 // Load environment variables
 dotenv.config();
@@ -261,31 +259,6 @@ export const createEvent = async (req, res) => {
       message: 'Event created successfully',
       data: event
     });
-
-    // Email notify admin
-    try {
-      await notifyAdmins(
-        `New Event: ${event.title}`,
-        `<h2>New Event Created</h2>
-         <p><strong>Title:</strong> ${event.title}</p>
-         <p><strong>Dates:</strong> ${event.startDate} - ${event.endDate}</p>`
-      );
-    } catch (e) {
-      console.error('Failed to send event notification email:', e.message);
-    }
-
-    // In-app notification
-    try {
-      await createNotification({
-        title: 'Event Created',
-        message: `"${event.title}" event was created`,
-        type: 'info',
-        category: 'events',
-        priority: 'normal'
-      });
-    } catch (e) {
-      console.error('Failed to create event notification:', e.message);
-    }
   } catch (error) {
     console.error('Create event error:', error);
     res.status(500).json({

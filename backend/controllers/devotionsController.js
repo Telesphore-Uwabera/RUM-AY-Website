@@ -2,8 +2,6 @@ import Devotion from '../models/Devotion.js';
 import { v2 as cloudinary } from 'cloudinary';
 import multer from 'multer';
 import dotenv from 'dotenv';
-import { notifyAdmins } from '../config/mailer.js';
-import { createNotification } from './notificationsController.js';
 
 // Load environment variables
 dotenv.config();
@@ -238,30 +236,6 @@ export const createDevotion = async (req, res) => {
       message: 'Devotion created successfully',
       data: devotion
     });
-
-    // Email notify admin
-    try {
-      await notifyAdmins(
-        `New Devotion: ${devotion.title}`,
-        `<h2>New Devotion</h2>
-         <p><strong>Title:</strong> ${devotion.title}</p>
-         <p><strong>Date:</strong> ${devotion.date || devotion.createdAt}</p>`
-      );
-    } catch (e) {
-      console.error('Failed to send devotion email:', e.message);
-    }
-
-    try {
-      await createNotification({
-        title: 'Devotion Created',
-        message: `"${devotion.title}" devotion was published`,
-        type: 'success',
-        category: 'devotions',
-        priority: 'normal'
-      });
-    } catch (e) {
-      console.error('Failed to create devotion notification:', e.message);
-    }
   } catch (error) {
     console.error('Create devotion error:', error);
     res.status(500).json({

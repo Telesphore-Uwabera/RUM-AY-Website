@@ -165,13 +165,6 @@ class AdminApiService {
   }
 
   async updateEvent(id, eventData) {
-    if (eventData instanceof FormData) {
-      return this.request(`/events/${id}`, {
-        method: 'PUT',
-        headers: {},
-        body: eventData,
-      });
-    }
     return this.request(`/events/${id}`, {
       method: 'PUT',
       body: JSON.stringify(eventData),

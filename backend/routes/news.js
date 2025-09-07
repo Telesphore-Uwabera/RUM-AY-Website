@@ -8,7 +8,7 @@ import {
   deleteNews
 } from '../controllers/newsController.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
-import { uploadNewsImages } from '../controllers/newsController.js';
+import { parseFormData } from '../middleware/parseFormData.js';
 
 const router = express.Router();
 
@@ -18,8 +18,8 @@ router.get('/', getAllNews);
 router.get('/:id', getNewsById);
 
 // Protected routes (admin only)
-router.post('/', authenticate, requireAdmin, uploadNewsImages, createNews);
-router.put('/:id', authenticate, requireAdmin, uploadNewsImages, updateNews);
+router.post('/', authenticate, requireAdmin, parseFormData, createNews);
+router.put('/:id', authenticate, requireAdmin, parseFormData, updateNews);
 router.delete('/:id', authenticate, requireAdmin, deleteNews);
 
 export default router;

@@ -202,146 +202,39 @@ const EventsManagement = () => {
 
   const handleEditEvent = (event) => {
     setEditingEvent(event);
-    const formatDateInput = (value) => {
-      if (!value) return '';
-      try {
-        const d = new Date(value);
-        if (isNaN(d.getTime())) return typeof value === 'string' ? value.split('T')[0] : '';
-        return d.toISOString().split('T')[0];
-      } catch {
-        return '';
-      }
-    };
-    const formatTimeInput = (value) => {
-      if (!value) return '';
-      if (typeof value === 'string' && /am|pm/i.test(value)) {
-        // Convert "hh:mm AM/PM" to 24h HH:MM
-        const match = value.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
-        if (match) {
-          let hh = parseInt(match[1], 10);
-          const mm = match[2];
-          const ampm = match[3].toUpperCase();
-          if (ampm === 'PM' && hh < 12) hh += 12;
-          if (ampm === 'AM' && hh === 12) hh = 0;
-          return `${String(hh).padStart(2, '0')}:${mm}`;
-        }
-      }
-      // If includes seconds, trim
-      if (typeof value === 'string' && value.length >= 5) return value.slice(0,5);
-      return value;
-    };
-    const safeLocation = typeof event.location === 'string'
-      ? { name: event.location, address: event.location, city: '' }
-      : (event.location || { name: '', address: '', city: '' });
-    const safeOrganizer = typeof event.organizer === 'object' && event.organizer !== null
-      ? { name: event.organizer.name || '', email: event.organizer.email || '', phone: event.organizer.phone || '' }
-      : { name: '', email: '', phone: '' };
-    const safeRegFee = typeof event.registrationFee === 'object' && event.registrationFee !== null
-      ? { amount: event.registrationFee.amount || 0, currency: event.registrationFee.currency || 'RWF' }
-      : { amount: 0, currency: 'RWF' };
-
     setNewEvent({
-      title: event.title || '',
-      description: event.description || '',
-      shortDescription: event.shortDescription || (event.description || '').slice(0, 100),
-      eventType: event.eventType || 'Camp',
-      startDate: formatDateInput(event.startDate || event.date || ''),
-      endDate: formatDateInput(event.endDate || event.startDate || event.date || ''),
-      startTime: formatTimeInput(event.startTime || event.time || ''),
-      endTime: formatTimeInput(event.endTime || event.startTime || event.time || ''),
-      location: safeLocation,
-      organizer: safeOrganizer,
-      capacity: event.capacity || event.maxParticipants || '',
-      registrationFee: safeRegFee,
-      requirements: event.requirements || [],
-      tags: event.tags || [],
-      targetAudience: event.targetAudience || 'All Youth',
-      isOnline: !!event.isOnline,
-      onlineLink: event.onlineLink || '',
-      isFeatured: !!event.isFeatured,
-      status: event.status || 'Draft',
-      images: event.images || []
+      title: event.title,
+      description: event.description,
+      date: event.date,
+      time: event.time,
+      location: event.location,
+      maxParticipants: event.maxParticipants,
+      category: event.category,
+      status: event.status
     });
     setShowAddModal(true);
   };
 
-  const handleUpdateEvent = async () => {
-    if (!editingEvent) return;
-    if (!newEvent.title || !newEvent.startDate || !newEvent.startTime || !newEvent.location?.name) {
-      setError('Please fill in all required fields');
-      return;
-    }
-    try {
-      setLoading(true);
-      let useFormData = imageFiles.length > 0;
-      let payload;
-      if (useFormData) {
-        const formData = new FormData();
-        formData.append('title', newEvent.title);
-        formData.append('description', newEvent.description);
-        formData.append('shortDescription', newEvent.shortDescription || '');
-        formData.append('eventType', newEvent.eventType);
-        formData.append('startDate', newEvent.startDate);
-        formData.append('endDate', newEvent.endDate || newEvent.startDate);
-        formData.append('startTime', newEvent.startTime);
-        formData.append('endTime', newEvent.endTime || newEvent.startTime);
-        // location
-        formData.append('location[name]', newEvent.location.name || '');
-        formData.append('location[address]', newEvent.location.address || '');
-        formData.append('location[city]', newEvent.location.city || '');
-        // organizer
-        formData.append('organizer[name]', newEvent.organizer.name || '');
-        formData.append('organizer[email]', newEvent.organizer.email || '');
-        formData.append('organizer[phone]', newEvent.organizer.phone || '');
-        // fee
-        formData.append('capacity', newEvent.capacity || '');
-        formData.append('registrationFee[amount]', newEvent.registrationFee.amount || 0);
-        formData.append('registrationFee[currency]', newEvent.registrationFee.currency || 'RWF');
-        formData.append('targetAudience', newEvent.targetAudience || 'All Youth');
-        formData.append('isOnline', newEvent.isOnline);
-        formData.append('onlineLink', newEvent.onlineLink || '');
-        formData.append('isFeatured', newEvent.isFeatured);
-        formData.append('status', newEvent.status || 'Draft');
-        imageFiles.forEach((file) => formData.append('images', file));
-        payload = formData;
-      } else {
-        payload = {
-          title: newEvent.title,
-          description: newEvent.description,
-          shortDescription: newEvent.shortDescription,
-          eventType: newEvent.eventType,
-          startDate: newEvent.startDate,
-          endDate: newEvent.endDate,
-          startTime: newEvent.startTime,
-          endTime: newEvent.endTime,
-          location: newEvent.location,
-          organizer: newEvent.organizer,
-          capacity: newEvent.capacity,
-          registrationFee: newEvent.registrationFee,
-          targetAudience: newEvent.targetAudience,
-          isOnline: newEvent.isOnline,
-          onlineLink: newEvent.onlineLink,
-          isFeatured: newEvent.isFeatured,
-          status: newEvent.status
-        };
-      }
-      const id = editingEvent._id || editingEvent.id;
-      const res = useFormData
-        ? await adminApiService.updateEvent(id, payload)
-        : await adminApiService.updateEvent(id, payload);
-      if (res.success) {
-        await fetchEvents();
-        setShowAddModal(false);
-        setEditingEvent(null);
-        setError(null);
-      } else {
-        setError(res.message || 'Failed to update event');
-      }
-    } catch (err) {
-      console.error('Error updating event:', err);
-      setError('Failed to update event');
-    } finally {
-      setLoading(false);
+  const handleUpdateEvent = () => {
+    if (editingEvent && newEvent.title && newEvent.date && newEvent.location) {
+      const updatedEvents = events.map(event => 
+        event.id === editingEvent.id 
+          ? { ...event, ...newEvent }
+          : event
+      );
+      setEvents(updatedEvents);
+      setEditingEvent(null);
+      setNewEvent({
+        title: '',
+        description: '',
+        date: '',
+        time: '',
+        location: '',
+        maxParticipants: '',
+        category: '',
+        status: 'upcoming'
+      });
+      setShowAddModal(false);
     }
   };
 

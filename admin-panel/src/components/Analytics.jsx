@@ -91,9 +91,8 @@ const Analytics = ({ onNavigate }) => {
       const currentMonth = now.getMonth();
       const lastMonth = currentMonth === 0 ? 11 : currentMonth - 1;
       
-      const getEventDate = (e) => new Date(e.startDate || e.date || e.createdAt || 0);
-      const upcomingEvents = events.filter(event => getEventDate(event) > now);
-      const completedEvents = events.filter(event => getEventDate(event) <= now);
+      const upcomingEvents = events.filter(event => new Date(event.date) > now);
+      const completedEvents = events.filter(event => new Date(event.date) <= now);
       
       const pendingRegistrations = registrations.filter(reg => reg.status === 'pending');
       const approvedRegistrations = registrations.filter(reg => reg.status === 'confirmed');
@@ -119,7 +118,7 @@ const Analytics = ({ onNavigate }) => {
           upcoming: upcomingEvents.length,
           completed: completedEvents.length,
           participants: registrations.length,
-          avgAttendance: events.length > 0 ? Math.round((registrations.length / Math.max(events.length, 1)) * 100) / 100 : 0
+          avgAttendance: events.length > 0 ? Math.round((registrations.length / events.length) * 100) / 100 : 0
         },
         registrations: {
           total: registrations.length,
@@ -150,9 +149,6 @@ const Analytics = ({ onNavigate }) => {
           total: contacts.length,
           pending: pendingContacts.length,
           replied: repliedContacts.length
-        },
-        clubs: {
-          avgMembers: 0
         }
       });
     } catch (err) {

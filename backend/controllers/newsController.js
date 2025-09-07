@@ -1,24 +1,4 @@
 import News from '../models/News.js';
-import multer from 'multer';
-import { v2 as cloudinary } from 'cloudinary';
-import dotenv from 'dotenv';
-import { createNotification } from './notificationsController.js';
-import { notifyAdmins } from '../config/mailer.js';
-
-dotenv.config();
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-  secure: true
-});
-
-const storage = multer.memoryStorage();
-export const uploadNewsImages = multer({ storage }).fields([
-  { name: 'coverImage', maxCount: 1 },
-  { name: 'images', maxCount: 5 }
-]);
 
 // Get latest news (limit to 3)
 export const getLatestNews = async (req, res) => {
@@ -128,37 +108,6 @@ export const createNews = async (req, res) => {
     // Add createdBy
     newsData.createdBy = req.user.id;
 
-    // Upload coverImage if provided
-    if (req.files && req.files.coverImage && req.files.coverImage[0]) {
-      const file = req.files.coverImage[0];
-      const result = await new Promise((resolve, reject) => {
-        cloudinary.uploader.upload_stream(
-          { resource_type: 'image', folder: 'ay-rwanda/news', transformation: [{ width: 1200, height: 675, crop: 'fill', quality: 'auto' }] },
-          (error, uploadResult) => {
-            if (error) return reject(error);
-            resolve(uploadResult);
-          }
-        ).end(file.buffer);
-      });
-      newsData.coverImage = { url: result.secure_url, publicId: result.public_id };
-    }
-
-    // Upload gallery images if provided
-    if (req.files && req.files.images && req.files.images.length > 0) {
-      const uploads = await Promise.all(
-        req.files.images.map(f => new Promise((resolve, reject) => {
-          cloudinary.uploader.upload_stream(
-            { resource_type: 'image', folder: 'ay-rwanda/news', transformation: [{ width: 1200, height: 675, crop: 'fill', quality: 'auto' }] },
-            (error, uploadResult) => {
-              if (error) return reject(error);
-              resolve({ url: uploadResult.secure_url, publicId: uploadResult.public_id });
-            }
-          ).end(f.buffer);
-        }))
-      );
-      newsData.images = uploads;
-    }
-
     const news = new News(newsData);
     await news.save();
 
@@ -167,19 +116,6 @@ export const createNews = async (req, res) => {
       message: 'News created successfully',
       data: news
     });
-
-    try {
-      await createNotification({
-        title: 'News Published',
-        message: `"${news.title}" news post was published`,
-        type: 'info',
-        category: 'news',
-        priority: 'normal'
-      });
-      await notifyAdmins(`New News: ${news.title}`, `<h2>New News Published</h2><p><strong>Title:</strong> ${news.title}</p>`);
-    } catch (e) {
-      console.error('Failed to create news notifications:', e.message);
-    }
   } catch (error) {
     console.error('Create news error:', error);
     res.status(500).json({
@@ -217,37 +153,6 @@ export const updateNews = async (req, res) => {
     
     // Add updatedBy
     updateData.updatedBy = req.user.id;
-
-    // Upload new coverImage if provided
-    if (req.files && req.files.coverImage && req.files.coverImage[0]) {
-      const file = req.files.coverImage[0];
-      const result = await new Promise((resolve, reject) => {
-        cloudinary.uploader.upload_stream(
-          { resource_type: 'image', folder: 'ay-rwanda/news', transformation: [{ width: 1200, height: 675, crop: 'fill', quality: 'auto' }] },
-          (error, uploadResult) => {
-            if (error) return reject(error);
-            resolve(uploadResult);
-          }
-        ).end(file.buffer);
-      });
-      updateData.coverImage = { url: result.secure_url, publicId: result.public_id };
-    }
-
-    // Upload any new gallery images
-    if (req.files && req.files.images && req.files.images.length > 0) {
-      const uploads = await Promise.all(
-        req.files.images.map(f => new Promise((resolve, reject) => {
-          cloudinary.uploader.upload_stream(
-            { resource_type: 'image', folder: 'ay-rwanda/news', transformation: [{ width: 1200, height: 675, crop: 'fill', quality: 'auto' }] },
-            (error, uploadResult) => {
-              if (error) return reject(error);
-              resolve({ url: uploadResult.secure_url, publicId: uploadResult.public_id });
-            }
-          ).end(f.buffer);
-        }))
-      );
-      updateData.images = [ ...(news.images || []), ...uploads ];
-    }
 
     Object.assign(news, updateData);
     await news.save();

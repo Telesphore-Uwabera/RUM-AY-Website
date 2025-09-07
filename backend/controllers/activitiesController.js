@@ -6,18 +6,6 @@ import Announcement from '../models/Announcement.js';
 import Devotion from '../models/Devotion.js';
 import Contact from '../models/Contact.js';
 
-// Build a user-friendly display name from available fields
-const getDisplayName = (person) => {
-  if (!person) return 'System';
-  // Prefer unified name field if present
-  if (person.name && typeof person.name === 'string' && person.name.trim().length > 0) return person.name.trim();
-  const fullName = [person.firstName, person.lastName].filter(Boolean).join(' ').trim();
-  if (fullName) return fullName;
-  if (person.name && typeof person.name === 'string' && person.name.trim().length > 0) return person.name;
-  if (person.username && typeof person.username === 'string' && person.username.trim().length > 0) return person.username;
-  if (person.email && typeof person.email === 'string' && person.email.trim().length > 0) return person.email;
-  return 'User';
-};
 // Get recent activities (last 7 days)
 export const getRecentActivities = async (req, res) => {
   try {
@@ -39,7 +27,7 @@ export const getRecentActivities = async (req, res) => {
         createdAt: { $gte: sevenDaysAgo },
         isActive: true 
       })
-        .populate('createdBy', 'name email')
+        .populate('createdBy', 'firstName lastName')
         .sort({ createdAt: -1 })
         .limit(10),
 
@@ -57,7 +45,7 @@ export const getRecentActivities = async (req, res) => {
         isActive: true 
       })
         .populate('event', 'title')
-        .populate('user', 'name email')
+        .populate('user', 'firstName lastName')
         .sort({ registrationDate: -1 })
         .limit(10),
 
@@ -66,7 +54,7 @@ export const getRecentActivities = async (req, res) => {
         createdAt: { $gte: sevenDaysAgo },
         isActive: true 
       })
-        .populate('uploadedBy', 'name email')
+        .populate('uploadedBy', 'firstName lastName')
         .sort({ createdAt: -1 })
         .limit(10),
 
@@ -75,7 +63,7 @@ export const getRecentActivities = async (req, res) => {
         createdAt: { $gte: sevenDaysAgo },
         isActive: true 
       })
-        .populate('createdBy', 'name email')
+        .populate('createdBy', 'firstName lastName')
         .sort({ createdAt: -1 })
         .limit(10),
 
@@ -84,7 +72,7 @@ export const getRecentActivities = async (req, res) => {
         createdAt: { $gte: sevenDaysAgo },
         isActive: true 
       })
-        .populate('createdBy', 'name email')
+        .populate('createdBy', 'firstName lastName')
         .sort({ createdAt: -1 })
         .limit(10),
 
@@ -107,7 +95,7 @@ export const getRecentActivities = async (req, res) => {
         type: 'event_created',
         title: 'Event Created',
         description: `"${event.title}" event was created`,
-        user: getDisplayName(event.createdBy),
+        user: event.createdBy ? `${event.createdBy.firstName} ${event.createdBy.lastName}` : 'System',
         timestamp: event.createdAt,
         icon: 'calendar',
         color: 'blue',
@@ -124,14 +112,14 @@ export const getRecentActivities = async (req, res) => {
         id: user._id,
         type: 'user_registered',
         title: 'User Registered',
-        description: `${getDisplayName(user)} joined the platform`,
+        description: `${user.firstName} ${user.lastName} joined the platform`,
         user: 'System',
         timestamp: user.createdAt,
         icon: 'user',
         color: 'green',
         metadata: {
           userId: user._id,
-          userName: getDisplayName(user)
+          userName: `${user.firstName} ${user.lastName}`
         }
       });
     });
@@ -142,7 +130,7 @@ export const getRecentActivities = async (req, res) => {
         id: registration._id,
         type: 'event_registration',
         title: 'Event Registration',
-        description: `${getDisplayName(registration.user)} registered for "${registration.event.title}"`,
+        description: `${registration.user.firstName} ${registration.user.lastName} registered for "${registration.event.title}"`,
         user: 'System',
         timestamp: registration.registrationDate,
         icon: 'ticket',
@@ -152,7 +140,7 @@ export const getRecentActivities = async (req, res) => {
           eventId: registration.event._id,
           eventTitle: registration.event.title,
           userId: registration.user._id,
-          userName: getDisplayName(registration.user)
+          userName: `${registration.user.firstName} ${registration.user.lastName}`
         }
       });
     });
@@ -164,7 +152,7 @@ export const getRecentActivities = async (req, res) => {
         type: 'book_added',
         title: 'Book Added',
         description: `"${book.title}" was added to the library`,
-        user: getDisplayName(book.uploadedBy),
+        user: book.uploadedBy ? `${book.uploadedBy.firstName} ${book.uploadedBy.lastName}` : 'System',
         timestamp: book.createdAt,
         icon: 'book',
         color: 'indigo',
@@ -182,7 +170,7 @@ export const getRecentActivities = async (req, res) => {
         type: 'announcement_created',
         title: 'Announcement Created',
         description: `"${announcement.title}" announcement was published`,
-        user: getDisplayName(announcement.createdBy),
+        user: announcement.createdBy ? `${announcement.createdBy.firstName} ${announcement.createdBy.lastName}` : 'System',
         timestamp: announcement.createdAt,
         icon: 'megaphone',
         color: 'orange',
@@ -200,7 +188,7 @@ export const getRecentActivities = async (req, res) => {
         type: 'devotion_created',
         title: 'Devotion Created',
         description: `"${devotion.title}" devotion was published`,
-        user: getDisplayName(devotion.createdBy),
+        user: devotion.createdBy ? `${devotion.createdBy.firstName} ${devotion.createdBy.lastName}` : 'System',
         timestamp: devotion.createdAt,
         icon: 'heart',
         color: 'pink',
@@ -217,8 +205,8 @@ export const getRecentActivities = async (req, res) => {
         id: contact._id,
         type: 'contact_received',
         title: 'Contact Form Submitted',
-        description: `New message from ${contact.name || contact.email || 'Contact'}`,
-        user: contact.name || contact.email || 'Contact',
+        description: `New message from ${contact.name}`,
+        user: contact.name,
         timestamp: contact.createdAt,
         icon: 'mail',
         color: 'gray',
@@ -282,7 +270,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         createdAt: { $gte: start, $lte: end },
         isActive: true 
       })
-        .populate('createdBy', 'name email')
+        .populate('createdBy', 'firstName lastName')
         .sort({ createdAt: -1 })
         .limit(parseInt(limit)),
 
@@ -298,7 +286,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         isActive: true 
       })
         .populate('event', 'title')
-        .populate('user', 'name email')
+        .populate('user', 'firstName lastName')
         .sort({ registrationDate: -1 })
         .limit(parseInt(limit)),
 
@@ -306,7 +294,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         createdAt: { $gte: start, $lte: end },
         isActive: true 
       })
-        .populate('uploadedBy', 'name email')
+        .populate('uploadedBy', 'firstName lastName')
         .sort({ createdAt: -1 })
         .limit(parseInt(limit)),
 
@@ -314,7 +302,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         createdAt: { $gte: start, $lte: end },
         isActive: true 
       })
-        .populate('createdBy', 'name email')
+        .populate('createdBy', 'firstName lastName')
         .sort({ createdAt: -1 })
         .limit(parseInt(limit)),
 
@@ -322,7 +310,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         createdAt: { $gte: start, $lte: end },
         isActive: true 
       })
-        .populate('createdBy', 'name email')
+        .populate('createdBy', 'firstName lastName')
         .sort({ createdAt: -1 })
         .limit(parseInt(limit)),
 
@@ -344,7 +332,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         type: 'event_created',
         title: 'Event Created',
         description: `"${event.title}" event was created`,
-        user: getDisplayName(event.createdBy),
+        user: event.createdBy ? `${event.createdBy.firstName} ${event.createdBy.lastName}` : 'System',
         timestamp: event.createdAt,
         icon: 'calendar',
         color: 'blue',
@@ -361,14 +349,14 @@ export const getActivitiesByDateRange = async (req, res) => {
         id: user._id,
         type: 'user_registered',
         title: 'User Registered',
-        description: `${getDisplayName(user)} joined the platform`,
-        user: getDisplayName(user),
+        description: `${user.firstName} ${user.lastName} joined the platform`,
+        user: 'System',
         timestamp: user.createdAt,
         icon: 'user',
         color: 'green',
         metadata: {
           userId: user._id,
-          userName: getDisplayName(user)
+          userName: `${user.firstName} ${user.lastName}`
         }
       });
     });
@@ -379,8 +367,8 @@ export const getActivitiesByDateRange = async (req, res) => {
         id: registration._id,
         type: 'event_registration',
         title: 'Event Registration',
-        description: `${getDisplayName(registration.user)} registered for "${registration.event.title}"`,
-        user: getDisplayName(registration.user),
+        description: `${registration.user.firstName} ${registration.user.lastName} registered for "${registration.event.title}"`,
+        user: 'System',
         timestamp: registration.registrationDate,
         icon: 'ticket',
         color: 'purple',
@@ -389,7 +377,7 @@ export const getActivitiesByDateRange = async (req, res) => {
           eventId: registration.event._id,
           eventTitle: registration.event.title,
           userId: registration.user._id,
-          userName: getDisplayName(registration.user)
+          userName: `${registration.user.firstName} ${registration.user.lastName}`
         }
       });
     });
@@ -401,7 +389,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         type: 'book_added',
         title: 'Book Added',
         description: `"${book.title}" was added to the library`,
-        user: getDisplayName(book.uploadedBy),
+        user: book.uploadedBy ? `${book.uploadedBy.firstName} ${book.uploadedBy.lastName}` : 'System',
         timestamp: book.createdAt,
         icon: 'book',
         color: 'indigo',
@@ -419,7 +407,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         type: 'announcement_created',
         title: 'Announcement Created',
         description: `"${announcement.title}" announcement was published`,
-        user: getDisplayName(announcement.createdBy),
+        user: announcement.createdBy ? `${announcement.createdBy.firstName} ${announcement.createdBy.lastName}` : 'System',
         timestamp: announcement.createdAt,
         icon: 'megaphone',
         color: 'orange',
@@ -437,7 +425,7 @@ export const getActivitiesByDateRange = async (req, res) => {
         type: 'devotion_created',
         title: 'Devotion Created',
         description: `"${devotion.title}" devotion was published`,
-        user: getDisplayName(devotion.createdBy),
+        user: devotion.createdBy ? `${devotion.createdBy.firstName} ${devotion.createdBy.lastName}` : 'System',
         timestamp: devotion.createdAt,
         icon: 'heart',
         color: 'pink',
@@ -454,8 +442,8 @@ export const getActivitiesByDateRange = async (req, res) => {
         id: contact._id,
         type: 'contact_received',
         title: 'Contact Form Submitted',
-        description: `New message from ${contact.name || contact.email || 'Contact'}`,
-        user: contact.name || contact.email || 'Contact',
+        description: `New message from ${contact.name}`,
+        user: contact.name,
         timestamp: contact.createdAt,
         icon: 'mail',
         color: 'gray',

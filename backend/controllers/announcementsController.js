@@ -1,6 +1,4 @@
 import Announcement from '../models/Announcement.js';
-import { notifyAdmins } from '../config/mailer.js';
-import { createNotification } from './notificationsController.js';
 
 // Get all announcements (limit to 4 for frontend)
 export const getAllAnnouncements = async (req, res) => {
@@ -108,30 +106,6 @@ export const createAnnouncement = async (req, res) => {
       message: 'Announcement created successfully',
       data: announcement
     });
-
-    // Email notify admin
-    try {
-      await notifyAdmins(
-        `New Announcement: ${announcement.title}`,
-        `<h2>New Announcement</h2>
-         <p><strong>Title:</strong> ${announcement.title}</p>
-         <p><strong>Publish Date:</strong> ${announcement.publishDate || ''}</p>`
-      );
-    } catch (e) {
-      console.error('Failed to send announcement email:', e.message);
-    }
-
-    try {
-      await createNotification({
-        title: 'Announcement Created',
-        message: `"${announcement.title}" announcement was published`,
-        type: 'info',
-        category: 'announcements',
-        priority: 'normal'
-      });
-    } catch (e) {
-      console.error('Failed to create announcement notification:', e.message);
-    }
   } catch (error) {
     console.error('Create announcement error:', error);
     res.status(500).json({

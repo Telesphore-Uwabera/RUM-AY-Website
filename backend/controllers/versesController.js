@@ -1,6 +1,4 @@
 import Verse from '../models/Verse.js';
-import { notifyAdmins } from '../config/mailer.js';
-import { createNotification } from './notificationsController.js';
 
 // Get all verses
 export const getAllVerses = async (req, res) => {
@@ -196,29 +194,6 @@ export const createVerse = async (req, res) => {
         message: 'Verse created successfully',
         data: verse
       });
-
-      try {
-        await notifyAdmins(
-          `New Verse: ${verse.reference}`,
-          `<h2>New Verse</h2>
-           <p><strong>Reference:</strong> ${verse.reference}</p>
-           <p>${(verse.text || '').substring(0, 200)}...</p>`
-        );
-      } catch (e) {
-        console.error('Failed to send verse email:', e.message);
-      }
-
-      try {
-        await createNotification({
-          title: 'Verse Added',
-          message: `Verse ${verse.reference} was added`,
-          type: 'info',
-          category: 'verses',
-          priority: 'low'
-        });
-      } catch (e) {
-        console.error('Failed to create verse notification:', e.message);
-      }
     }
   } catch (error) {
     console.error('Create verse error:', error);
