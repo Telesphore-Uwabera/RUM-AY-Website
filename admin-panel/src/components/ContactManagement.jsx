@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   MagnifyingGlassIcon,
   EnvelopeIcon,
@@ -7,60 +7,36 @@ import {
   EyeIcon,
   FunnelIcon
 } from '@heroicons/react/24/outline';
+import adminApiService from '../services/api';
 
 const ContactManagement = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('all');
   const [selectedView, setSelectedView] = useState('all');
+  const [loading, setLoading] = useState(true);
+  const [contacts, setContacts] = useState([]);
 
-  // Mock contact data - replace with API calls
-  const [contacts, setContacts] = useState([
-    {
-      id: '1',
-      name: 'John Smith',
-      email: 'john.smith@example.com',
-      phone: '+250788123456',
-      subject: 'Youth Ministry Inquiry',
-      message: 'I would like to know more about joining the youth ministry program. What are the requirements and how can I get involved?',
-      status: 'read',
-      submittedAt: '2024-12-20T10:00:00.000Z',
-      readAt: '2024-12-20T14:30:00.000Z',
-      repliedAt: null,
-      adminNotes: 'Interested in youth ministry. Follow up with program details.',
-      createdAt: '2024-12-20T10:00:00.000Z',
-      updatedAt: '2024-12-20T14:30:00.000Z'
-    },
-    {
-      id: '2',
-      name: 'Sarah Johnson',
-      email: 'sarah.johnson@example.com',
-      phone: '+250788654321',
-      subject: 'Event Registration Question',
-      message: 'I tried to register for the Youth Leadership Camp but the form is not working. Can you help me with this?',
-      status: 'pending',
-      submittedAt: '2024-12-21T09:15:00.000Z',
-      readAt: null,
-      repliedAt: null,
-      adminNotes: 'Technical issue with registration form. Need to investigate.',
-      createdAt: '2024-12-21T09:15:00.000Z',
-      updatedAt: '2024-12-21T09:15:00.000Z'
-    },
-    {
-      id: '3',
-      name: 'Michael Brown',
-      email: 'michael.brown@example.com',
-      phone: '+250788111111',
-      subject: 'Volunteer Opportunity',
-      message: 'I am interested in volunteering for youth events and activities. How can I get started and what positions are available?',
-      status: 'replied',
-      submittedAt: '2024-12-19T16:45:00.000Z',
-      readAt: '2024-12-19T17:00:00.000Z',
-      repliedAt: '2024-12-20T10:30:00.000Z',
-      adminNotes: 'Sent volunteer application form and schedule of upcoming events.',
-      createdAt: '2024-12-19T16:45:00.000Z',
-      updatedAt: '2024-12-20T10:30:00.000Z'
-    }
-  ]);
+  useEffect(() => {
+    const fetchContacts = async () => {
+      try {
+        setLoading(true);
+        const res = await adminApiService.getAllContacts();
+        if (res.success) {
+          setContacts(res.data);
+        } else {
+          setContacts([]);
+        }
+      } catch (e) {
+        console.error('Failed to load contacts', e);
+        setContacts([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchContacts();
+  }, []);
+
+  // handle status changes locally until a backend endpoint exists
 
   const filteredContacts = contacts.filter(contact => {
     const matchesSearch = contact.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -74,20 +50,16 @@ const ContactManagement = () => {
     return matchesSearch && matchesStatus && matchesView;
   });
 
-  const handleStatusChange = (contactId, newStatus) => {
-    const now = new Date().toISOString();
-    setContacts(contacts.map(contact => {
-      if (contact.id === contactId) {
-        const updates = { status: newStatus, updatedAt: now };
-        if (newStatus === 'read' && !contact.readAt) {
-          updates.readAt = now;
-        } else if (newStatus === 'replied' && !contact.repliedAt) {
-          updates.repliedAt = now;
-        }
-        return { ...contact, ...updates };
+  const handleStatusChange = async (contactId, newStatus) => {
+    try {
+      const res = await adminApiService.updateContactStatus(contactId, newStatus);
+      if (res.success) {
+        // Refresh list or update in place
+        setContacts(contacts.map(c => (c._id === contactId || c.id === contactId) ? res.data : c));
       }
-      return contact;
-    }));
+    } catch (e) {
+      console.error('Failed to update contact status', e);
+    }
   };
 
   const getStatusBadge = (status) => {
@@ -237,6 +209,11 @@ const ContactManagement = () => {
 
       {/* Contacts List */}
       <div className="space-y-4">
+        {loading && (
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+          </div>
+        )}
         {filteredContacts.map((contact) => (
           <div key={contact.id} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
             <div className="flex items-start justify-between mb-4">

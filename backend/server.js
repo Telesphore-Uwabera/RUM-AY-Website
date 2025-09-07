@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import { healthCheckEmail } from './config/mailer.js';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
@@ -80,11 +81,15 @@ app.use('/api/notifications', notificationsRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
-  res.json({ 
-    status: 'OK', 
-    message: 'AY Rwanda Backend API is running',
-    timestamp: new Date().toISOString(),
-    version: '2.0.0'
+  healthCheckEmail().then(emailStatus => {
+    res.json({ 
+      status: 'OK', 
+      message: 'AY Rwanda Backend API is running',
+      timestamp: new Date().toISOString(),
+      version: '2.0.0',
+      database: { connected: !!mongoose.connection?.readyState, host: mongoose.connection?.host || 'unknown' },
+      email: emailStatus
+    });
   });
 });
 

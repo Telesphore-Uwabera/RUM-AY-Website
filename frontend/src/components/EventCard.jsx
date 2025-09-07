@@ -6,7 +6,7 @@ const EventCard = ({ event }) => {
     <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
       <div className="relative">
         <img
-          src={event.image}
+          src={event.images?.[0]?.url || event.image}
           alt={event.title}
           className="w-full h-48 object-cover"
         />
@@ -51,7 +51,11 @@ const EventCard = ({ event }) => {
           <svg className="w-4 h-4 text-green-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
           </svg>
-          <span className="text-gray-800 font-medium text-sm">{event.location}</span>
+          <span className="text-gray-800 font-medium text-sm">
+            {typeof event.location === 'string' 
+              ? event.location 
+              : (event.location?.name || event.location?.city || event.location?.address || 'Location TBD')}
+          </span>
         </div>
         
         {/* Register Button */}

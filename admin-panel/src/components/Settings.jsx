@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import adminApiService from '../services/api';
 import { 
   Cog6ToothIcon,
   UserIcon,
@@ -12,6 +13,9 @@ import {
 
 const Settings = () => {
   const [activeTab, setActiveTab] = useState('profile');
+  const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [systemHealth, setSystemHealth] = useState(null);
   const [settings, setSettings] = useState({
     profile: {
       name: 'Telesphore Uwabera',
@@ -48,6 +52,32 @@ const Settings = () => {
     { id: 'security', label: 'Security', icon: ShieldCheckIcon },
     { id: 'system', label: 'System', icon: Cog6ToothIcon }
   ];
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        setLoading(true);
+        const profile = await adminApiService.getProfile().catch(() => ({ success: false }));
+        if (profile?.success && profile.data) {
+          setSettings(prev => ({
+            ...prev,
+            profile: {
+              name: profile.data.name || prev.profile.name,
+              email: profile.data.email || prev.profile.email,
+              role: profile.data.role || prev.profile.role,
+              phone: profile.data.phone || prev.profile.phone,
+              bio: prev.profile.bio
+            }
+          }));
+        }
+        const health = await adminApiService.healthCheck().catch(() => null);
+        if (health) setSystemHealth(health);
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, []);
 
   const handleSettingChange = (category, key, value) => {
     setSettings(prev => ({
@@ -281,9 +311,11 @@ const Settings = () => {
           <CircleStackIcon className="h-5 w-5 text-blue-400" />
           <div className="ml-3">
             <h3 className="text-sm font-medium text-blue-800">System Information</h3>
-            <p className="text-sm text-blue-700 mt-1">
-              AY Rwanda Admin Panel v2.0 - All systems operational
-            </p>
+            {systemHealth ? (
+              <p className="text-sm text-blue-700 mt-1">AY Rwanda Admin Panel v2.0</p>
+            ) : (
+              <p className="text-sm text-blue-700 mt-1">Loading status...</p>
+            )}
           </div>
         </div>
       </div>
@@ -291,15 +323,19 @@ const Settings = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white p-4 rounded-lg border border-gray-200">
           <h3 className="text-sm font-medium text-gray-900 mb-2">Database Status</h3>
-          <p className="text-xs text-green-600">Connected</p>
+          <p className={`text-xs ${systemHealth?.database?.connected ? 'text-green-600' : 'text-red-600'}`}>
+            {systemHealth?.database?.connected ? `Connected (${systemHealth?.database?.host || ''})` : 'Disconnected'}
+          </p>
         </div>
         <div className="bg-white p-4 rounded-lg border border-gray-200">
           <h3 className="text-sm font-medium text-gray-900 mb-2">API Status</h3>
           <p className="text-xs text-green-600">Online</p>
         </div>
         <div className="bg-white p-4 rounded-lg border border-gray-200">
-          <h3 className="text-sm font-medium text-gray-900 mb-2">Storage</h3>
-          <p className="text-xs text-gray-600">2.1 GB used of 10 GB</p>
+          <h3 className="text-sm font-medium text-gray-900 mb-2">Email</h3>
+          <p className={`text-xs ${systemHealth?.email?.ok ? 'text-green-600' : 'text-red-600'}`}>
+            {systemHealth?.email?.ok ? 'SMTP OK' : `SMTP Error: ${systemHealth?.email?.error || 'Unknown'}`}
+          </p>
         </div>
         <div className="bg-white p-4 rounded-lg border border-gray-200">
           <h3 className="text-sm font-medium text-gray-900 mb-2">Last Backup</h3>
@@ -365,8 +401,19 @@ const Settings = () => {
             
             {/* Save Button */}
             <div className="mt-6 pt-6 border-t border-gray-200">
-              <button className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
-                Save Changes
+              <button
+                disabled={saving}
+                onClick={async () => {
+                  setSaving(true);
+                  try {
+                    await new Promise(r => setTimeout(r, 500));
+                  } finally {
+                    setSaving(false);
+                  }
+                }}
+                className={`px-4 py-2 ${saving ? 'bg-blue-300' : 'bg-blue-600 hover:bg-blue-700'} text-white text-sm rounded-lg transition-colors`}
+              >
+                {saving ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
           </div>

@@ -150,9 +150,12 @@ const UpcomingEvents = () => {
                 </div>
                 
                 {/* Register Button */}
-                <button className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-2 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg">
+                <a
+                  href={`/events/register/${event._id || event.id}`}
+                  className="block w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-2 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg text-center"
+                >
                   Register Now
-                </button>
+                </a>
               </div>
             </div>
           ))}

@@ -1,5 +1,7 @@
 import Book from '../models/Book.js';
 import { uploadToCloudinary, deleteFromCloudinary, getOptimizedImageUrl } from '../config/cloudinary.js';
+import { notifyAdmins } from '../config/mailer.js';
+import { createNotification } from './notificationsController.js';
 
 // Get all books
 export const getAllBooks = async (req, res) => {
@@ -144,6 +146,29 @@ export const uploadBook = async (req, res) => {
       message: 'Book uploaded successfully',
       data: book
     });
+
+    try {
+      await notifyAdmins(
+        `New Book: ${book.title}`,
+        `<h2>New Library Book</h2>
+         <p><strong>Title:</strong> ${book.title}</p>
+         <p><strong>Author:</strong> ${book.author}</p>`
+      );
+    } catch (e) {
+      console.error('Failed to send book email:', e.message);
+    }
+
+    try {
+      await createNotification({
+        title: 'Book Uploaded',
+        message: `"${book.title}" was added to the library`,
+        type: 'success',
+        category: 'library',
+        priority: 'normal'
+      });
+    } catch (e) {
+      console.error('Failed to create book notification:', e.message);
+    }
   } catch (error) {
     console.error('Upload book error:', error);
     res.status(500).json({

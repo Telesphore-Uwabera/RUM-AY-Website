@@ -12,9 +12,12 @@ import adminApiService from '../services/api';
 const Dashboard = ({ onNavigate }) => {
   const [stats, setStats] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [recentActivities, setRecentActivities] = useState([]);
+  const [recentLoading, setRecentLoading] = useState(true);
 
   useEffect(() => {
     fetchDashboardData();
+    fetchRecentActivities();
   }, []);
 
   const fetchDashboardData = async () => {
@@ -122,40 +125,57 @@ const Dashboard = ({ onNavigate }) => {
     }
   };
 
-  const recentActivities = [
-    {
-      id: 1,
-      type: 'registration',
-      message: 'New registration for Youth Leadership Camp',
-      time: '2 minutes ago',
-      user: 'John Doe',
-      color: 'bg-blue-500'
-    },
-    {
-      id: 2,
-      type: 'user',
-      message: 'New user registered: Sarah Johnson',
-      time: '15 minutes ago',
-      user: 'System',
-      color: 'bg-green-500'
-    },
-    {
-      id: 3,
-      type: 'event',
-      message: 'Event "Bible Study Workshop" created',
-      time: '1 hour ago',
-      user: 'Admin',
-      color: 'bg-purple-500'
-    },
-    {
-      id: 4,
-      type: 'contact',
-      message: 'New contact form submission',
-      time: '2 hours ago',
-      user: 'Contact Form',
-      color: 'bg-orange-500'
+  const fetchRecentActivities = async () => {
+    try {
+      setRecentLoading(true);
+      const response = await adminApiService.getRecentActivities();
+      if (response.success) {
+        setRecentActivities(response.data);
+      } else {
+        setRecentActivities([]);
+      }
+    } catch (err) {
+      console.error('Error fetching recent activities:', err);
+      setRecentActivities([]);
+    } finally {
+      setRecentLoading(false);
     }
-  ];
+  };
+
+  const formatTimeAgo = (timestamp) => {
+    if (!timestamp) return '';
+    const now = new Date();
+    const time = new Date(timestamp);
+    const diffMs = now - time;
+    const minutes = Math.floor(diffMs / 60000);
+    if (minutes < 1) return 'just now';
+    if (minutes < 60) return `${minutes} min${minutes === 1 ? '' : 's'} ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'} ago`;
+    const days = Math.floor(hours / 24);
+    return `${days} day${days === 1 ? '' : 's'} ago`;
+  };
+
+  const getDotColorClass = (color) => {
+    switch (color) {
+      case 'blue':
+        return 'bg-blue-500';
+      case 'green':
+        return 'bg-green-500';
+      case 'purple':
+        return 'bg-purple-500';
+      case 'orange':
+        return 'bg-orange-500';
+      case 'pink':
+        return 'bg-pink-500';
+      case 'indigo':
+        return 'bg-indigo-500';
+      case 'gray':
+        return 'bg-gray-400';
+      default:
+        return 'bg-gray-300';
+    }
+  };
 
   const quickActions = [
     { label: 'Create Event', action: 'events', color: 'bg-blue-600', icon: CalendarIcon },
@@ -278,23 +298,38 @@ const Dashboard = ({ onNavigate }) => {
               </div>
             </div>
             <div className="px-8 py-6">
-              <div className="space-y-4">
-                {recentActivities.map((activity) => (
-                  <div key={activity.id} className="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
-                    <div className={`w-2 h-2 ${activity.color} rounded-full mt-2`}></div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900">{activity.message}</p>
-                      <div className="flex items-center space-x-2 mt-1">
-                        <span className="text-xs text-gray-500">by {activity.user}</span>
-                        <span className="text-xs text-gray-400">•</span>
-                        <span className="text-xs text-gray-400">{activity.time}</span>
+              {recentLoading ? (
+                <div className="text-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                </div>
+              ) : recentActivities.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-gray-500">No recent activities</p>
+                  <p className="text-sm text-gray-400 mt-1">Activities will appear here as they happen</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {recentActivities.map((activity) => (
+                    <div key={activity.id} className="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
+                      <div className={`w-2 h-2 ${getDotColorClass(activity.color)} rounded-full mt-2`}></div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium text-gray-900">{activity.title}</p>
+                        <p className="text-sm text-gray-600 mt-1">{activity.description}</p>
+                        <div className="flex items-center space-x-2 mt-1">
+                          <span className="text-xs text-gray-500">by {activity.user}</span>
+                          <span className="text-xs text-gray-400">•</span>
+                          <span className="text-xs text-gray-400">{formatTimeAgo(activity.timestamp)}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
               <div className="mt-4 pt-4 border-t border-gray-100">
-                <button className="text-sm text-blue-600 hover:text-blue-700 font-medium">
+                <button
+                  onClick={() => onNavigate && onNavigate('activities')}
+                  className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                >
                   View all activities →
                 </button>
               </div>

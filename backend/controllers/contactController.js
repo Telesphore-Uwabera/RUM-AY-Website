@@ -1,4 +1,6 @@
 import Contact from '../models/Contact.js';
+import { notifyAdmins } from '../config/mailer.js';
+import { createNotification } from './notificationsController.js';
 
 // Submit contact form
 export const submitContactForm = async (req, res) => {
@@ -25,6 +27,34 @@ export const submitContactForm = async (req, res) => {
     });
 
     await contactSubmission.save();
+
+    // Notify admin by email
+    try {
+      await notifyAdmins(
+        `New Contact: ${subject}`,
+        `<h2>New Contact Message</h2>
+         <p><strong>Name:</strong> ${name}</p>
+         <p><strong>Email:</strong> ${email}</p>
+         <p><strong>Phone:</strong> ${phone || ''}</p>
+         <p><strong>Subject:</strong> ${subject}</p>
+         <p><strong>Message:</strong></p>
+         <p>${(message || '').replace(/\n/g, '<br/>')}</p>`
+      );
+    } catch (e) {
+      console.error('Failed to send contact notification email:', e.message);
+    }
+
+    try {
+      await createNotification({
+        title: 'New Contact',
+        message: `${name} submitted a contact message: ${subject}`,
+        type: 'info',
+        category: 'contact',
+        priority: 'normal'
+      });
+    } catch (e) {
+      console.error('Failed to create contact notification:', e.message);
+    }
 
     res.status(201).json({
       success: true,
@@ -110,6 +140,31 @@ export const updateContactStatus = async (req, res) => {
       message: 'Contact submission updated successfully',
       data: submission
     });
+
+    // Notify admin about status change
+    try {
+      await notifyAdmins(
+        `Contact Updated: ${submission.subject}`,
+        `<h2>Contact Status Updated</h2>
+         <p><strong>Name:</strong> ${submission.name}</p>
+         <p><strong>Status:</strong> ${submission.status}</p>
+         <p><strong>Notes:</strong> ${submission.adminNotes || ''}</p>`
+      );
+    } catch (e) {
+      console.error('Failed to send contact status email:', e.message);
+    }
+
+    try {
+      await createNotification({
+        title: 'Contact Updated',
+        message: `Contact from ${submission.name} marked as ${submission.status}`,
+        type: 'info',
+        category: 'contact',
+        priority: 'low'
+      });
+    } catch (e) {
+      console.error('Failed to create contact status notification:', e.message);
+    }
   } catch (error) {
     console.error('Update contact status error:', error);
     res.status(500).json({
