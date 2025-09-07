@@ -1,0 +1,210 @@
+import React from 'react';
+import adventurersImage from '../assets/adventurers.png';
+
+const AdventurersClub = () => {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Hero Section */}
+        <div className="text-center mb-20 animate-fade-in">
+          <div className="w-40 h-40 mx-auto mb-8 flex items-center justify-center animate-bounce">
+            <img 
+              src={adventurersImage} 
+              alt="Adventurers Club" 
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <h1 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-6 animate-slide-up">
+            Adventurers Club
+          </h1>
+          <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium">
+            A magical journey for children aged 6–9 that builds faith, character, and family values. 
+            Through fun activities, they learn about Jesus and healthy living in a safe, nurturing environment.
+          </p>
+          <div className="mt-8 flex justify-center space-x-4">
+            <span className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">
+              <span className="w-2 h-2 bg-blue-600 rounded-full mr-2"></span>
+              Ages 6-9
+            </span>
+            <span className="inline-flex items-center px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold">
+              <span className="w-2 h-2 bg-purple-600 rounded-full mr-2"></span>
+              Weekly Meetings
+            </span>
+            <span className="inline-flex items-center px-4 py-2 bg-pink-100 text-pink-800 rounded-full text-sm font-semibold">
+              <span className="w-2 h-2 bg-pink-600 rounded-full mr-2"></span>
+              Faith & Fun
+            </span>
+          </div>
+        </div>
+
+        {/* Main Content Grid */}
+        <div className="grid lg:grid-cols-2 gap-16 mb-20">
+          {/* Left Column - Club Info */}
+          <div className="space-y-16 animate-slide-in-left">
+            {/* About Section */}
+            <div className="animate-fade-in-up">
+              <div className="flex items-center mb-8">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mr-4">
+                  <span className="text-2xl">🌟</span>
+                </div>
+                <h2 className="text-4xl font-bold text-gray-900">About Our Club</h2>
+              </div>
+              <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
+                The Adventurers Club is designed specifically for children aged 6-9 years old. This is a crucial age where children are developing their understanding of the world, building friendships, and forming their character. Our club provides a safe, fun, and nurturing environment where children can grow spiritually, socially, and emotionally.
+              </p>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl border border-blue-100">
+                  <h3 className="text-xl font-bold text-blue-700 mb-3">Age Group</h3>
+                  <p className="text-gray-700 font-medium">6-9 years old</p>
+                </div>
+                <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border border-purple-100">
+                  <h3 className="text-xl font-bold text-purple-700 mb-3">Meeting Frequency</h3>
+                  <p className="text-gray-700 font-medium">Weekly meetings</p>
+                </div>
+                <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-pink-50 to-blue-50 rounded-2xl border border-pink-100">
+                  <h3 className="text-xl font-bold text-pink-700 mb-3">Focus Areas</h3>
+                  <p className="text-gray-700 font-medium">Faith, character, family values</p>
+                </div>
+                <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl border border-blue-100">
+                  <h3 className="text-xl font-bold text-blue-700 mb-3">Activities</h3>
+                  <p className="text-gray-700 font-medium">Fun, interactive learning</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Activities Section */}
+            <div className="animate-fade-in-up">
+              <div className="flex items-center mb-8">
+                <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-2xl flex items-center justify-center mr-4">
+                  <span className="text-2xl">🎨</span>
+                </div>
+                <h2 className="text-4xl font-bold text-gray-900">What We Do</h2>
+              </div>
+              <div className="space-y-8">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-6">
+                    <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-blue-600 text-lg">🎨</span>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-gray-900 mb-2">Creative Arts & Crafts</h4>
+                        <p className="text-gray-600 leading-relaxed">Bible story crafts, nature projects, and creative expression</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                      <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-green-600 text-lg">🎵</span>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-gray-900 mb-2">Music & Singing</h4>
+                        <p className="text-gray-600 leading-relaxed">Christian songs, musical games, and rhythm activities</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                      <div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-yellow-600 text-lg">📖</span>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-gray-900 mb-2">Bible Stories</h4>
+                        <p className="text-gray-600 leading-relaxed">Interactive Bible lessons and character-building stories</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-6">
+                    <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                      <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-purple-600 text-lg">🏃</span>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-gray-900 mb-2">Games & Activities</h4>
+                        <p className="text-gray-600 leading-relaxed">Team games, outdoor activities, and fun challenges</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                      <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-red-600 text-lg">🌱</span>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-gray-900 mb-2">Nature & Health</h4>
+                        <p className="text-gray-600 leading-relaxed">Learning about God's creation and healthy living</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                      <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-indigo-600 text-lg">👥</span>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-gray-900 mb-2">Friendship Building</h4>
+                        <p className="text-gray-600 leading-relaxed">Developing social skills and building lasting friendships</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column - Values Section */}
+          <div className="space-y-16 animate-slide-in-right">
+            <div className="animate-fade-in-up">
+              <div className="flex items-center mb-8">
+                <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-2xl flex items-center justify-center mr-4">
+                  <span className="text-2xl">💎</span>
+                </div>
+                <h2 className="text-4xl font-bold text-gray-900">Our Core Values</h2>
+              </div>
+              <div className="space-y-8">
+                <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-pink-50 to-red-50 rounded-3xl border border-pink-200">
+                  <div className="w-24 h-24 bg-gradient-to-br from-pink-400 to-red-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
+                    <span className="text-5xl">❤️</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Faith in Christ</h3>
+                  <p className="text-gray-700 leading-relaxed text-lg">
+                    Building a strong foundation of faith through age-appropriate Bible learning and prayer.
+                  </p>
+                </div>
+                <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl border border-blue-200">
+                  <div className="w-24 h-24 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
+                    <span className="text-5xl">⭐</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Character Development</h3>
+                  <p className="text-gray-700 leading-relaxed text-lg">
+                    Teaching values like honesty, kindness, respect, and responsibility through stories and activities.
+                  </p>
+                </div>
+                <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-green-50 to-blue-50 rounded-3xl border border-green-200">
+                  <div className="w-24 h-24 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
+                    <span className="text-5xl">🏠</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Family Values</h3>
+                  <p className="text-gray-700 leading-relaxed text-lg">
+                    Strengthening family bonds and teaching the importance of love, unity, and support.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Call to Action */}
+        <div className="text-center bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
+          <h2 className="text-4xl font-bold mb-6">Start Your Child's Adventure Today!</h2>
+          <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+            Give your child the gift of faith, friendship, and fun in a safe, nurturing environment where they can discover, learn, and grow.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <button className="bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+              Learn More
+            </button>
+            <button className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+              Contact Leaders
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AdventurersClub;
