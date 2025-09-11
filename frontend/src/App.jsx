@@ -19,6 +19,8 @@ import LeaderMessage from './components/LeaderMessage'
 import Library from './pages/Library'
 import Clubs from './pages/Clubs'
 import Events from './pages/Events'
+import News from './pages/News'
+import NewsDetail from './pages/NewsDetail'
 import Contact from './pages/Contact'
 import About from './pages/About'
 import EventRegistrationForm from './components/EventRegistrationForm'
@@ -78,6 +80,8 @@ function App() {
           <Route path="/clubs" element={<PageLayout><Clubs /></PageLayout>} />
           <Route path="/events" element={<PageLayout><Events /></PageLayout>} />
           <Route path="/events/register/:eventId" element={<EventRegistrationForm />} />
+          <Route path="/news" element={<PageLayout><News /></PageLayout>} />
+          <Route path="/news/:id" element={<NewsDetail />} />
           <Route path="/devotions/:id" element={<DevotionDetail />} />
           <Route path="/contact" element={<PageLayout><Contact /></PageLayout>} />
           

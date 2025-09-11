@@ -21,19 +21,22 @@ const LibraryManagement = () => {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [uploading, setUploading] = useState(false);
 
   const [categories, setCategories] = useState([
-    { id: '1', name: 'Bible Study', description: 'Books and resources for Bible study', color: '#3B82F6' },
-    { id: '2', name: 'Leadership', description: 'Leadership development and training materials', color: '#10B981' },
+    { id: '1', name: 'Spiritual', description: 'Spiritual and religious books', color: '#3B82F6' },
+    { id: '2', name: 'Educational', description: 'Educational and learning materials', color: '#10B981' },
     { id: '3', name: 'Youth Ministry', description: 'Youth ministry resources and guides', color: '#8B5CF6' },
-    { id: '4', name: 'Devotionals', description: 'Daily devotionals and spiritual growth', color: '#F59E0B' }
+    { id: '4', name: 'Leadership', description: 'Leadership development and training materials', color: '#F59E0B' },
+    { id: '5', name: 'Bible Study', description: 'Books and resources for Bible study', color: '#8B5CF6' },
+    { id: '6', name: 'Other', description: 'Other categories', color: '#6B7280' }
   ]);
 
   const [newBook, setNewBook] = useState({
     title: '',
     author: '',
     description: '',
-    category: 'Spiritual',
+    category: 'Other',
     isbn: '',
     pages: '',
     language: 'English',
@@ -84,6 +87,7 @@ const LibraryManagement = () => {
 
   const handleAddBook = async () => {
     if (newBook.title && newBook.author && newBook.category && files.bookFile) {
+      setUploading(true);
       try {
         const response = await adminApiService.uploadBook(newBook, files);
         if (response.success) {
@@ -92,7 +96,7 @@ const LibraryManagement = () => {
             title: '',
             author: '',
             description: '',
-            category: 'Spiritual',
+            category: 'Other',
             isbn: '',
             pages: '',
             language: 'English',
@@ -108,6 +112,8 @@ const LibraryManagement = () => {
         }
       } catch (err) {
         alert('Upload error: ' + err.message);
+      } finally {
+        setUploading(false);
       }
     } else {
       alert('Please fill in all required fields and select a book file');
@@ -143,7 +149,7 @@ const LibraryManagement = () => {
         title: '',
         author: '',
         description: '',
-        category: '',
+        category: 'Other',
         isbn: '',
         pages: '',
         language: 'English',
@@ -271,7 +277,7 @@ const LibraryManagement = () => {
                   >
                     <option value="all">All Categories</option>
                     {categories.map(category => (
-                      <option key={category.id} value={category.id}>{category.name}</option>
+                      <option key={category.id} value={category.name}>{category.name}</option>
                     ))}
                   </select>
                 </div>
@@ -331,9 +337,9 @@ const LibraryManagement = () => {
                             </span>
                           )}
                           <span className={`px-2 py-1 text-xs rounded-full ${
-                            book.available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                            book.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                           }`}>
-                            {book.available ? 'Available' : 'Unavailable'}
+                            {book.isActive ? 'Available' : 'Unavailable'}
                           </span>
                         </div>
                       </div>
@@ -406,7 +412,7 @@ const LibraryManagement = () => {
                     
                     <div className="mt-4">
                       <span className="text-xs text-gray-500">
-                        {books.filter(book => book.category === category.id).length} books
+                        {books.filter(book => book.category === category.name).length} books
                       </span>
                     </div>
                   </div>
@@ -474,7 +480,10 @@ const LibraryManagement = () => {
                   type="text"
                   value={newBook.title}
                   onChange={(e) => setNewBook({...newBook, title: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  disabled={uploading}
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                  }`}
                   placeholder="Enter book title"
                 />
               </div>
@@ -485,20 +494,52 @@ const LibraryManagement = () => {
                   type="text"
                   value={newBook.author}
                   onChange={(e) => setNewBook({...newBook, author: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  disabled={uploading}
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                  }`}
                   placeholder="Enter author name"
                 />
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <div className="flex justify-between items-center mb-1">
+                  <label className="block text-sm font-medium text-gray-700">Description</label>
+                  <span className={`text-xs ${
+                    newBook.description.length > 150 
+                      ? 'text-red-500' 
+                      : newBook.description.length > 120 
+                        ? 'text-yellow-500' 
+                        : 'text-gray-500'
+                  }`}>
+                    {newBook.description.length}/150 characters
+                  </span>
+                </div>
                 <textarea
                   value={newBook.description}
-                  onChange={(e) => setNewBook({...newBook, description: e.target.value})}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    if (value.length <= 150) {
+                      setNewBook({...newBook, description: value});
+                    }
+                  }}
                   rows="3"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Enter book description"
+                  disabled={uploading}
+                  maxLength={150}
+                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    uploading 
+                      ? 'bg-gray-100 cursor-not-allowed border-gray-300' 
+                      : newBook.description.length > 150 
+                        ? 'border-red-300 focus:border-red-500 focus:ring-red-500' 
+                        : 'border-gray-300'
+                  }`}
+                  placeholder="Enter book description (max 150 characters for better card display)"
                 />
+                {newBook.description.length > 150 && (
+                  <p className="text-red-500 text-xs mt-1">
+                    Description is too long. Please keep it under 150 characters for better display on library cards.
+                  </p>
+                )}
               </div>
               
               <div className="grid grid-cols-2 gap-4">
@@ -507,11 +548,14 @@ const LibraryManagement = () => {
                   <select
                     value={newBook.category || ''}
                     onChange={(e) => setNewBook({...newBook, category: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    disabled={uploading}
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                    }`}
                   >
                     <option value="">Select category</option>
                     {categories.map(category => (
-                      <option key={category.id} value={category.id}>{category.name}</option>
+                      <option key={category.id} value={category.name}>{category.name}</option>
                     ))}
                   </select>
                 </div>
@@ -520,7 +564,10 @@ const LibraryManagement = () => {
                   <select
                     value={newBook.language || ''}
                     onChange={(e) => setNewBook({...newBook, language: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    disabled={uploading}
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                    }`}
                   >
                     <option value="English">English</option>
                     <option value="Kinyarwanda">Kinyarwanda</option>
@@ -536,7 +583,10 @@ const LibraryManagement = () => {
                     type="text"
                     value={newBook.isbn}
                     onChange={(e) => setNewBook({...newBook, isbn: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    disabled={uploading}
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                    }`}
                     placeholder="Enter ISBN"
                   />
                 </div>
@@ -546,7 +596,10 @@ const LibraryManagement = () => {
                     type="number"
                     value={newBook.pages || ''}
                     onChange={(e) => setNewBook({...newBook, pages: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    disabled={uploading}
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                    }`}
                     placeholder="Enter number of pages"
                   />
                 </div>
@@ -561,7 +614,10 @@ const LibraryManagement = () => {
                     onChange={(e) => setFiles({...files, bookFile: e.target.files[0]})}
                     accept=".pdf,.epub,.doc,.docx"
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    disabled={uploading}
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                    }`}
                   />
                 </div>
                 <div>
@@ -570,7 +626,10 @@ const LibraryManagement = () => {
                     type="file"
                     onChange={(e) => setFiles({...files, coverImage: e.target.files[0]})}
                     accept="image/*"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    disabled={uploading}
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                    }`}
                   />
                 </div>
               </div>
@@ -581,7 +640,10 @@ const LibraryManagement = () => {
                   type="text"
                   value={newBook.tags || ''}
                   onChange={(e) => setNewBook({...newBook, tags: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  disabled={uploading}
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                  }`}
                   placeholder="youth, ministry, spiritual, leadership"
                 />
               </div>
@@ -625,15 +687,35 @@ const LibraryManagement = () => {
                     available: true
                   });
                 }}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                disabled={uploading}
+                className={`flex-1 px-4 py-2 border border-gray-300 rounded-lg transition-colors ${
+                  uploading 
+                    ? 'text-gray-400 cursor-not-allowed' 
+                    : 'text-gray-700 hover:bg-gray-50'
+                }`}
               >
                 Cancel
               </button>
               <button
                 onClick={editingBook ? handleUpdateBook : handleAddBook}
-                className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                disabled={uploading}
+                className={`flex-1 px-4 py-2 rounded-lg transition-colors flex items-center justify-center ${
+                  uploading 
+                    ? 'bg-gray-400 text-gray-200 cursor-not-allowed' 
+                    : 'bg-blue-600 text-white hover:bg-blue-700'
+                }`}
               >
-                {editingBook ? 'Update Book' : 'Add Book'}
+                {uploading ? (
+                  <>
+                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Uploading...
+                  </>
+                ) : (
+                  editingBook ? 'Update Book' : 'Add Book'
+                )}
               </button>
             </div>
           </div>

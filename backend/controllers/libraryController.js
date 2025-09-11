@@ -119,8 +119,24 @@ export const uploadBook = async (req, res) => {
       coverImageData = await uploadToCloudinary(coverImage.buffer, 'ay-rwanda/covers');
     }
 
+    // Determine file format from the original file
+    const getFileFormat = (file) => {
+      if (file.mimetype === 'application/pdf') return 'pdf';
+      if (file.mimetype === 'application/epub+zip') return 'epub';
+      if (file.mimetype === 'application/msword') return 'doc';
+      if (file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') return 'docx';
+      if (file.mimetype === 'text/plain') return 'txt';
+      if (file.mimetype === 'application/rtf') return 'rtf';
+      // Try to get format from filename extension as fallback
+      const extension = file.originalname.split('.').pop().toLowerCase();
+      if (['pdf', 'epub', 'doc', 'docx', 'txt', 'rtf'].includes(extension)) {
+        return extension;
+      }
+      return bookFileData.format || 'unknown';
+    };
+
     // Create book document
-    const book = new Book({
+    const bookData = {
       title,
       author,
       description,
@@ -132,13 +148,14 @@ export const uploadBook = async (req, res) => {
       tags: tags ? tags.split(',').map(tag => tag.trim()) : [],
       fileUrl: bookFileData.secure_url,
       filePublicId: bookFileData.public_id,
-      fileFormat: bookFileData.format,
+      fileFormat: getFileFormat(req.files.bookFile[0]),
       fileSize: bookFileData.bytes,
       coverImageUrl: coverImageData ? coverImageData.secure_url : null,
       coverImagePublicId: coverImageData ? coverImageData.public_id : null,
       uploadedBy: req.user.id // Assuming user is authenticated
-    });
+    };
 
+    const book = new Book(bookData);
     await book.save();
 
     res.status(201).json({
@@ -289,7 +306,7 @@ export const deleteBook = async (req, res) => {
   }
 };
 
-// Read book online (increment view count)
+// Download book (increment view count)
 export const downloadBook = async (req, res) => {
   try {
     const { id } = req.params;
@@ -302,24 +319,27 @@ export const downloadBook = async (req, res) => {
       });
     }
 
-    // Increment view count for online reading
-    await book.incrementViews();
+    // Increment download count
+    await book.incrementDownloads();
+
+    // Generate download URL with attachment flag to force download
+    const downloadUrl = `${book.fileUrl}?flags=attachment`;
 
     res.json({
       success: true,
-      message: 'Book opened for reading',
-      downloadUrl: book.fileUrl,
+      message: 'Book ready for download',
+      downloadUrl: downloadUrl,
       data: {
         title: book.title,
         author: book.author,
-        views: book.views + 1
+        downloads: book.downloads
       }
     });
   } catch (error) {
-    console.error('Read book error:', error);
+    console.error('Download book error:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to open book',
+      message: 'Failed to prepare book for download',
       error: error.message
     });
   }

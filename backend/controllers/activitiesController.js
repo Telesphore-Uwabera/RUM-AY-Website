@@ -125,7 +125,7 @@ export const getRecentActivities = async (req, res) => {
         type: 'user_registered',
         title: 'User Registered',
         description: `${getDisplayName(user)} joined the platform`,
-        user: 'System',
+        user: getDisplayName(user),
         timestamp: user.createdAt,
         icon: 'user',
         color: 'green',
@@ -143,7 +143,7 @@ export const getRecentActivities = async (req, res) => {
         type: 'event_registration',
         title: 'Event Registration',
         description: `${getDisplayName(registration.user)} registered for "${registration.event.title}"`,
-        user: 'System',
+        user: getDisplayName(registration.user),
         timestamp: registration.registrationDate,
         icon: 'ticket',
         color: 'purple',
@@ -151,7 +151,7 @@ export const getRecentActivities = async (req, res) => {
           registrationId: registration._id,
           eventId: registration.event._id,
           eventTitle: registration.event.title,
-          userId: registration.user._id,
+          userId: registration.user?._id || null,
           userName: getDisplayName(registration.user)
         }
       });
@@ -233,8 +233,8 @@ export const getRecentActivities = async (req, res) => {
     // Sort all activities by timestamp (most recent first)
     activities.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
-    // Limit to 20 most recent activities
-    const recentActivities = activities.slice(0, 20);
+    // Limit to 5 most recent activities
+    const recentActivities = activities.slice(0, 5);
 
     res.json({
       success: true,
@@ -256,7 +256,7 @@ export const getRecentActivities = async (req, res) => {
 // Get activities by date range
 export const getActivitiesByDateRange = async (req, res) => {
   try {
-    const { startDate, endDate, limit = 50 } = req.query;
+    const { startDate, endDate, limit = 500 } = req.query;
     
     if (!startDate || !endDate) {
       return res.status(400).json({
@@ -388,7 +388,7 @@ export const getActivitiesByDateRange = async (req, res) => {
           registrationId: registration._id,
           eventId: registration.event._id,
           eventTitle: registration.event.title,
-          userId: registration.user._id,
+          userId: registration.user?._id || null,
           userName: getDisplayName(registration.user)
         }
       });

@@ -17,7 +17,7 @@ export const authenticate = async (req, res, next) => {
       });
     }
 
-    // Debug: Check if JWT_SECRET is available
+    // Check if JWT_SECRET is available
     if (!process.env.JWT_SECRET) {
       console.error('JWT_SECRET not found in environment variables');
       return res.status(500).json({

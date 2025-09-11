@@ -1,18 +1,8 @@
 import News from '../models/News.js';
 import multer from 'multer';
-import { v2 as cloudinary } from 'cloudinary';
-import dotenv from 'dotenv';
+import { uploadToCloudinary, deleteFromCloudinary } from '../config/cloudinary.js';
 import { createNotification } from './notificationsController.js';
 import { notifyAdmins } from '../config/mailer.js';
-
-dotenv.config();
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-  secure: true
-});
 
 const storage = multer.memoryStorage();
 export const uploadNewsImages = multer({ storage }).fields([
@@ -117,12 +107,24 @@ export const createNews = async (req, res) => {
     
     // If tags is a string, convert to array
     if (typeof newsData.tags === 'string' && newsData.tags) {
-      newsData.tags = newsData.tags.split(',').map(tag => tag.trim()).filter(tag => tag);
+      try {
+        // Try to parse if it's a JSON string
+        newsData.tags = JSON.parse(newsData.tags);
+      } catch (e) {
+        // If not JSON, split by comma
+        newsData.tags = newsData.tags.split(',').map(tag => tag.trim()).filter(tag => tag);
+      }
     }
     
     // If author is a string, convert to object
     if (typeof newsData.author === 'string' && newsData.author) {
-      newsData.author = { name: newsData.author };
+      try {
+        // Try to parse if it's a JSON string
+        newsData.author = JSON.parse(newsData.author);
+      } catch (e) {
+        // If not JSON, treat as name
+        newsData.author = { name: newsData.author };
+      }
     }
     
     // Add createdBy
@@ -131,32 +133,43 @@ export const createNews = async (req, res) => {
     // Upload coverImage if provided
     if (req.files && req.files.coverImage && req.files.coverImage[0]) {
       const file = req.files.coverImage[0];
-      const result = await new Promise((resolve, reject) => {
-        cloudinary.uploader.upload_stream(
-          { resource_type: 'image', folder: 'ay-rwanda/news', transformation: [{ width: 1200, height: 675, crop: 'fill', quality: 'auto' }] },
-          (error, uploadResult) => {
-            if (error) return reject(error);
-            resolve(uploadResult);
-          }
-        ).end(file.buffer);
+      const result = await uploadToCloudinary(file.buffer, 'ay-rwanda/news', {
+        width: 1200,
+        height: 675,
+        crop: 'fill',
+        quality: 'auto'
       });
-      newsData.coverImage = { url: result.secure_url, publicId: result.public_id };
+      newsData.images = [{
+        url: result.secure_url,
+        publicId: result.public_id,
+        isMain: true
+      }];
     }
 
     // Upload gallery images if provided
     if (req.files && req.files.images && req.files.images.length > 0) {
       const uploads = await Promise.all(
-        req.files.images.map(f => new Promise((resolve, reject) => {
-          cloudinary.uploader.upload_stream(
-            { resource_type: 'image', folder: 'ay-rwanda/news', transformation: [{ width: 1200, height: 675, crop: 'fill', quality: 'auto' }] },
-            (error, uploadResult) => {
-              if (error) return reject(error);
-              resolve({ url: uploadResult.secure_url, publicId: uploadResult.public_id });
-            }
-          ).end(f.buffer);
-        }))
+        req.files.images.map(async (file) => {
+          const result = await uploadToCloudinary(file.buffer, 'ay-rwanda/news', {
+            width: 1200,
+            height: 675,
+            crop: 'fill',
+            quality: 'auto'
+          });
+          return {
+            url: result.secure_url,
+            publicId: result.public_id,
+            isMain: false
+          };
+        })
       );
-      newsData.images = uploads;
+      
+      // If we already have a cover image, add gallery images to it
+      if (newsData.images && newsData.images.length > 0) {
+        newsData.images = [...newsData.images, ...uploads];
+      } else {
+        newsData.images = uploads;
+      }
     }
 
     const news = new News(newsData);
@@ -207,12 +220,24 @@ export const updateNews = async (req, res) => {
     
     // If tags is a string, convert to array
     if (typeof updateData.tags === 'string' && updateData.tags) {
-      updateData.tags = updateData.tags.split(',').map(tag => tag.trim()).filter(tag => tag);
+      try {
+        // Try to parse if it's a JSON string
+        updateData.tags = JSON.parse(updateData.tags);
+      } catch (e) {
+        // If not JSON, split by comma
+        updateData.tags = updateData.tags.split(',').map(tag => tag.trim()).filter(tag => tag);
+      }
     }
     
     // If author is a string, convert to object
     if (typeof updateData.author === 'string' && updateData.author) {
-      updateData.author = { name: updateData.author };
+      try {
+        // Try to parse if it's a JSON string
+        updateData.author = JSON.parse(updateData.author);
+      } catch (e) {
+        // If not JSON, treat as name
+        updateData.author = { name: updateData.author };
+      }
     }
     
     // Add updatedBy
@@ -221,32 +246,53 @@ export const updateNews = async (req, res) => {
     // Upload new coverImage if provided
     if (req.files && req.files.coverImage && req.files.coverImage[0]) {
       const file = req.files.coverImage[0];
-      const result = await new Promise((resolve, reject) => {
-        cloudinary.uploader.upload_stream(
-          { resource_type: 'image', folder: 'ay-rwanda/news', transformation: [{ width: 1200, height: 675, crop: 'fill', quality: 'auto' }] },
-          (error, uploadResult) => {
-            if (error) return reject(error);
-            resolve(uploadResult);
-          }
-        ).end(file.buffer);
+      const result = await uploadToCloudinary(file.buffer, 'ay-rwanda/news', {
+        width: 1200,
+        height: 675,
+        crop: 'fill',
+        quality: 'auto'
       });
-      updateData.coverImage = { url: result.secure_url, publicId: result.public_id };
+      
+      // Delete old cover image if exists
+      if (news.images && news.images.length > 0) {
+        const oldCover = news.images.find(img => img.isMain);
+        if (oldCover && oldCover.publicId) {
+          try {
+            await deleteFromCloudinary(oldCover.publicId);
+          } catch (deleteError) {
+            console.error('Error deleting old cover image:', deleteError);
+          }
+        }
+      }
+      
+      updateData.images = [{
+        url: result.secure_url,
+        publicId: result.public_id,
+        isMain: true
+      }];
     }
 
     // Upload any new gallery images
     if (req.files && req.files.images && req.files.images.length > 0) {
       const uploads = await Promise.all(
-        req.files.images.map(f => new Promise((resolve, reject) => {
-          cloudinary.uploader.upload_stream(
-            { resource_type: 'image', folder: 'ay-rwanda/news', transformation: [{ width: 1200, height: 675, crop: 'fill', quality: 'auto' }] },
-            (error, uploadResult) => {
-              if (error) return reject(error);
-              resolve({ url: uploadResult.secure_url, publicId: uploadResult.public_id });
-            }
-          ).end(f.buffer);
-        }))
+        req.files.images.map(async (file) => {
+          const result = await uploadToCloudinary(file.buffer, 'ay-rwanda/news', {
+            width: 1200,
+            height: 675,
+            crop: 'fill',
+            quality: 'auto'
+          });
+          return {
+            url: result.secure_url,
+            publicId: result.public_id,
+            isMain: false
+          };
+        })
       );
-      updateData.images = [ ...(news.images || []), ...uploads ];
+      
+      // Keep existing images and add new ones
+      const existingImages = news.images || [];
+      updateData.images = [...existingImages, ...uploads];
     }
 
     Object.assign(news, updateData);
@@ -279,6 +325,19 @@ export const deleteNews = async (req, res) => {
       });
     }
 
+    // Delete images from Cloudinary
+    if (news.images && news.images.length > 0) {
+      for (const image of news.images) {
+        if (image.publicId) {
+          try {
+            await deleteFromCloudinary(image.publicId);
+          } catch (deleteError) {
+            console.error('Error deleting image from Cloudinary:', deleteError);
+          }
+        }
+      }
+    }
+
     await News.findByIdAndDelete(req.params.id);
 
     res.json({
@@ -290,6 +349,93 @@ export const deleteNews = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Failed to delete news',
+      error: error.message
+    });
+  }
+};
+
+// Increment views
+export const incrementViews = async (req, res) => {
+  try {
+    const news = await News.findById(req.params.id);
+    
+    if (!news) {
+      return res.status(404).json({
+        success: false,
+        message: 'News not found'
+      });
+    }
+
+    await news.incrementViews();
+
+    res.json({
+      success: true,
+      message: 'Views incremented successfully',
+      data: { views: news.views }
+    });
+  } catch (error) {
+    console.error('Increment views error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to increment views',
+      error: error.message
+    });
+  }
+};
+
+// Like news
+export const likeNews = async (req, res) => {
+  try {
+    const news = await News.findById(req.params.id);
+    
+    if (!news) {
+      return res.status(404).json({
+        success: false,
+        message: 'News not found'
+      });
+    }
+
+    await news.like();
+
+    res.json({
+      success: true,
+      message: 'News liked successfully',
+      data: { likes: news.likes }
+    });
+  } catch (error) {
+    console.error('Like news error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to like news',
+      error: error.message
+    });
+  }
+};
+
+// Share news
+export const shareNews = async (req, res) => {
+  try {
+    const news = await News.findById(req.params.id);
+    
+    if (!news) {
+      return res.status(404).json({
+        success: false,
+        message: 'News not found'
+      });
+    }
+
+    await news.share();
+
+    res.json({
+      success: true,
+      message: 'News shared successfully',
+      data: { shares: news.shares }
+    });
+  } catch (error) {
+    console.error('Share news error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to share news',
       error: error.message
     });
   }

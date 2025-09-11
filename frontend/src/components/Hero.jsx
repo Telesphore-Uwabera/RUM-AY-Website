@@ -49,7 +49,7 @@ const Hero = () => {
 
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
-      <div className="relative" style={{height: '450px', overflow: 'hidden'}}>
+      <div className="relative h-64 sm:h-80 md:h-96 lg:h-[450px] overflow-hidden">
         <img
           src={slides[currentSlide].image}
           alt={slides[currentSlide].title}
@@ -60,11 +60,11 @@ const Hero = () => {
         <div className="absolute inset-0 bg-black bg-opacity-40"></div>
         
         {/* Content */}
-        <div className="absolute bottom-0 left-0 p-6 text-white">
-          <h1 className="text-3xl font-bold mb-2 text-yellow-400">
+        <div className="absolute bottom-0 left-0 p-4 sm:p-6 text-white">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-2 text-yellow-400">
             {slides[currentSlide].title}
           </h1>
-          <p className="text-lg">
+          <p className="text-sm sm:text-base md:text-lg">
             {slides[currentSlide].subtitle}
           </p>
         </div>

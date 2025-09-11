@@ -11,19 +11,56 @@ const UpcomingEvents = () => {
     const fetchEvents = async () => {
       try {
         setLoading(true)
+        console.log('UpcomingEvents: Fetching events from API...')
         const response = await apiService.getAllEvents()
+        console.log('UpcomingEvents: API response:', response)
         
         if (response.success) {
-          // Filter for upcoming events and limit to 3
-          const upcomingEvents = response.data
-            .filter(event => new Date(event.startDate) > new Date())
-            .slice(0, 3)
+          console.log('UpcomingEvents: All events:', response.data)
+          const now = new Date()
+          console.log('UpcomingEvents: Current date:', now)
+          
+          // Get all events and sort by start date (upcoming first, then recent)
+          const allEvents = response.data
+            .map(event => ({
+              ...event,
+              eventDate: new Date(event.startDate),
+              date: {
+                day: new Date(event.startDate).getDate().toString(),
+                month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+                dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
+              }
+            }))
+            .sort((a, b) => {
+              // Sort upcoming events first (by start date ascending)
+              // Then recent events (by start date descending)
+              const aIsUpcoming = a.eventDate > now
+              const bIsUpcoming = b.eventDate > now
+              
+              if (aIsUpcoming && !bIsUpcoming) return -1
+              if (!aIsUpcoming && bIsUpcoming) return 1
+              
+              if (aIsUpcoming && bIsUpcoming) {
+                return a.eventDate - b.eventDate // Upcoming: earliest first
+              } else {
+                return b.eventDate - a.eventDate // Past: most recent first
+              }
+            })
+          
+          // Take exactly 3 events
+          const upcomingEvents = allEvents.slice(0, 3)
+          
+          console.log('UpcomingEvents: All events sorted:', allEvents.map(e => ({ title: e.title, date: e.eventDate, isUpcoming: e.eventDate > now })))
+          console.log('UpcomingEvents: Selected 3 events:', upcomingEvents.map(e => ({ title: e.title, date: e.eventDate })))
+          
+          console.log('UpcomingEvents: Filtered upcoming events:', upcomingEvents)
           setEvents(upcomingEvents)
         } else {
+          console.error('UpcomingEvents: API returned success: false', response)
           setError('Failed to fetch events')
         }
       } catch (err) {
-        console.error('Error fetching events:', err)
+        console.error('UpcomingEvents: Error fetching events:', err)
         setError('Failed to load events')
       } finally {
         setLoading(false)
@@ -75,13 +112,13 @@ const UpcomingEvents = () => {
   return (
     <div className="py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-orange-800 mb-4 animate-pulse">Upcoming Events</h2>
-          <p className="text-lg text-orange-600 max-w-2xl mx-auto">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl font-bold text-orange-800 mb-3 sm:mb-4 animate-pulse">Upcoming Events</h2>
+          <p className="text-base sm:text-lg text-orange-600 max-w-2xl mx-auto px-4">
             Join us for exciting adventures and spiritual growth
           </p>
-          {loading && <p className="text-orange-500 mt-2">Loading events...</p>}
-          {error && <p className="text-red-500 mt-2">Using sample events</p>}
+          {loading && <p className="text-orange-500 mt-2 text-sm">Loading events...</p>}
+          {error && <p className="text-red-500 mt-2 text-sm">Using sample events</p>}
         </div>
         
         {displayEvents.length > 0 ? (
@@ -102,7 +139,7 @@ const UpcomingEvents = () => {
                 <div className="absolute top-4 left-4">
                   <div className="bg-white/90 backdrop-blur-sm rounded-t-lg px-3 py-1 text-center min-w-[50px]">
                     <span className="text-xs font-medium text-orange-800">
-                      {event.date?.month || new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' })}
+                      {event.date?.dayName || new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })}
                     </span>
                   </div>
                   <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-3 py-2 rounded-b-lg text-center min-w-[50px]">
@@ -117,11 +154,11 @@ const UpcomingEvents = () => {
                 
                 {/* Title Overlay */}
                 <div className="absolute bottom-4 left-4">
-                  <h3 className="text-xl font-bold text-white drop-shadow-lg">{event.title}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-black drop-shadow-lg bg-white/80 px-2 py-1 rounded">{event.title}</h3>
                 </div>
               </div>
               
-              <div className="p-6">
+              <div className="p-4 sm:p-6">
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-4">
                   {(event.tags || []).map((tag, tagIndex) => (

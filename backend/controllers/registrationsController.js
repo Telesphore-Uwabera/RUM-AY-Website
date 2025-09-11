@@ -109,10 +109,10 @@ export const getRegistrationById = async (req, res) => {
 // Create new registration (Public)
 export const createRegistration = async (req, res) => {
   try {
-    const { eventId, userId, emergencyContact, specialNeeds, dietaryRestrictions } = req.body;
+    const { eventId, registrationData } = req.body;
 
     // Check if event exists
-    const event = events.find(e => e.id === eventId);
+    const event = await Event.findById(eventId);
     if (!event) {
       return res.status(404).json({
         success: false,
@@ -122,7 +122,11 @@ export const createRegistration = async (req, res) => {
     }
 
     // Check if user already registered for this event
-    const existingRegistration = registrations.find(r => r.eventId === eventId && r.userId === userId);
+    const existingRegistration = await Registration.findOne({ 
+      event: eventId, 
+      'registrationData.email': registrationData.email,
+      isActive: true 
+    });
     if (existingRegistration) {
       return res.status(400).json({
         success: false,
@@ -132,8 +136,12 @@ export const createRegistration = async (req, res) => {
     }
 
     // Check if event is full
-    const eventRegistrations = registrations.filter(r => r.eventId === eventId && r.status === 'approved');
-    if (eventRegistrations.length >= event.maxParticipants) {
+    const confirmedRegistrations = await Registration.countDocuments({ 
+      event: eventId, 
+      status: 'Confirmed', 
+      isActive: true 
+    });
+    if (event.capacity && confirmedRegistrations >= event.capacity) {
       return res.status(400).json({
         success: false,
         error: 'Event is full',
@@ -141,20 +149,21 @@ export const createRegistration = async (req, res) => {
       });
     }
 
-    const newRegistration = {
-      id: Date.now().toString(),
-      eventId,
-      userId,
-      status: 'pending',
-      registrationDate: new Date().toISOString(),
-      emergencyContact,
-      specialNeeds: specialNeeds || 'None',
-      dietaryRestrictions: dietaryRestrictions || 'None',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
+    // Create new registration
+    const newRegistration = new Registration({
+      event: eventId,
+      user: req.user?.id || null, // Allow null for public registrations
+      registrationData,
+      status: 'Pending',
+      paymentStatus: 'Pending',
+      paymentAmount: event.registrationFee?.amount || 0,
+      createdBy: req.user?.id || null
+    });
 
-    registrations.push(newRegistration);
+    await newRegistration.save();
+
+    // Update event registration count
+    await event.updateRegistrationCount();
 
     res.status(201).json({
       success: true,
@@ -162,6 +171,7 @@ export const createRegistration = async (req, res) => {
       message: 'Registration created successfully'
     });
   } catch (error) {
+    console.error('Create registration error:', error);
     res.status(500).json({
       success: false,
       error: 'Failed to create registration',
@@ -176,8 +186,8 @@ export const updateRegistration = async (req, res) => {
     const { id } = req.params;
     const updateData = req.body;
 
-    const registrationIndex = registrations.findIndex(r => r.id === id);
-    if (registrationIndex === -1) {
+    const registration = await Registration.findById(id);
+    if (!registration) {
       return res.status(404).json({
         success: false,
         error: 'Registration not found',
@@ -185,18 +195,26 @@ export const updateRegistration = async (req, res) => {
       });
     }
 
-    registrations[registrationIndex] = { 
-      ...registrations[registrationIndex], 
-      ...updateData, 
-      updatedAt: new Date().toISOString() 
-    };
+    // Update registration
+    Object.assign(registration, updateData);
+    registration.updatedBy = req.user?.id;
+    await registration.save();
+
+    // Update event registration count if status changed
+    if (updateData.status) {
+      const event = await Event.findById(registration.event);
+      if (event) {
+        await event.updateRegistrationCount();
+      }
+    }
 
     res.json({
       success: true,
-      data: registrations[registrationIndex],
+      data: registration,
       message: 'Registration updated successfully'
     });
   } catch (error) {
+    console.error('Update registration error:', error);
     res.status(500).json({
       success: false,
       error: 'Failed to update registration',

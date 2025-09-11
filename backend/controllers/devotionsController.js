@@ -1,20 +1,8 @@
 import Devotion from '../models/Devotion.js';
-import { v2 as cloudinary } from 'cloudinary';
+import { uploadToCloudinary, deleteFromCloudinary } from '../config/cloudinary.js';
 import multer from 'multer';
-import dotenv from 'dotenv';
 import { notifyAdmins } from '../config/mailer.js';
 import { createNotification } from './notificationsController.js';
-
-// Load environment variables
-dotenv.config();
-
-// Configure Cloudinary
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-  secure: true
-});
 
 // Configure multer for memory storage
 const storage = multer.memoryStorage();
@@ -175,6 +163,10 @@ export const createDevotion = async (req, res) => {
       author: req.body.author || {},
       content: req.body.content,
       prayer: req.body.prayer,
+      date: req.body.date || new Date(),
+      category: req.body.category || 'Prayer',
+      targetAudience: req.body.targetAudience || 'All',
+      tags: Array.isArray(req.body.tags) ? req.body.tags : (req.body.tags ? req.body.tags.split(',').map(tag => tag.trim()) : []),
       isPublished: req.body.isPublished === 'true',
       isFeatured: req.body.isFeatured === 'true',
       createdBy: req.user.id,
@@ -184,29 +176,18 @@ export const createDevotion = async (req, res) => {
     // Upload image to Cloudinary if provided
     if (req.file) {
       try {
-        const result = await new Promise((resolve, reject) => {
-          cloudinary.uploader.upload_stream(
-            {
-              resource_type: 'image',
-              folder: 'ay-rwanda/devotions',
-              transformation: [
-                { width: 800, height: 600, crop: 'fill', quality: 'auto' }
-              ]
-            },
-            (error, result) => {
-              if (error) {
-                reject(error);
-              } else {
-                resolve({
-                  url: result.secure_url,
-                  publicId: result.public_id
-                });
-              }
-            }
-          ).end(req.file.buffer);
+        const result = await uploadToCloudinary(req.file.buffer, 'ay-rwanda/devotions', {
+          width: 800,
+          height: 600,
+          crop: 'fill',
+          quality: 'auto'
         });
         
-        devotionData.image = result;
+        devotionData.images = [{
+          url: result.secure_url,
+          publicId: result.public_id,
+          isMain: true
+        }];
       } catch (uploadError) {
         console.error('Image upload error:', uploadError);
         return res.status(500).json({
@@ -313,6 +294,19 @@ export const deleteDevotion = async (req, res) => {
         success: false,
         message: 'Devotion not found'
       });
+    }
+
+    // Delete images from Cloudinary
+    if (devotion.images && devotion.images.length > 0) {
+      for (const image of devotion.images) {
+        if (image.publicId) {
+          try {
+            await deleteFromCloudinary(image.publicId);
+          } catch (deleteError) {
+            console.error('Error deleting image from Cloudinary:', deleteError);
+          }
+        }
+      }
     }
 
     await Devotion.findByIdAndDelete(req.params.id);

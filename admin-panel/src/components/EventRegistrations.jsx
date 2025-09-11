@@ -18,6 +18,9 @@ const EventRegistrations = () => {
   const [error, setError] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
+  const [selectedRegistration, setSelectedRegistration] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+  const [actionLoading, setActionLoading] = useState(null);
 
   // No fallback data - show empty state when no registrations
 
@@ -101,6 +104,66 @@ const EventRegistrations = () => {
     const id = typeof eventId === 'string' ? eventId : eventId?._id || eventId?.id;
     const event = displayEvents.find(e => e._id === id);
     return event ? event.title : 'Unknown Event';
+  };
+
+  // Action handlers
+  const handleViewRegistration = (registration) => {
+    setSelectedRegistration(registration);
+    setShowModal(true);
+  };
+
+  const handleApproveRegistration = async (registrationId) => {
+    try {
+      setActionLoading(registrationId);
+      const response = await adminApiService.updateRegistrationStatus(registrationId, 'Confirmed');
+      
+      if (response.success) {
+        // Update local state
+        setRegistrations(prev => 
+          prev.map(reg => 
+            reg._id === registrationId 
+              ? { ...reg, status: 'Confirmed' }
+              : reg
+          )
+        );
+        alert('Registration approved successfully!');
+      } else {
+        alert('Failed to approve registration');
+      }
+    } catch (error) {
+      console.error('Error approving registration:', error);
+      alert('Error approving registration');
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleRejectRegistration = async (registrationId) => {
+    if (window.confirm('Are you sure you want to reject this registration?')) {
+      try {
+        setActionLoading(registrationId);
+        const response = await adminApiService.updateRegistrationStatus(registrationId, 'Rejected');
+        
+        if (response.success) {
+          // Update local state
+          setRegistrations(prev => 
+            prev.map(reg => 
+              reg._id === registrationId 
+                ? { ...reg, status: 'Rejected' }
+                : reg
+            )
+          );
+          alert('Registration rejected successfully!');
+        } else {
+          alert('Failed to reject registration');
+        }
+      } catch (error) {
+        console.error('Error rejecting registration:', error);
+        alert('Error rejecting registration');
+      } finally {
+        setActionLoading(null);
+      }
+    }
   };
 
   if (loading) {
@@ -242,10 +305,10 @@ const EventRegistrations = () => {
                         </div>
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">
-                            {registration.user?.name || 'Unknown User'}
+                            {registration.user?.name || registration.registrationData?.fullName || 'Unknown User'}
                           </div>
                           <div className="text-sm text-gray-500">
-                            ID: {registration.user?._id || (typeof registration.user === 'string' ? registration.user : 'N/A')}
+                            {registration.user?._id ? `ID: ${registration.user._id}` : 'Public Registration'}
                           </div>
                         </div>
                       </div>
@@ -261,12 +324,12 @@ const EventRegistrations = () => {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center text-sm text-gray-900">
                         <EnvelopeIcon className="h-4 w-4 text-gray-400 mr-2" />
-                        {registration.user?.email || 'No email'}
+                        {registration.user?.email || registration.registrationData?.email || 'No email'}
                       </div>
-                      {registration.user?.phone && (
+                      {(registration.user?.phone || registration.registrationData?.phone) && (
                         <div className="flex items-center text-sm text-gray-500 mt-1">
                           <PhoneIcon className="h-4 w-4 text-gray-400 mr-2" />
-                          {registration.user.phone}
+                          {registration.user?.phone || registration.registrationData?.phone}
                         </div>
                       )}
                     </td>
@@ -280,14 +343,42 @@ const EventRegistrations = () => {
                       {new Date(registration.registrationDate).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                      <button className="text-blue-600 hover:text-blue-900 mr-3">
+                      <button 
+                        onClick={() => handleViewRegistration(registration)}
+                        className="text-blue-600 hover:text-blue-900 mr-3"
+                        title="View Details"
+                      >
                         <EyeIcon className="h-4 w-4" />
                       </button>
-                      <button className="text-green-600 hover:text-green-900 mr-3">
-                        <CheckCircleIcon className="h-4 w-4" />
+                      <button 
+                        onClick={() => handleApproveRegistration(registration._id)}
+                        disabled={actionLoading === registration._id || registration.status === 'Confirmed'}
+                        className={`mr-3 ${registration.status === 'Confirmed' 
+                          ? 'text-gray-400 cursor-not-allowed' 
+                          : 'text-green-600 hover:text-green-900'
+                        } ${actionLoading === registration._id ? 'opacity-50' : ''}`}
+                        title="Approve Registration"
+                      >
+                        {actionLoading === registration._id ? (
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-green-600"></div>
+                        ) : (
+                          <CheckCircleIcon className="h-4 w-4" />
+                        )}
                       </button>
-                      <button className="text-red-600 hover:text-red-900">
-                        <XCircleIcon className="h-4 w-4" />
+                      <button 
+                        onClick={() => handleRejectRegistration(registration._id)}
+                        disabled={actionLoading === registration._id || registration.status === 'Rejected'}
+                        className={`${registration.status === 'Rejected' 
+                          ? 'text-gray-400 cursor-not-allowed' 
+                          : 'text-red-600 hover:text-red-900'
+                        } ${actionLoading === registration._id ? 'opacity-50' : ''}`}
+                        title="Reject Registration"
+                      >
+                        {actionLoading === registration._id ? (
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-red-600"></div>
+                        ) : (
+                          <XCircleIcon className="h-4 w-4" />
+                        )}
                       </button>
                     </td>
                   </tr>
@@ -297,6 +388,137 @@ const EventRegistrations = () => {
           </div>
         )}
       </div>
+
+      {/* Registration Details Modal */}
+      {showModal && selectedRegistration && (
+        <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+          <div className="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+            <div className="mt-3">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-medium text-gray-900">Registration Details</h3>
+                <button
+                  onClick={() => setShowModal(false)}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  <XCircleIcon className="h-6 w-6" />
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                {/* Personal Information */}
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <h4 className="font-semibold text-gray-900 mb-2">Personal Information</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Full Name:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.fullName || 'N/A'}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Email:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.email || 'N/A'}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Phone:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.phone || 'N/A'}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Age:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.age || 'N/A'}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Gender:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.gender || 'N/A'}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Club:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.club || 'N/A'}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Emergency Contact */}
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <h4 className="font-semibold text-gray-900 mb-2">Emergency Contact</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Name:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.emergencyContact?.name || 'N/A'}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Phone:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.emergencyContact?.phone || 'N/A'}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Medical Information */}
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <h4 className="font-semibold text-gray-900 mb-2">Medical Information</h4>
+                  <div className="space-y-2">
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Dietary Restrictions:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.medicalInfo?.dietaryRestrictions || 'None'}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Medical Conditions:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.medicalInfo?.conditions || 'None'}</p>
+                    </div>
+                    <div>
+                      <span className="text-sm font-medium text-gray-500">Special Requests:</span>
+                      <p className="text-sm text-gray-900">{selectedRegistration.registrationData?.specialRequests || 'None'}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Registration Status */}
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <h4 className="font-semibold text-gray-900 mb-2">Registration Status</h4>
+                  <div className="flex items-center space-x-4">
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(selectedRegistration.status)}`}>
+                      {getStatusIcon(selectedRegistration.status)}
+                      <span className="ml-1 capitalize">{selectedRegistration.status}</span>
+                    </span>
+                    <span className="text-sm text-gray-500">
+                      Registered: {new Date(selectedRegistration.registrationDate).toLocaleDateString()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex justify-end space-x-3">
+                <button
+                  onClick={() => setShowModal(false)}
+                  className="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400"
+                >
+                  Close
+                </button>
+                {selectedRegistration.status === 'Pending' && (
+                  <>
+                    <button
+                      onClick={() => {
+                        handleApproveRegistration(selectedRegistration._id);
+                        setShowModal(false);
+                      }}
+                      className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      onClick={() => {
+                        handleRejectRegistration(selectedRegistration._id);
+                        setShowModal(false);
+                      }}
+                      className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
+                    >
+                      Reject
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

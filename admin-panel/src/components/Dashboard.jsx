@@ -14,6 +14,9 @@ const Dashboard = ({ onNavigate }) => {
   const [loading, setLoading] = useState(true);
   const [recentActivities, setRecentActivities] = useState([]);
   const [recentLoading, setRecentLoading] = useState(true);
+  const [showAllActivities, setShowAllActivities] = useState(false);
+  const [allActivities, setAllActivities] = useState([]);
+  const [allActivitiesLoading, setAllActivitiesLoading] = useState(false);
 
   useEffect(() => {
     fetchDashboardData();
@@ -139,6 +142,33 @@ const Dashboard = ({ onNavigate }) => {
       setRecentActivities([]);
     } finally {
       setRecentLoading(false);
+    }
+  };
+
+  const fetchAllActivities = async () => {
+    try {
+      setAllActivitiesLoading(true);
+      // Get activities from the last 30 days with a higher limit
+      const endDate = new Date();
+      const startDate = new Date();
+      startDate.setDate(startDate.getDate() - 30);
+      
+      const response = await adminApiService.getActivitiesByDateRange(
+        startDate.toISOString().split('T')[0],
+        endDate.toISOString().split('T')[0],
+        50 // Get up to 50 activities
+      );
+      
+      if (response.success) {
+        setAllActivities(response.data);
+      } else {
+        setAllActivities([]);
+      }
+    } catch (err) {
+      console.error('Error fetching all activities:', err);
+      setAllActivities([]);
+    } finally {
+      setAllActivitiesLoading(false);
     }
   };
 
@@ -327,7 +357,10 @@ const Dashboard = ({ onNavigate }) => {
               )}
               <div className="mt-4 pt-4 border-t border-gray-100">
                 <button
-                  onClick={() => onNavigate && onNavigate('activities')}
+                  onClick={() => {
+                    setShowAllActivities(true);
+                    fetchAllActivities();
+                  }}
                   className="text-sm text-blue-600 hover:text-blue-700 font-medium"
                 >
                   View all activities →
@@ -414,6 +447,69 @@ const Dashboard = ({ onNavigate }) => {
           </div>
         </div>
       </div>
+
+      {/* All Activities Modal */}
+      {showAllActivities && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-gray-900">All Activities</h3>
+                <button
+                  onClick={() => setShowAllActivities(false)}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              {allActivitiesLoading ? (
+                <div className="text-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                  <p className="text-gray-500 mt-2">Loading activities...</p>
+                </div>
+              ) : allActivities.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-gray-500">No activities found</p>
+                </div>
+              ) : (
+                <div className="space-y-4 max-h-96 overflow-y-auto">
+                  {allActivities.map((activity) => (
+                    <div key={activity.id} className="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
+                      <div className={`w-2 h-2 ${getDotColorClass(activity.color)} rounded-full mt-2`}></div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium text-gray-900">{activity.title}</p>
+                        <p className="text-sm text-gray-600 mt-1">{activity.description}</p>
+                        <div className="flex items-center space-x-2 mt-1">
+                          <span className="text-xs text-gray-500">by {activity.user}</span>
+                          <span className="text-xs text-gray-400">•</span>
+                          <span className="text-xs text-gray-400">{formatTimeAgo(activity.timestamp)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-6 pt-4 border-t border-gray-200">
+                <div className="flex justify-between items-center">
+                  <p className="text-sm text-gray-500">
+                    Showing {allActivities.length} activities from the last 30 days
+                  </p>
+                  <button
+                    onClick={() => setShowAllActivities(false)}
+                    className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

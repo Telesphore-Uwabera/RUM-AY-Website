@@ -89,6 +89,16 @@ const Header = () => {
             >
               Events
             </Link>
+            <Link
+              to="/news"
+              className={`nav-link px-4 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 ${
+                isActive('/news') 
+                  ? 'bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg' 
+                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:shadow-md'
+              }`}
+            >
+              News
+            </Link>
             
             {/* Clubs Dropdown */}
             <div className="relative group">
@@ -177,56 +187,67 @@ const Header = () => {
         <div className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden ${
           isMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}>
-          <div className="px-2 pt-2 pb-4 space-y-2 sm:px-3 bg-gradient-to-b from-white to-blue-50 shadow-xl rounded-xl mt-3 border border-blue-200 max-h-96 overflow-y-auto">
+          <div className="px-2 pt-2 pb-3 space-y-1.5 sm:px-3 bg-gradient-to-b from-white to-blue-50 shadow-xl rounded-xl mt-2 border border-blue-200 max-h-96 overflow-y-auto">
             <Link
               to="/"
-              className={`block px-4 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105 ${
+              className={`block px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105 ${
                 isActive('/') 
                   ? 'bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg' 
                   : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              🏠 Home
+              Home
             </Link>
             <Link
               to="/about"
-              className={`block px-4 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105 ${
+              className={`block px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105 ${
                 isActive('/about') 
                   ? 'bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg' 
                   : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              ℹ️ About
+              About
             </Link>
             <Link
               to="/events"
-              className={`block px-4 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105 ${
+              className={`block px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105 ${
                 isActive('/events') 
                   ? 'bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg' 
                   : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              📅 Events
+              Events
+            </Link>
+            <Link
+              to="/news"
+              className={`block px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105 ${
+                isActive('/news') 
+                  ? 'bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg' 
+                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:shadow-md'
+              }`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              News
             </Link>
             
             {/* Mobile Clubs Section */}
-            <div className="px-4 py-3 bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg border border-blue-300">
-              <div className="text-sm font-bold text-blue-900 mb-3 flex items-center">
-                🎯 Clubs & PCM
+            <div className="px-3 py-2 bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg border border-blue-300">
+              <div className="text-xs font-bold text-blue-900 mb-2 flex items-center">
+                Clubs & PCM
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 {clubs.map((club, index) => (
                   <Link
                     key={index}
                     to={club.path}
-                    className="block px-4 py-2 text-sm text-gray-800 hover:bg-white hover:text-blue-900 rounded-lg transition-all duration-200 transform hover:translate-x-1 hover:shadow-md border border-transparent hover:border-blue-300"
+                    className="block px-3 py-1.5 text-xs text-gray-800 hover:bg-white hover:text-blue-900 rounded-lg transition-all duration-200 transform hover:translate-x-1 hover:shadow-md border border-transparent hover:border-blue-300"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-2 h-2 rounded-full ${club.color.replace('text-', 'bg-')} shadow-sm`}></div>
+                    <div className="flex items-center space-x-2">
+                      <div className={`w-1.5 h-1.5 rounded-full ${club.color.replace('text-', 'bg-')} shadow-sm`}></div>
                       <span className="font-medium">{club.name}</span>
                     </div>
                   </Link>
@@ -236,25 +257,25 @@ const Header = () => {
 
             <Link
               to="/library"
-              className={`block px-4 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105 ${
+              className={`block px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105 ${
                 isActive('/library') 
                   ? 'bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg' 
                   : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              📚 Library
+              Library
             </Link>
             <Link
               to="/contact"
-              className={`block px-4 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105 ${
+              className={`block px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105 ${
                 isActive('/contact') 
                   ? 'bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg' 
                   : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              📞 Contact Us
+              Contact Us
             </Link>
           </div>
         </div>

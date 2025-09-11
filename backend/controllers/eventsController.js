@@ -1,20 +1,8 @@
 import Event from '../models/Event.js';
-import { v2 as cloudinary } from 'cloudinary';
+import { uploadToCloudinary, deleteFromCloudinary } from '../config/cloudinary.js';
 import multer from 'multer';
-import dotenv from 'dotenv';
 import { notifyAdmins } from '../config/mailer.js';
 import { createNotification } from './notificationsController.js';
-
-// Load environment variables
-dotenv.config();
-
-// Configure Cloudinary
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-  secure: true
-});
 
 // Configure multer for memory storage
 const storage = multer.memoryStorage();
@@ -38,7 +26,7 @@ export const uploadEventImages = upload.array('images', 5); // Max 5 images
 // Get all events
 export const getAllEvents = async (req, res) => {
   try {
-    const { page = 1, limit = 10, eventType, location, upcoming, featured } = req.query;
+    const { page = 1, limit = 20, eventType, location, upcoming, featured } = req.query;
     
     const query = { isActive: true, status: 'Published' };
     
@@ -58,6 +46,10 @@ export const getAllEvents = async (req, res) => {
       .skip((page - 1) * limit);
 
     const total = await Event.countDocuments(query);
+
+    console.log('Events query:', query);
+    console.log('Events found:', events.length);
+    console.log('Events data:', events);
 
     res.json({
       success: true,
@@ -82,8 +74,7 @@ export const getAllEvents = async (req, res) => {
 export const getEventById = async (req, res) => {
   try {
     const event = await Event.findById(req.params.id)
-      .populate('createdBy', 'name email')
-      .populate('upcomingEvents', 'title startDate');
+      .populate('createdBy', 'name email');
 
     if (!event) {
       return res.status(404).json({
@@ -216,32 +207,22 @@ export const createEvent = async (req, res) => {
 
     // Upload images to Cloudinary if any
     if (req.files && req.files.length > 0) {
-      const uploadPromises = req.files.map(file => {
-        return new Promise((resolve, reject) => {
-          cloudinary.uploader.upload_stream(
-            {
-              resource_type: 'image',
-              folder: 'ay-rwanda/events',
-              transformation: [
-                { width: 800, height: 600, crop: 'fill', quality: 'auto' }
-              ]
-            },
-            (error, result) => {
-              if (error) {
-                reject(error);
-              } else {
-                resolve({
-                  url: result.secure_url,
-                  publicId: result.public_id
-                });
-              }
-            }
-          ).end(file.buffer);
-        });
-      });
-
       try {
-        const uploadedImages = await Promise.all(uploadPromises);
+        const uploadedImages = await Promise.all(
+          req.files.map(async (file, index) => {
+            const result = await uploadToCloudinary(file.buffer, 'ay-rwanda/events', {
+              width: 800,
+              height: 600,
+              crop: 'fill',
+              quality: 'auto'
+            });
+            return {
+              url: result.secure_url,
+              publicId: result.public_id,
+              isMain: index === 0 // First image is main
+            };
+          })
+        );
         eventData.images = uploadedImages;
       } catch (uploadError) {
         console.error('Image upload error:', uploadError);
@@ -311,33 +292,21 @@ export const updateEvent = async (req, res) => {
     // Handle image uploads if provided
     if (req.files && req.files.length > 0) {
       try {
-        const uploadedImages = [];
-        
-        for (const file of req.files) {
-          const result = await new Promise((resolve, reject) => {
-            cloudinary.uploader.upload_stream(
-              {
-                resource_type: 'image',
-                folder: 'ay-rwanda/events',
-                transformation: [
-                  { width: 800, height: 600, crop: 'fill', quality: 'auto' }
-                ]
-              },
-              (error, result) => {
-                if (error) {
-                  reject(error);
-                } else {
-                  resolve({
-                    url: result.secure_url,
-                    publicId: result.public_id
-                  });
-                }
-              }
-            ).end(file.buffer);
-          });
-          
-          uploadedImages.push(result);
-        }
+        const uploadedImages = await Promise.all(
+          req.files.map(async (file) => {
+            const result = await uploadToCloudinary(file.buffer, 'ay-rwanda/events', {
+              width: 800,
+              height: 600,
+              crop: 'fill',
+              quality: 'auto'
+            });
+            return {
+              url: result.secure_url,
+              publicId: result.public_id,
+              isMain: false
+            };
+          })
+        );
         
         // Add new images to existing ones
         event.images = [...(event.images || []), ...uploadedImages];
@@ -382,6 +351,32 @@ export const deleteEvent = async (req, res) => {
         success: false,
         message: 'Event not found'
       });
+    }
+
+    // Delete images from Cloudinary
+    if (event.images && event.images.length > 0) {
+      for (const image of event.images) {
+        if (image.publicId) {
+          try {
+            await deleteFromCloudinary(image.publicId);
+          } catch (deleteError) {
+            console.error('Error deleting image from Cloudinary:', deleteError);
+          }
+        }
+      }
+    }
+
+    // Delete documents from Cloudinary
+    if (event.documents && event.documents.length > 0) {
+      for (const document of event.documents) {
+        if (document.publicId) {
+          try {
+            await deleteFromCloudinary(document.publicId);
+          } catch (deleteError) {
+            console.error('Error deleting document from Cloudinary:', deleteError);
+          }
+        }
+      }
     }
 
     await Event.findByIdAndDelete(req.params.id);

@@ -198,6 +198,7 @@ eventSchema.virtual('registrationStatus').get(function() {
 
 // Virtual for main image
 eventSchema.virtual('mainImage').get(function() {
+  if (!this.images || !Array.isArray(this.images)) return null;
   const mainImg = this.images.find(img => img.isMain);
   return mainImg || this.images[0] || null;
 });

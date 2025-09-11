@@ -16,7 +16,7 @@ import {
   NewspaperIcon
 } from '@heroicons/react/24/outline';
 
-const AdminSidebar = ({ activeTab, onTabChange, isOpen, user, onLogout }) => {
+const AdminSidebar = ({ activeTab, onTabChange, isOpen, user, onLogout, onClearToken }) => {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: HomeIcon, color: 'text-blue-600', bgColor: 'bg-blue-50', borderColor: 'border-blue-200' },
     { id: 'users', label: 'Users', icon: UsersIcon, color: 'text-green-600', bgColor: 'bg-green-50', borderColor: 'border-green-200' },
@@ -29,7 +29,6 @@ const AdminSidebar = ({ activeTab, onTabChange, isOpen, user, onLogout }) => {
     { id: 'verses', label: 'Bible Verses', icon: DocumentTextIcon, color: 'text-amber-600', bgColor: 'bg-amber-50', borderColor: 'border-amber-200' },
     { id: 'contact', label: 'Contact', icon: ChatBubbleLeftRightIcon, color: 'text-pink-600', bgColor: 'bg-pink-50', borderColor: 'border-pink-200' },
     { id: 'analytics', label: 'Analytics', icon: ChartBarIcon, color: 'text-gray-600', bgColor: 'bg-gray-50', borderColor: 'border-gray-200' },
-    { id: 'activities', label: 'Activities', icon: ChartBarIcon, color: 'text-indigo-600', bgColor: 'bg-indigo-50', borderColor: 'border-indigo-200' },
   ];
 
   const systemItems = [
@@ -192,9 +191,18 @@ const AdminSidebar = ({ activeTab, onTabChange, isOpen, user, onLogout }) => {
           </div>
         )}
         
-        {/* Logout Section */}
+        {/* Debug Section */}
         {isOpen && (
           <div className="mt-auto pt-4 border-t border-gray-200">
+            <button
+              onClick={onClearToken}
+              className="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm text-orange-600 hover:bg-orange-50 hover:text-orange-700 transition-all duration-200 group hover:scale-105 mb-2"
+            >
+              <svg className="h-5 w-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+              </svg>
+              <span>Clear Token (Debug)</span>
+            </button>
             <button
               onClick={onLogout}
               className="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-all duration-200 group hover:scale-105"

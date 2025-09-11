@@ -17,14 +17,18 @@ class ApiService {
       ...options,
     };
 
+    console.log('API Request:', { url, config });
+
     try {
       const response = await fetch(url, config);
+      console.log('API Response status:', response.status);
       
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
       const data = await response.json();
+      console.log('API Response data:', data);
       return data;
     } catch (error) {
       console.error('API request failed:', error);
@@ -108,18 +112,92 @@ class ApiService {
   }
 
   // Events API methods
-  async getAllEvents() {
-    return this.request('/events');
+  async getAllEvents(params = {}) {
+    const queryString = new URLSearchParams(params).toString();
+    return this.request(`/events${queryString ? `?${queryString}` : ''}`);
   }
 
   async getEventById(id) {
     return this.request(`/events/${id}`);
   }
 
-  async createEvent(eventData) {
+  async getUpcomingEvents(limit = 10) {
+    return this.request(`/events/upcoming?limit=${limit}`);
+  }
+
+  async getFeaturedEvents() {
+    return this.request('/events/featured');
+  }
+
+  async getEventsByType(type, limit = 10) {
+    return this.request(`/events/type/${type}?limit=${limit}`);
+  }
+
+  async createEvent(eventData, files = {}) {
+    const formData = new FormData();
+    
+    // Add event data
+    Object.keys(eventData).forEach(key => {
+      if (eventData[key] !== null && eventData[key] !== undefined) {
+        if (typeof eventData[key] === 'object') {
+          // Handle nested objects like location, organizer, etc.
+          Object.keys(eventData[key]).forEach(nestedKey => {
+            formData.append(`${key}[${nestedKey}]`, eventData[key][nestedKey]);
+          });
+        } else {
+          formData.append(key, eventData[key]);
+        }
+      }
+    });
+
+    // Add image files
+    if (files.images && files.images.length > 0) {
+      files.images.forEach(file => {
+        formData.append('images', file);
+      });
+    }
+
     return this.request('/events', {
       method: 'POST',
-      body: JSON.stringify(eventData),
+      headers: {}, // Let browser set Content-Type for FormData
+      body: formData,
+    });
+  }
+
+  async updateEvent(id, eventData, files = {}) {
+    const formData = new FormData();
+    
+    // Add event data
+    Object.keys(eventData).forEach(key => {
+      if (eventData[key] !== null && eventData[key] !== undefined) {
+        if (typeof eventData[key] === 'object') {
+          // Handle nested objects like location, organizer, etc.
+          Object.keys(eventData[key]).forEach(nestedKey => {
+            formData.append(`${key}[${nestedKey}]`, eventData[key][nestedKey]);
+          });
+        } else {
+          formData.append(key, eventData[key]);
+        }
+      }
+    });
+
+    // Add image files
+    if (files.images && files.images.length > 0) {
+      files.images.forEach(file => {
+        formData.append('images', file);
+      });
+    }
+
+    return this.request(`/events/${id}`, {
+      method: 'PUT',
+      headers: {},
+      body: formData,
+    });
+  }
+
+  async deleteEvent(id) {
+    return this.request(`/events/${id}`, {
+      method: 'DELETE',
     });
   }
 
@@ -176,8 +254,9 @@ class ApiService {
   }
 
   // Devotions API methods
-  async getAllDevotions() {
-    return this.request('/devotions');
+  async getAllDevotions(params = {}) {
+    const queryString = new URLSearchParams(params).toString();
+    return this.request(`/devotions${queryString ? `?${queryString}` : ''}`);
   }
 
   async getDevotionById(id) {
@@ -192,17 +271,168 @@ class ApiService {
     return this.request('/devotions/featured');
   }
 
-  // News API methods
-  async getLatestNews() {
-    return this.request('/news/latest');
+  async createDevotion(devotionData, file = null) {
+    const formData = new FormData();
+    
+    // Add devotion data
+    Object.keys(devotionData).forEach(key => {
+      if (devotionData[key] !== null && devotionData[key] !== undefined) {
+        if (typeof devotionData[key] === 'object') {
+          // Handle nested objects like scripture, author, etc.
+          Object.keys(devotionData[key]).forEach(nestedKey => {
+            formData.append(`${key}[${nestedKey}]`, devotionData[key][nestedKey]);
+          });
+        } else {
+          formData.append(key, devotionData[key]);
+        }
+      }
+    });
+
+    // Add image file
+    if (file) {
+      formData.append('image', file);
+    }
+
+    return this.request('/devotions', {
+      method: 'POST',
+      headers: {},
+      body: formData,
+    });
   }
 
-  async getAllNews() {
-    return this.request('/news');
+  async updateDevotion(id, devotionData) {
+    return this.request(`/devotions/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(devotionData),
+    });
+  }
+
+  async deleteDevotion(id) {
+    return this.request(`/devotions/${id}`, {
+      method: 'DELETE',
+    });
+  }
+
+  async publishDevotion(id) {
+    return this.request(`/devotions/${id}/publish`, {
+      method: 'POST',
+    });
+  }
+
+  async likeDevotion(id) {
+    return this.request(`/devotions/${id}/like`, {
+      method: 'POST',
+    });
+  }
+
+  async shareDevotion(id) {
+    return this.request(`/devotions/${id}/share`, {
+      method: 'POST',
+    });
+  }
+
+  // News API methods
+  async getLatestNews(limit = 3) {
+    return this.request(`/news/latest?limit=${limit}`);
+  }
+
+  async getAllNews(params = {}) {
+    const queryString = new URLSearchParams(params).toString();
+    return this.request(`/news${queryString ? `?${queryString}` : ''}`);
   }
 
   async getNewsById(id) {
     return this.request(`/news/${id}`);
+  }
+
+  async incrementNewsViews(id) {
+    return this.request(`/news/${id}/views`, { method: 'POST' });
+  }
+
+  async likeNews(id) {
+    return this.request(`/news/${id}/like`, { method: 'POST' });
+  }
+
+  async shareNews(id) {
+    return this.request(`/news/${id}/share`, { method: 'POST' });
+  }
+
+  async createNews(newsData, files = {}) {
+    const formData = new FormData();
+    
+    // Add news data
+    Object.keys(newsData).forEach(key => {
+      if (newsData[key] !== null && newsData[key] !== undefined) {
+        if (typeof newsData[key] === 'object') {
+          // Handle nested objects like author
+          Object.keys(newsData[key]).forEach(nestedKey => {
+            formData.append(`${key}[${nestedKey}]`, newsData[key][nestedKey]);
+          });
+        } else {
+          formData.append(key, newsData[key]);
+        }
+      }
+    });
+
+    // Add cover image
+    if (files.coverImage) {
+      formData.append('coverImage', files.coverImage);
+    }
+
+    // Add gallery images
+    if (files.images && files.images.length > 0) {
+      files.images.forEach(file => {
+        formData.append('images', file);
+      });
+    }
+
+    return this.request('/news', {
+      method: 'POST',
+      headers: {},
+      body: formData,
+    });
+  }
+
+  async updateNews(id, newsData, files = {}) {
+    const formData = new FormData();
+    
+    // Add news data
+    Object.keys(newsData).forEach(key => {
+      if (newsData[key] !== null && newsData[key] !== undefined) {
+        if (typeof newsData[key] === 'object') {
+          // Handle nested objects like author
+          Object.keys(newsData[key]).forEach(nestedKey => {
+            formData.append(`${key}[${nestedKey}]`, newsData[key][nestedKey]);
+          });
+        } else {
+          formData.append(key, newsData[key]);
+        }
+      }
+    });
+
+    // Add cover image
+    if (files.coverImage) {
+      formData.append('coverImage', files.coverImage);
+    }
+
+    // Add gallery images
+    if (files.images && files.images.length > 0) {
+      files.images.forEach(file => {
+        formData.append('images', file);
+      });
+    }
+
+    return this.request(`/news/${id}`, {
+      method: 'PUT',
+      headers: {},
+      body: formData,
+    });
+  }
+
+  async deleteNews(id) {
+    return this.request(`/news/${id}`, {
+      method: 'DELETE',
+    });
   }
 
   // Contact API methods
@@ -218,6 +448,22 @@ class ApiService {
       method: 'POST',
       body: JSON.stringify(contactData),
     });
+  }
+
+  // Registration API methods
+  async createRegistration(registrationData) {
+    return this.request('/registrations', {
+      method: 'POST',
+      body: JSON.stringify(registrationData),
+    });
+  }
+
+  async getRegistrationsByEvent(eventId) {
+    return this.request(`/registrations/event/${eventId}`);
+  }
+
+  async getUserRegistrations() {
+    return this.request('/registrations/user');
   }
 
   // Health check

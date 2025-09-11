@@ -20,17 +20,14 @@ const createAdminUser = async () => {
     }
 
     // Create admin user
-    const hashedPassword = await bcrypt.hash('91073@Tecy', 12);
-    
     const adminUser = new User({
-      firstName: 'Telesphore',
-      lastName: 'Uwabera',
+      name: 'Telesphore Uwabera',
       email: 'telesphore91073@gmail.com',
-      password: hashedPassword,
+      password: '91073@Tecy', // Let the pre-save middleware hash it
       role: 'admin',
       club: 'None',
       isActive: true,
-      isVerified: true
+      isEmailVerified: true
     });
 
     await adminUser.save();

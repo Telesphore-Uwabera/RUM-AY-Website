@@ -1,5 +1,6 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import apiService from '../services/api'
 
 const EventRegistrationForm = () => {
   const { eventId } = useParams()
@@ -11,6 +12,7 @@ const EventRegistrationForm = () => {
     phone: '',
     age: '',
     church: '',
+    club: 'None',
     emergencyContact: '',
     emergencyPhone: '',
     dietaryRestrictions: '',
@@ -18,15 +20,34 @@ const EventRegistrationForm = () => {
     agreeToTerms: false
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [event, setEvent] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  // Mock event data - in real app this would come from API
-  const event = {
-    id: eventId,
-    title: "AY Summer Camp",
-    date: "December 24, 2025",
-    location: "Gisenyi-Rubavu",
-    description: "A transformative week of adventure, worship, and friendship at the stunning Lake Kivu."
-  }
+  // Fetch event data from API
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        setLoading(true)
+        const response = await apiService.getEventById(eventId)
+        
+        if (response.success) {
+          setEvent(response.data)
+        } else {
+          setError('Failed to load event details')
+        }
+      } catch (err) {
+        console.error('Error fetching event:', err)
+        setError('Failed to load event details')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    if (eventId) {
+      fetchEvent()
+    }
+  }, [eventId])
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -41,19 +62,108 @@ const EventRegistrationForm = () => {
     setIsSubmitting(true)
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000))
+      // Prepare registration data
+      const registrationData = {
+        eventId: eventId,
+        registrationData: {
+          fullName: `${formData.firstName} ${formData.lastName}`,
+          email: formData.email,
+          phone: formData.phone,
+          age: parseInt(formData.age),
+          gender: formData.gender || 'Other',
+          club: formData.club || 'None',
+          emergencyContact: {
+            name: formData.emergencyContact,
+            phone: formData.emergencyPhone,
+            relationship: 'Emergency Contact'
+          },
+          medicalInfo: {
+            dietaryRestrictions: formData.dietaryRestrictions || 'None',
+            conditions: formData.specialNeeds || 'None'
+          },
+          specialRequests: formData.specialNeeds || 'None'
+        }
+      }
+
+      console.log('Submitting registration:', registrationData)
       
-      // Show success message
-      alert('Registration submitted successfully! You will receive a confirmation email shortly.')
+      // Submit to backend
+      const response = await apiService.createRegistration(registrationData)
       
-      // Redirect to events page
-      navigate('/events')
+      if (response.success) {
+        // Show success message
+        alert('Registration submitted successfully! You will receive a confirmation email shortly.')
+        
+        // Redirect to events page
+        navigate('/events')
+      } else {
+        throw new Error(response.message || 'Registration failed')
+      }
     } catch (error) {
-      alert('Registration failed. Please try again.')
+      console.error('Registration error:', error)
+      alert(`Registration failed: ${error.message}. Please try again.`)
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="text-gray-600 mt-4">Loading event details...</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <div className="text-red-500 mb-4">
+              <svg className="h-12 w-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Error Loading Event</h2>
+            <p className="text-gray-600 mb-4">{error}</p>
+            <button 
+              onClick={() => window.location.reload()} 
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Try Again
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // No event data
+  if (!event) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Event Not Found</h2>
+            <p className="text-gray-600 mb-4">The event you're looking for doesn't exist.</p>
+            <button 
+              onClick={() => navigate('/events')} 
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Back to Events
+            </button>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -65,10 +175,14 @@ const EventRegistrationForm = () => {
           <div className="bg-white rounded-lg shadow-md p-6 mb-8">
             <h2 className="text-2xl font-semibold text-gray-800 mb-2">{event.title}</h2>
             <p className="text-gray-600 mb-2">
-              <span className="font-medium">Date:</span> {event.date}
+              <span className="font-medium">Date:</span> {new Date(event.startDate).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+              })}
             </p>
             <p className="text-gray-600 mb-2">
-              <span className="font-medium">Location:</span> {event.location}
+              <span className="font-medium">Location:</span> {event.location?.name || event.location?.city || event.location?.address || 'TBA'}
             </p>
             <p className="text-gray-600">{event.description}</p>
           </div>
@@ -166,6 +280,25 @@ const EventRegistrationForm = () => {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   />
+                </div>
+                <div>
+                  <label htmlFor="club" className="block text-sm font-medium text-gray-700 mb-1">
+                    Club/Group
+                  </label>
+                  <select
+                    id="club"
+                    name="club"
+                    value={formData.club}
+                    onChange={handleInputChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent"
+                  >
+                    <option value="None">None</option>
+                    <option value="Adventurers">Adventurers</option>
+                    <option value="Pathfinders">Pathfinders</option>
+                    <option value="Ambassadors">Ambassadors</option>
+                    <option value="Master Guide">Master Guide</option>
+                    <option value="PCM">PCM</option>
+                  </select>
                 </div>
               </div>
             </div>

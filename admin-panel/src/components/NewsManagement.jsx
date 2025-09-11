@@ -38,6 +38,8 @@ const NewsManagement = () => {
       title: ''
     }
   });
+  const [showPreview, setShowPreview] = useState(false);
+  const [formErrors, setFormErrors] = useState({});
 
   const categories = [
     'General', 'Events', 'Ministry', 'Youth', 
@@ -49,6 +51,44 @@ const NewsManagement = () => {
   useEffect(() => {
     fetchNews();
   }, []);
+
+  // Form validation
+  const validateForm = () => {
+    const errors = {};
+    
+    if (!newNews.title.trim()) {
+      errors.title = 'Title is required';
+    } else if (newNews.title.length > 200) {
+      errors.title = 'Title cannot exceed 200 characters';
+    }
+    
+    if (!newNews.content.trim()) {
+      errors.content = 'Content is required';
+    }
+    
+    if (newNews.shortContent && newNews.shortContent.length > 300) {
+      errors.shortContent = 'Short content cannot exceed 300 characters';
+    }
+    
+    if (!newNews.author.name.trim()) {
+      errors.authorName = 'Author name is required';
+    }
+    
+    if (newNews.author.email && !/\S+@\S+\.\S+/.test(newNews.author.email)) {
+      errors.authorEmail = 'Please enter a valid email address';
+    }
+    
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  // Preview function
+  const togglePreview = () => {
+    if (!showPreview && !validateForm()) {
+      return;
+    }
+    setShowPreview(!showPreview);
+  };
 
   const fetchNews = async () => {
     try {
@@ -106,6 +146,10 @@ const NewsManagement = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
     
     try {
       const formData = new FormData();
@@ -167,6 +211,36 @@ const NewsManagement = () => {
 
   const handleEdit = (newsItem) => {
     setEditingNews(newsItem);
+    
+    // Parse author data if it's a string
+    let authorData = { name: '', email: '', title: '' };
+    if (newsItem.author) {
+      if (typeof newsItem.author === 'string') {
+        try {
+          authorData = JSON.parse(newsItem.author);
+        } catch (e) {
+          authorData = { name: newsItem.author };
+        }
+      } else {
+        authorData = newsItem.author;
+      }
+    }
+    
+    // Parse tags data if it's a string
+    let tagsData = '';
+    if (newsItem.tags) {
+      if (Array.isArray(newsItem.tags)) {
+        tagsData = newsItem.tags.join(', ');
+      } else if (typeof newsItem.tags === 'string') {
+        try {
+          const parsed = JSON.parse(newsItem.tags);
+          tagsData = Array.isArray(parsed) ? parsed.join(', ') : newsItem.tags;
+        } catch (e) {
+          tagsData = newsItem.tags;
+        }
+      }
+    }
+    
     setNewNews({
       title: newsItem.title || '',
       content: newsItem.content || '',
@@ -175,13 +249,9 @@ const NewsManagement = () => {
       priority: newsItem.priority || 'Medium',
       isFeatured: newsItem.isFeatured || false,
       isBreaking: newsItem.isBreaking || false,
-      tags: newsItem.tags ? newsItem.tags.join(', ') : '',
+      tags: tagsData,
       source: newsItem.source || '',
-      author: {
-        name: newsItem.author?.name || '',
-        email: newsItem.author?.email || '',
-        title: newsItem.author?.title || ''
-      }
+      author: authorData
     });
     setShowForm(true);
   };
@@ -302,7 +372,22 @@ const NewsManagement = () => {
                       </div>
                       <div className="flex items-center space-x-1">
                         <UserIcon className="h-4 w-4" />
-                        <span>{newsItem.author?.name}</span>
+                        <span>
+                          {newsItem.author ? 
+                            (typeof newsItem.author === 'string' ? 
+                              (() => {
+                                try {
+                                  const parsed = JSON.parse(newsItem.author);
+                                  return parsed.name || 'Unknown Author';
+                                } catch (e) {
+                                  return newsItem.author;
+                                }
+                              })() : 
+                              newsItem.author.name || 'Unknown Author'
+                            ) : 
+                            'Unknown Author'
+                          }
+                        </span>
                       </div>
                       <div className="flex items-center space-x-1">
                         <CalendarIcon className="h-4 w-4" />
@@ -393,9 +478,17 @@ const NewsManagement = () => {
                     value={newNews.title}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      formErrors.title ? 'border-red-300' : 'border-gray-300'
+                    }`}
                     placeholder="Enter news title"
                   />
+                  {formErrors.title && (
+                    <p className="mt-1 text-sm text-red-600">{formErrors.title}</p>
+                  )}
+                  <p className="mt-1 text-xs text-gray-500">
+                    {newNews.title.length}/200 characters
+                  </p>
                 </div>
                 
                 <div>
@@ -439,9 +532,14 @@ const NewsManagement = () => {
                   onChange={handleInputChange}
                   required
                   rows={6}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    formErrors.content ? 'border-red-300' : 'border-gray-300'
+                  }`}
                   placeholder="Enter full news content"
                 />
+                {formErrors.content && (
+                  <p className="mt-1 text-sm text-red-600">{formErrors.content}</p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -501,9 +599,14 @@ const NewsManagement = () => {
                     value={newNews.author.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      formErrors.authorName ? 'border-red-300' : 'border-gray-300'
+                    }`}
                     placeholder="Author name"
                   />
+                  {formErrors.authorName && (
+                    <p className="mt-1 text-sm text-red-600">{formErrors.authorName}</p>
+                  )}
                 </div>
                 
                 <div>
@@ -515,9 +618,14 @@ const NewsManagement = () => {
                     name="author.email"
                     value={newNews.author.email}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                      formErrors.authorEmail ? 'border-red-300' : 'border-gray-300'
+                    }`}
                     placeholder="author@example.com"
                   />
+                  {formErrors.authorEmail && (
+                    <p className="mt-1 text-sm text-red-600">{formErrors.authorEmail}</p>
+                  )}
                 </div>
                 
                 <div>

@@ -18,7 +18,7 @@ const notificationSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['user_registration', 'event_registration', 'contact_form', 'system_update', 'event_reminder', 'general'],
+    enum: ['user_registration', 'event_registration', 'contact_form', 'system_update', 'event_reminder', 'events', 'news', 'devotions', 'library', 'announcements', 'general'],
     default: 'general'
   },
   isRead: {
@@ -30,7 +30,7 @@ const notificationSchema = new mongoose.Schema({
   },
   priority: {
     type: String,
-    enum: ['low', 'medium', 'high', 'urgent'],
+    enum: ['low', 'medium', 'high', 'urgent', 'normal'],
     default: 'medium'
   },
   metadata: {

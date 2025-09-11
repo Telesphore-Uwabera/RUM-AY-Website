@@ -17,7 +17,7 @@ const bookSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Book description is required'],
     trim: true,
-    maxlength: [1000, 'Description cannot exceed 1000 characters']
+    maxlength: [150, 'Description cannot exceed 150 characters for better card display']
   },
   category: {
     type: String,
@@ -92,11 +92,6 @@ const bookSchema = new mongoose.Schema({
     default: 0,
     min: [0, 'Downloads cannot be negative']
   },
-  views: {
-    type: Number,
-    default: 0,
-    min: [0, 'Views cannot be negative']
-  },
   
   // Tags for search and filtering
   tags: [{
@@ -164,12 +159,6 @@ bookSchema.statics.findByCategory = function(category) {
 // Instance method to increment downloads
 bookSchema.methods.incrementDownloads = function() {
   this.downloads += 1;
-  return this.save();
-};
-
-// Instance method to increment views
-bookSchema.methods.incrementViews = function() {
-  this.views += 1;
   return this.save();
 };
 

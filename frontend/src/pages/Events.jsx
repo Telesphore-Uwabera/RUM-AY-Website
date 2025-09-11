@@ -16,11 +16,15 @@ const Events = () => {
     const fetchEvents = async () => {
       try {
         setLoading(true)
+        console.log('Fetching events from API...')
         const response = await apiService.getAllEvents()
+        console.log('Events API response:', response)
         
         if (response.success) {
           setEvents(response.data)
+          console.log('Events loaded successfully:', response.data)
         } else {
+          console.error('API returned success: false', response)
           setError('Failed to fetch events')
         }
       } catch (err) {
@@ -39,11 +43,15 @@ const Events = () => {
     const fetchNews = async () => {
       try {
         setNewsLoading(true)
+        console.log('Fetching news from API...')
         const response = await apiService.getLatestNews()
+        console.log('News API response:', response)
         
         if (response.success) {
           setNewsItems(response.data)
+          console.log('News loaded successfully:', response.data)
         } else {
+          console.error('News API returned success: false', response)
           setNewsError('Failed to fetch news')
         }
       } catch (err) {
@@ -62,75 +70,98 @@ const Events = () => {
   const currentMonth = now.getMonth()
   const currentYear = now.getFullYear()
   
+  console.log('Current date:', now)
+  console.log('All events:', events)
+  
   const upcomingEvents = events.filter(event => {
     const eventDate = new Date(event.startDate)
+    console.log('Event date:', eventDate, 'Is upcoming:', eventDate > now)
     return eventDate > now
   })
   
   const thisMonthEvents = events.filter(event => {
     const eventDate = new Date(event.startDate)
-    return eventDate.getMonth() === currentMonth && eventDate.getFullYear() === currentYear
+    const isThisMonth = eventDate.getMonth() === currentMonth && eventDate.getFullYear() === currentYear
+    console.log('Event date:', eventDate, 'Is this month:', isThisMonth)
+    return isThisMonth
   })
   
   const pastEvents = events.filter(event => {
     const eventDate = new Date(event.startDate)
+    console.log('Event date:', eventDate, 'Is past:', eventDate < now)
     return eventDate < now
   })
+  
+  console.log('Upcoming events:', upcomingEvents)
+  console.log('This month events:', thisMonthEvents)
+  console.log('Past events:', pastEvents)
+
+  // Helper function to ensure exactly 3 events per category
+  const ensureThreeEvents = (categoryEvents, fallbackEvents, buttonColor) => {
+    const mappedEvents = categoryEvents.map(event => ({
+      id: event._id,
+      image: event.images && event.images.length > 0 ? event.images[0].url : fallbackEvents[0],
+      title: event.title,
+      date: {
+        day: new Date(event.startDate).getDate().toString(),
+        month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+        dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
+      },
+      location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
+      tags: event.tags || [],
+      description: event.description,
+      buttonColor: buttonColor,
+      capacity: event.capacity,
+      registeredCount: event.registeredCount
+    }))
+    
+    // If we have 3 or more events, return first 3
+    if (mappedEvents.length >= 3) {
+      return mappedEvents.slice(0, 3)
+    }
+    
+    // If we have fewer than 3, fill with recent events from other categories
+    const allOtherEvents = [...upcomingEvents, ...thisMonthEvents, ...pastEvents]
+      .filter(event => !categoryEvents.includes(event))
+      .sort((a, b) => new Date(b.startDate) - new Date(a.startDate)) // Most recent first
+    
+    const additionalEvents = allOtherEvents
+      .slice(0, 3 - mappedEvents.length)
+      .map(event => ({
+        id: event._id,
+        image: event.images && event.images.length > 0 ? event.images[0].url : fallbackEvents[0],
+        title: event.title,
+        date: {
+          day: new Date(event.startDate).getDate().toString(),
+          month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+          dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
+        },
+        location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
+        tags: event.tags || [],
+        description: event.description,
+        buttonColor: buttonColor,
+        capacity: event.capacity,
+        registeredCount: event.registeredCount
+      }))
+    
+    return [...mappedEvents, ...additionalEvents].slice(0, 3)
+  }
 
   const eventPages = [
     {
       title: "Upcoming Events",
       color: "text-green-600",
-      events: upcomingEvents.map(event => ({
-        id: event._id,
-        image: event.images && event.images.length > 0 ? event.images[0].url : '/src/assets/20221227_175624.jpg',
-        title: event.title,
-        date: {
-          day: new Date(event.startDate).getDate().toString(),
-          month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-          dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
-        },
-        location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
-        tags: event.tags || [],
-        description: event.description,
-        buttonColor: "bg-green-600"
-      }))
+      events: ensureThreeEvents(upcomingEvents, ['/src/assets/20221227_175624.jpg'], "bg-green-600")
     },
     {
       title: "This Month",
       color: "text-blue-600",
-      events: thisMonthEvents.map(event => ({
-        id: event._id,
-        image: event.images && event.images.length > 0 ? event.images[0].url : '/src/assets/20221230_123722.jpg',
-        title: event.title,
-        date: {
-          day: new Date(event.startDate).getDate().toString(),
-          month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-          dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
-        },
-        location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
-        tags: event.tags || [],
-        description: event.description,
-        buttonColor: "bg-blue-600"
-      }))
+      events: ensureThreeEvents(thisMonthEvents, ['/src/assets/20221230_123722.jpg'], "bg-blue-600")
     },
     {
       title: "Past Events",
       color: "text-gray-600",
-      events: pastEvents.slice(0, 2).map(event => ({
-        id: event._id,
-        image: event.images && event.images.length > 0 ? event.images[0].url : '/src/assets/20221227_175934.jpg',
-        title: event.title,
-        date: {
-          day: new Date(event.startDate).getDate().toString(),
-          month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-          dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
-        },
-        location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
-        tags: event.tags || [],
-        description: event.description,
-        buttonColor: "bg-gray-600"
-      }))
+      events: ensureThreeEvents(pastEvents, ['/src/assets/20221227_175934.jpg'], "bg-gray-600")
     }
   ]
 

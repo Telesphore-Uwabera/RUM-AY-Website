@@ -3,8 +3,12 @@ import apiService from '../services/api';
 
 const LibraryManagement = () => {
   const [books, setBooks] = useState([]);
+  const [filteredBooks, setFilteredBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState('');
   // Removed upload functionality - only admin can upload books
 
   // Fetch books from API
@@ -25,23 +29,55 @@ const LibraryManagement = () => {
     }
   };
 
+  // Filter books based on search term, category, and language
+  useEffect(() => {
+    let filtered = books;
+
+    // Filter by search term
+    if (searchTerm) {
+      filtered = filtered.filter(book =>
+        book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        book.author.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        book.description.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    // Filter by category
+    if (selectedCategory) {
+      filtered = filtered.filter(book => book.category === selectedCategory);
+    }
+
+    // Filter by language
+    if (selectedLanguage) {
+      filtered = filtered.filter(book => book.language === selectedLanguage);
+    }
+
+    setFilteredBooks(filtered);
+  }, [books, searchTerm, selectedCategory, selectedLanguage]);
+
   useEffect(() => {
     fetchBooks();
   }, []);
 
   // Upload functionality removed - only admin can upload books
 
-  // Handle book reading (online)
-  const handleRead = async (bookId, bookTitle) => {
+  // Handle book download
+  const handleDownload = async (bookId, bookTitle) => {
     try {
       const response = await apiService.downloadBook(bookId);
       if (response.success) {
-        // Open book URL in new tab for online reading
-        window.open(response.downloadUrl, '_blank');
+        // Create a temporary link to download the file
+        const link = document.createElement('a');
+        link.href = response.downloadUrl;
+        link.download = `${bookTitle}.pdf`; // Force download with proper filename
+        link.target = '_blank';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
       }
     } catch (err) {
-      console.error('Error reading book:', err);
-      alert('Failed to open book for reading');
+      console.error('Error downloading book:', err);
+      alert('Failed to download book');
     }
   };
 
@@ -62,21 +98,98 @@ const LibraryManagement = () => {
           <p className="text-gray-600 mt-2">Access spiritual resources and digital books</p>
         </div>
 
+        {/* Search and Filter Controls */}
+        <div className="mb-8 bg-white rounded-lg shadow-md p-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Search Bar */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Search Books</label>
+              <input
+                type="text"
+                placeholder="Search by title, author, or description..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+
+            {/* Category Filter */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="">All Categories</option>
+                <option value="Spiritual">Spiritual</option>
+                <option value="Educational">Educational</option>
+                <option value="Youth Ministry">Youth Ministry</option>
+                <option value="Leadership">Leadership</option>
+                <option value="Bible Study">Bible Study</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            {/* Language Filter */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Language</label>
+              <select
+                value={selectedLanguage}
+                onChange={(e) => setSelectedLanguage(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="">All Languages</option>
+                <option value="English">English</option>
+                <option value="Kinyarwanda">Kinyarwanda</option>
+                <option value="French">French</option>
+                <option value="Swahili">Swahili</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Clear Filters Button */}
+          <div className="mt-4 flex justify-end">
+            <button
+              onClick={() => {
+                setSearchTerm('');
+                setSelectedCategory('');
+                setSelectedLanguage('');
+              }}
+              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800 underline"
+            >
+              Clear All Filters
+            </button>
+          </div>
+        </div>
+
         {/* Upload functionality removed - only admin can upload books */}
+
+        {/* Results Counter */}
+        <div className="mb-4 flex justify-between items-center">
+          <p className="text-gray-600">
+            Showing {filteredBooks.length} of {books.length} books
+            {(searchTerm || selectedCategory || selectedLanguage) && (
+              <span className="text-blue-600 ml-2">
+                (filtered)
+              </span>
+            )}
+          </p>
+        </div>
 
         {/* Books Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {books.map((book) => (
+          {filteredBooks.map((book) => (
             <BookCard 
               key={book._id} 
               book={book} 
-              onRead={handleRead}
+              onDownload={handleDownload}
             />
           ))}
         </div>
 
         {/* Empty State */}
-        {books.length === 0 && !loading && (
+        {filteredBooks.length === 0 && !loading && (
           <div className="text-center py-16">
             <div className="bg-white rounded-2xl shadow-lg p-12 border border-blue-200">
               <div className="text-6xl mb-4">📚</div>
@@ -110,7 +223,13 @@ const LibraryManagement = () => {
 };
 
 // Book Card Component
-const BookCard = ({ book, onRead }) => {
+const BookCard = ({ book, onDownload }) => {
+  // Truncate description to 100 characters for better display
+  const truncateDescription = (text, maxLength = 100) => {
+    if (!text) return '';
+    return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+  };
+
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
       {/* Cover Image */}
@@ -139,8 +258,8 @@ const BookCard = ({ book, onRead }) => {
         <p className="text-sm text-gray-600 mb-2">
           by {book.author}
         </p>
-        <p className="text-xs text-gray-500 mb-3 line-clamp-2">
-          {book.description}
+        <p className="text-xs text-gray-500 mb-3 line-clamp-3" title={book.description}>
+          {truncateDescription(book.description)}
         </p>
 
         {/* Book Details */}
@@ -162,17 +281,16 @@ const BookCard = ({ book, onRead }) => {
         </div>
 
         {/* Stats */}
-        <div className="flex justify-between text-xs text-gray-500 mb-4">
-          <span>👁️ {book.views || 0} views</span>
-          <span>📖 {book.reads || 0} reads</span>
+        <div className="flex justify-center text-xs text-gray-500 mb-4">
+          <span>📥 {book.downloads || 0} downloads</span>
         </div>
 
-        {/* Read Button */}
+        {/* Download Button */}
         <button
-          onClick={() => onRead(book._id, book.title)}
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
+          onClick={() => onDownload(book._id, book.title)}
+          className="w-full bg-green-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-green-700 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
         >
-          Read Online
+          📥 Download
         </button>
       </div>
     </div>

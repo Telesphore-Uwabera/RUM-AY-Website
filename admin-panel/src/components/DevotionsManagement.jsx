@@ -14,6 +14,7 @@ const DevotionsManagement = () => {
   const [devotions, setDevotions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [uploading, setUploading] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [editingDevotion, setEditingDevotion] = useState(null);
   const [formData, setFormData] = useState({
@@ -31,10 +32,11 @@ const DevotionsManagement = () => {
       bio: ''
     },
     date: new Date().toISOString().split('T')[0],
-    category: 'General',
-    targetAudience: 'Youth',
+    category: 'Daily',
+    targetAudience: 'All',
     tags: '',
     featured: false,
+    isPublished: true,
     images: []
   });
   const [imageFiles, setImageFiles] = useState([]);
@@ -79,6 +81,7 @@ const DevotionsManagement = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setUploading(true);
     try {
       const devotionData = {
         ...formData,
@@ -88,7 +91,7 @@ const DevotionsManagement = () => {
       if (editingDevotion) {
         await adminApiService.updateDevotion(editingDevotion._id, devotionData);
       } else {
-        await adminApiService.createDevotion(devotionData);
+        await adminApiService.createDevotion(devotionData, imageFiles[0] || null);
       }
 
       setShowForm(false);
@@ -108,16 +111,19 @@ const DevotionsManagement = () => {
           bio: ''
         },
         date: new Date().toISOString().split('T')[0],
-        category: 'General',
-        targetAudience: 'Youth',
+        category: 'Daily',
+        targetAudience: 'All',
         tags: '',
         featured: false,
+        isPublished: true,
         images: []
       });
       fetchDevotions();
     } catch (err) {
       console.error('Error saving devotion:', err);
       alert('Failed to save devotion');
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -138,10 +144,11 @@ const DevotionsManagement = () => {
         bio: devotion.author?.bio || ''
       },
       date: devotion.date ? devotion.date.split('T')[0] : new Date().toISOString().split('T')[0],
-      category: devotion.category || 'General',
-      targetAudience: devotion.targetAudience || 'Youth',
+      category: devotion.category || 'Daily',
+      targetAudience: devotion.targetAudience || 'All',
       tags: devotion.tags ? devotion.tags.join(', ') : '',
       featured: devotion.featured || false,
+      isPublished: devotion.isPublished || false,
       images: devotion.images || []
     });
     setShowForm(true);
@@ -202,7 +209,10 @@ const DevotionsManagement = () => {
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData({...formData, title: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  disabled={uploading}
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                    uploading ? 'bg-gray-100 cursor-not-allowed' : ''
+                  }`}
                   required
                 />
               </div>
@@ -282,12 +292,12 @@ const DevotionsManagement = () => {
                   onChange={(e) => setFormData({...formData, category: e.target.value})}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="General">General</option>
-                  <option value="Prayer">Prayer</option>
-                  <option value="Faith">Faith</option>
-                  <option value="Hope">Hope</option>
-                  <option value="Love">Love</option>
-                  <option value="Service">Service</option>
+                  <option value="Daily">Daily</option>
+                  <option value="Weekly">Weekly</option>
+                  <option value="Special">Special</option>
+                  <option value="Seasonal">Seasonal</option>
+                  <option value="Leadership">Leadership</option>
+                  <option value="Family">Family</option>
                 </select>
               </div>
 
@@ -300,10 +310,14 @@ const DevotionsManagement = () => {
                   onChange={(e) => setFormData({...formData, targetAudience: e.target.value})}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="Youth">Youth</option>
-                  <option value="Adults">Adults</option>
-                  <option value="Children">Children</option>
                   <option value="All">All</option>
+                  <option value="Adventurers">Adventurers</option>
+                  <option value="Pathfinders">Pathfinders</option>
+                  <option value="Ambassadors">Ambassadors</option>
+                  <option value="Master Guide">Master Guide</option>
+                  <option value="PCM">PCM</option>
+                  <option value="Leaders">Leaders</option>
+                  <option value="Parents">Parents</option>
                 </select>
               </div>
 
@@ -386,17 +400,32 @@ const DevotionsManagement = () => {
                 />
               </div>
 
-              <div className="flex items-center">
-                <input
-                  type="checkbox"
-                  id="featured"
-                  checked={formData.featured}
-                  onChange={(e) => setFormData({...formData, featured: e.target.checked})}
-                  className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                />
-                <label htmlFor="featured" className="ml-2 block text-sm text-gray-900">
-                  Featured Devotion
-                </label>
+              <div className="flex items-center space-x-6">
+                <div className="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="featured"
+                    checked={formData.featured}
+                    onChange={(e) => setFormData({...formData, featured: e.target.checked})}
+                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label htmlFor="featured" className="ml-2 block text-sm text-gray-900">
+                    Featured Devotion
+                  </label>
+                </div>
+                
+                <div className="flex items-center">
+                  <input
+                    type="checkbox"
+                    id="isPublished"
+                    checked={formData.isPublished}
+                    onChange={(e) => setFormData({...formData, isPublished: e.target.checked})}
+                    className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+                  />
+                  <label htmlFor="isPublished" className="ml-2 block text-sm text-gray-900">
+                    Publish Devotion
+                  </label>
+                </div>
               </div>
 
               <div className="flex justify-end space-x-3">
@@ -420,9 +449,24 @@ const DevotionsManagement = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+                  disabled={uploading}
+                  className={`px-4 py-2 rounded-md transition-colors flex items-center ${
+                    uploading 
+                      ? 'bg-gray-400 text-gray-200 cursor-not-allowed' 
+                      : 'bg-blue-600 text-white hover:bg-blue-700'
+                  }`}
                 >
-                  {editingDevotion ? 'Update' : 'Create'}
+                  {uploading ? (
+                    <>
+                      <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      {editingDevotion ? 'Updating...' : 'Creating...'}
+                    </>
+                  ) : (
+                    editingDevotion ? 'Update' : 'Create'
+                  )}
                 </button>
               </div>
             </form>
@@ -462,6 +506,9 @@ const DevotionsManagement = () => {
                     Status
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Published
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
@@ -480,7 +527,7 @@ const DevotionsManagement = () => {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <UserIcon className="h-4 w-4 text-gray-400 mr-2" />
-                        <span className="text-sm text-gray-900">{devotion.author}</span>
+                        <span className="text-sm text-gray-900">{devotion.author?.name || 'Unknown Author'}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -498,6 +545,15 @@ const DevotionsManagement = () => {
                           : 'bg-gray-100 text-gray-800'
                       }`}>
                         {devotion.featured ? 'Featured' : 'Regular'}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                        devotion.isPublished 
+                          ? 'bg-green-100 text-green-800' 
+                          : 'bg-red-100 text-red-800'
+                      }`}>
+                        {devotion.isPublished ? 'Published' : 'Draft'}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">

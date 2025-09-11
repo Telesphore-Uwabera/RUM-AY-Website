@@ -45,6 +45,12 @@ const contactSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   },
+  readAt: {
+    type: Date
+  },
+  repliedAt: {
+    type: Date
+  },
   updatedAt: {
     type: Date,
     default: Date.now

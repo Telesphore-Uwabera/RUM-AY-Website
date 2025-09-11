@@ -11,7 +11,6 @@ import AnnouncementsManagement from '../components/AnnouncementsManagement';
 import NewsManagement from '../components/NewsManagement';
 import VersesManagement from '../components/VersesManagement';
 import Analytics from '../components/Analytics';
-import ActivitiesManagement from '../components/ActivitiesManagement';
 import Notifications from '../components/Notifications';
 import Settings from '../components/Settings';
 import adminApiService from '../services/api';
@@ -34,19 +33,27 @@ const Admin = () => {
         setIsValidating(true);
         // Check if token exists in localStorage
         const token = localStorage.getItem('adminToken');
+        console.log('Auth check - token from localStorage:', token ? token.substring(0, 20) + '...' : 'none');
+        
         if (!token) {
+          console.log('No token found, setting not authenticated');
           setIsAuthenticated(false);
           return;
         }
 
         // Ensure the API service has the token
         adminApiService.setToken(token);
+        console.log('Token set in API service, making profile request...');
         
         const response = await adminApiService.getProfile();
+        console.log('Profile response:', response);
+        
         if (response.success) {
+          console.log('Profile check successful, setting authenticated');
           setIsAuthenticated(true);
           setUser(response.data);
         } else {
+          console.log('Profile check failed, clearing token');
           setIsAuthenticated(false);
           adminApiService.clearToken();
         }
@@ -89,6 +96,14 @@ const Admin = () => {
       setUser(null);
       adminApiService.clearToken();
     }
+  };
+
+  const handleClearToken = () => {
+    console.log('Manually clearing token...');
+    adminApiService.clearToken();
+    setIsAuthenticated(false);
+    setUser(null);
+    console.log('Token cleared, please login again');
   };
 
   const handleForgotPassword = async (e) => {
@@ -308,8 +323,6 @@ const Admin = () => {
         return <VersesManagement />;
       case 'analytics':
         return <Analytics onNavigate={setActiveTab} />;
-      case 'activities':
-        return <ActivitiesManagement />;
       case 'notifications':
         return <Notifications />;
       case 'settings':
@@ -336,6 +349,7 @@ const Admin = () => {
           isOpen={isSidebarOpen}
           user={user}
           onLogout={handleLogout}
+          onClearToken={handleClearToken}
         />
         
         <main className={`flex-1 transition-all duration-300 ${isSidebarOpen ? 'ml-0 sm:ml-64' : 'ml-0 sm:ml-16'}`}>

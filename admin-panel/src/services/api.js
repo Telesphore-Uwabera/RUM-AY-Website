@@ -9,8 +9,10 @@ class AdminApiService {
 
   // Set authentication token
   setToken(token) {
+    console.log('Setting token in API service:', token ? token.substring(0, 20) + '...' : 'none');
     this.token = token;
     localStorage.setItem('adminToken', token);
+    console.log('Token stored in localStorage:', localStorage.getItem('adminToken') ? localStorage.getItem('adminToken').substring(0, 20) + '...' : 'none');
   }
 
   // Clear authentication token
@@ -19,12 +21,52 @@ class AdminApiService {
     localStorage.removeItem('adminToken');
   }
 
+  // Validate JWT token format
+  isValidJWT(token) {
+    if (!token || typeof token !== 'string') {
+      return false;
+    }
+    
+    // JWT should have 3 parts separated by dots
+    const parts = token.split('.');
+    if (parts.length !== 3) {
+      return false;
+    }
+    
+    // Each part should be base64 encoded
+    try {
+      parts.forEach(part => {
+        if (part.length === 0) {
+          throw new Error('Empty part');
+        }
+        // Try to decode each part
+        atob(part.replace(/-/g, '+').replace(/_/g, '/'));
+      });
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
   // Generic request method
   async request(endpoint, options = {}) {
     const url = `${this.baseURL}${endpoint}`;
     
     // Get fresh token from localStorage
     const token = localStorage.getItem('adminToken');
+    console.log('Request method - token from localStorage:', token ? token.substring(0, 20) + '...' : 'none');
+    console.log('Request method - this.token:', this.token ? this.token.substring(0, 20) + '...' : 'none');
+    
+    // Validate token format before using it
+    if (token && !this.isValidJWT(token)) {
+      console.error('Invalid JWT token format detected, clearing token');
+      this.clearToken();
+      // Redirect to login or show error
+      if (typeof window !== 'undefined') {
+        window.location.href = '/admin';
+      }
+      throw new Error('Invalid token format');
+    }
     
     // Don't set Content-Type for FormData, let browser set it with boundary
     const isFormData = options.body instanceof FormData;
@@ -32,6 +74,8 @@ class AdminApiService {
       ...(token && { 'Authorization': `Bearer ${token}` }),
       ...options.headers,
     };
+    
+    console.log('Request headers:', headers);
     
     if (!isFormData) {
       headers['Content-Type'] = 'application/json';
@@ -46,6 +90,7 @@ class AdminApiService {
     console.log('API Request:', {
       url,
       hasToken: !!token,
+      token: token ? token.substring(0, 20) + '...' : 'none',
       method: options.method || 'GET',
       isFormData
     });
@@ -59,6 +104,16 @@ class AdminApiService {
           statusText: response.statusText,
           url
         });
+        
+        // If 401 Unauthorized, clear the token as it's invalid
+        if (response.status === 401) {
+          console.error('401 Unauthorized - clearing invalid token');
+          this.clearToken();
+          if (typeof window !== 'undefined') {
+            window.location.href = '/admin';
+          }
+        }
+        
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
@@ -111,7 +166,7 @@ class AdminApiService {
 
     return this.request('/library', {
       method: 'POST',
-      headers: {}, // Let browser set Content-Type for FormData
+      // Don't override headers - let request() method handle Authorization
       body: formData,
     });
   }
@@ -134,7 +189,7 @@ class AdminApiService {
 
     return this.request(`/library/${id}`, {
       method: 'PUT',
-      headers: {},
+      // Don't override headers - let request() method handle Authorization
       body: formData,
     });
   }
@@ -154,9 +209,7 @@ class AdminApiService {
     return this.request('/events', {
       method: 'POST',
       body: formData,
-      headers: {
-        // Don't set Content-Type, let browser set it with boundary for FormData
-      }
+      // Don't override headers - let request() method handle Authorization
     });
   }
 
@@ -168,7 +221,7 @@ class AdminApiService {
     if (eventData instanceof FormData) {
       return this.request(`/events/${id}`, {
         method: 'PUT',
-        headers: {},
+        // Don't override headers - let request() method handle Authorization
         body: eventData,
       });
     }
@@ -275,10 +328,31 @@ class AdminApiService {
     return this.request(`/devotions/${id}`);
   }
 
-  async createDevotion(devotionData) {
+  async createDevotion(devotionData, file = null) {
+    const formData = new FormData();
+    
+    // Add devotion data
+    Object.keys(devotionData).forEach(key => {
+      if (devotionData[key] !== null && devotionData[key] !== undefined) {
+        if (typeof devotionData[key] === 'object') {
+          // Handle nested objects like scripture, author
+          Object.keys(devotionData[key]).forEach(nestedKey => {
+            formData.append(`${key}[${nestedKey}]`, devotionData[key][nestedKey]);
+          });
+        } else {
+          formData.append(key, devotionData[key]);
+        }
+      }
+    });
+    
+    // Add file if provided
+    if (file) {
+      formData.append('image', file);
+    }
+    
     return this.request('/devotions', {
       method: 'POST',
-      body: JSON.stringify(devotionData)
+      body: formData
     });
   }
 
@@ -365,8 +439,14 @@ class AdminApiService {
       body: JSON.stringify({ email, password }),
     });
     
+    console.log('Login response:', response);
+    
     if (response.success && response.data.token) {
+      console.log('Setting token:', response.data.token);
       this.setToken(response.data.token);
+      console.log('Token stored in localStorage:', localStorage.getItem('adminToken'));
+    } else {
+      console.error('Login failed or no token received:', response);
     }
     
     return response;
@@ -449,7 +529,7 @@ class AdminApiService {
     return this.request('/news', {
       method: 'POST',
       body: newsData,
-      headers: newsData instanceof FormData ? {} : { 'Content-Type': 'application/json' }
+      // Don't override headers for FormData - let request() method handle Authorization
     });
   }
 
@@ -457,7 +537,7 @@ class AdminApiService {
     return this.request(`/news/${id}`, {
       method: 'PUT',
       body: newsData,
-      headers: newsData instanceof FormData ? {} : { 'Content-Type': 'application/json' }
+      // Don't override headers for FormData - let request() method handle Authorization
     });
   }
 

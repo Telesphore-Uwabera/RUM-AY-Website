@@ -18,7 +18,7 @@ const ActivitiesManagement = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedType, setSelectedType] = useState('all');
-  const [dateRange, setDateRange] = useState('month');
+  const [dateRange, setDateRange] = useState('today');
   const [customStartDate, setCustomStartDate] = useState('');
   const [customEndDate, setCustomEndDate] = useState('');
 
@@ -34,20 +34,29 @@ const ActivitiesManagement = () => {
   ];
 
   const dateRanges = [
+    { value: 'today', label: 'Today' },
     { value: 'week', label: 'Last 7 Days' },
     { value: 'month', label: 'Last 30 Days' },
     { value: 'quarter', label: 'Last 3 Months' },
+    { value: 'all', label: 'All Time' },
     { value: 'custom', label: 'Custom Range' }
   ];
 
   useEffect(() => {
+    console.log('ActivitiesManagement useEffect triggered with:', { dateRange, customStartDate, customEndDate, selectedType });
     fetchActivities();
-  }, [dateRange, customStartDate, customEndDate]);
+}, [dateRange, customStartDate, customEndDate, selectedType]);
 
   const fetchActivities = async () => {
     try {
       setLoading(true);
       setError(null);
+      console.log('Fetching activities with dateRange:', dateRange, 'selectedType:', selectedType);
+      
+      // Check authentication status
+      const token = localStorage.getItem('adminToken');
+      console.log('Current token status:', token ? 'Token exists' : 'No token');
+      console.log('Token preview:', token ? token.substring(0, 20) + '...' : 'none');
 
       let response;
       if (dateRange === 'custom' && customStartDate && customEndDate) {
@@ -56,6 +65,21 @@ const ActivitiesManagement = () => {
           customEndDate,
           100
         );
+      } else if (dateRange === 'today') {
+        // Get today's activities
+        const endDate = new Date();
+        const startDate = new Date();
+        startDate.setHours(0, 0, 0, 0);
+        endDate.setHours(23, 59, 59, 999);
+        
+        response = await adminApiService.getActivitiesByDateRange(
+          startDate.toISOString().split('T')[0],
+          endDate.toISOString().split('T')[0],
+          100
+        );
+      } else if (dateRange === 'week') {
+        // Get last 7 days - use the same endpoint as dashboard
+        response = await adminApiService.getRecentActivities();
       } else if (dateRange === 'month') {
         // Get last 30 days
         const endDate = new Date();
@@ -65,7 +89,7 @@ const ActivitiesManagement = () => {
         response = await adminApiService.getActivitiesByDateRange(
           startDate.toISOString().split('T')[0],
           endDate.toISOString().split('T')[0],
-          100
+          500
         );
       } else if (dateRange === 'quarter') {
         // Get last 90 days
@@ -76,20 +100,56 @@ const ActivitiesManagement = () => {
         response = await adminApiService.getActivitiesByDateRange(
           startDate.toISOString().split('T')[0],
           endDate.toISOString().split('T')[0],
-          200
+          1000
+        );
+      } else if (dateRange === 'all') {
+        // Get all activities (last 2 years)
+        const endDate = new Date();
+        const startDate = new Date();
+        startDate.setFullYear(startDate.getFullYear() - 2);
+        
+        response = await adminApiService.getActivitiesByDateRange(
+          startDate.toISOString().split('T')[0],
+          endDate.toISOString().split('T')[0],
+          2000
         );
       } else {
-        response = await adminApiService.getRecentActivities();
+        // Default to last 30 days for "All Activities"
+        const endDate = new Date();
+        const startDate = new Date();
+        startDate.setDate(startDate.getDate() - 30);
+        
+        response = await adminApiService.getActivitiesByDateRange(
+          startDate.toISOString().split('T')[0],
+          endDate.toISOString().split('T')[0],
+          500
+        );
       }
 
       if (response.success) {
-        setActivities(response.data);
+        console.log('Activities fetched successfully:', response.data.length, 'activities');
+        let filteredActivities = response.data;
+        
+        // Filter by activity type if not 'all'
+        if (selectedType !== 'all') {
+          filteredActivities = response.data.filter(activity => activity.type === selectedType);
+          console.log('After filtering by type:', filteredActivities.length, 'activities');
+        }
+        
+        setActivities(filteredActivities);
       } else {
+        console.error('Failed to fetch activities:', response);
         setError('Failed to fetch activities');
       }
     } catch (err) {
       console.error('Error fetching activities:', err);
-      setError('Failed to load activities');
+      if (err.message === 'Invalid token format') {
+        setError('Authentication error. Please clear your token and login again.');
+      } else if (err.message.includes('401')) {
+        setError('Authentication failed. Please login again.');
+      } else {
+        setError(`Failed to load activities: ${err.message}`);
+      }
     } finally {
       setLoading(false);
     }
@@ -170,13 +230,57 @@ const ActivitiesManagement = () => {
           <h1 className="text-2xl font-bold text-gray-900">Activities Management</h1>
           <p className="text-gray-600">View and track all system activities</p>
         </div>
-        <button
-          onClick={fetchActivities}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
-        >
-          <ChartBarIcon className="h-4 w-4" />
-          <span>Refresh</span>
-        </button>
+        <div className="flex space-x-2">
+          <button
+            onClick={fetchActivities}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+          >
+            <ChartBarIcon className="h-4 w-4" />
+            <span>Refresh</span>
+          </button>
+          <button
+            onClick={async () => {
+              setDateRange('all');
+              setSelectedType('all');
+              await fetchActivities();
+            }}
+            className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center space-x-2"
+          >
+            <ChartBarIcon className="h-4 w-4" />
+            <span>View All Activities</span>
+          </button>
+          <button
+            onClick={async () => {
+              setDateRange('today');
+              setSelectedType('all');
+              await fetchActivities();
+            }}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+          >
+            <ChartBarIcon className="h-4 w-4" />
+            <span>Today's Activities</span>
+          </button>
+          <button
+            onClick={async () => {
+              console.log('Testing dashboard method...');
+              try {
+                const response = await adminApiService.getRecentActivities();
+                console.log('Dashboard method response:', response);
+                if (response.success) {
+                  setActivities(response.data);
+                  setDateRange('week');
+                }
+              } catch (error) {
+                console.error('Dashboard method error:', error);
+                setError('Test failed: ' + error.message);
+              }
+            }}
+            className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 flex items-center space-x-2"
+          >
+            <ChartBarIcon className="h-4 w-4" />
+            <span>Test Dashboard Method</span>
+          </button>
+        </div>
       </div>
 
       {/* Filters */}

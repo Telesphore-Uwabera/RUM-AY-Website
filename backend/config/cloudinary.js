@@ -14,13 +14,25 @@ cloudinary.config({
 // Helper function to upload files to Cloudinary
 export const uploadToCloudinary = async (fileBuffer, folder = 'ay-rwanda', options = {}) => {
   try {
+    // Determine resource type based on folder or file type
+    let resourceType = 'auto';
+    if (folder.includes('books')) {
+      resourceType = 'auto'; // Let Cloudinary auto-detect PDFs for proper thumbnails
+    } else if (folder.includes('covers') || folder.includes('images') || folder.includes('devotions') || folder.includes('events') || folder.includes('news')) {
+      resourceType = 'image'; // For images
+    }
+
     const result = await new Promise((resolve, reject) => {
       cloudinary.uploader.upload_stream(
         {
           folder: folder,
-          resource_type: 'auto', // Automatically detect file type
-          quality: 'auto', // Auto-optimize quality
-          fetch_format: 'auto', // Auto-optimize format
+          resource_type: resourceType, // Use determined resource type
+          quality: resourceType === 'image' ? 'auto' : undefined, // Only optimize images
+          fetch_format: resourceType === 'image' ? 'auto' : undefined, // Only optimize images
+          // For PDFs, add specific options to ensure proper handling
+          ...(folder.includes('books') && {
+            flags: 'attachment' // Mark as downloadable
+          }),
           ...options
         },
         (error, result) => {

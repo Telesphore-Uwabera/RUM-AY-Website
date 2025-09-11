@@ -24,7 +24,7 @@ const EventCard = ({ event }) => {
         
         {/* Title Overlay */}
         <div className="absolute bottom-4 left-4">
-          <h3 className="text-xl font-bold text-white drop-shadow-lg">{event.title}</h3>
+          <h3 className="text-xl font-bold text-black drop-shadow-lg bg-white/80 px-2 py-1 rounded">{event.title}</h3>
         </div>
       </div>
       
@@ -57,6 +57,25 @@ const EventCard = ({ event }) => {
               : (event.location?.name || event.location?.city || event.location?.address || 'Location TBD')}
           </span>
         </div>
+        
+        {/* Registration Progress */}
+        {event.capacity && (
+          <div className="mb-4">
+            <div className="flex justify-between text-xs text-gray-500 mb-1">
+              <span>Registration Progress</span>
+              <span>{Math.round(((event.registeredCount || 0) / event.capacity) * 100)}%</span>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div 
+                className="bg-green-600 h-2 rounded-full transition-all duration-300"
+                style={{ width: `${((event.registeredCount || 0) / event.capacity) * 100}%` }}
+              ></div>
+            </div>
+            <div className="text-xs text-gray-500 mt-1">
+              {event.registeredCount || 0} of {event.capacity} spots filled
+            </div>
+          </div>
+        )}
         
         {/* Register Button */}
         <Link 

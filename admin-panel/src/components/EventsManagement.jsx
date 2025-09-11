@@ -452,8 +452,22 @@ const EventsManagement = () => {
         {filteredEvents.map((event) => (
           <div key={event.id} className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
             {/* Event Image */}
-            <div className="h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
-              <CalendarIcon className="h-16 w-16 text-white opacity-80" />
+            <div className="h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center overflow-hidden">
+              {event.images && event.images.length > 0 ? (
+                <img 
+                  src={event.images[0].url || event.images[0]} 
+                  alt={event.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : event.image ? (
+                <img 
+                  src={event.image} 
+                  alt={event.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <CalendarIcon className="h-16 w-16 text-white opacity-80" />
+              )}
             </div>
             
             {/* Event Content */}
@@ -482,7 +496,7 @@ const EventsManagement = () => {
                 </div>
                 <div className="flex items-center text-sm text-gray-500">
                   <UsersIcon className="h-4 w-4 mr-2" />
-                  {event.currentParticipants}/{event.maxParticipants} participants
+                  {event.registeredCount || 0}/{event.capacity || 0} participants
                 </div>
               </div>
               
@@ -490,12 +504,12 @@ const EventsManagement = () => {
               <div className="mb-4">
                 <div className="flex justify-between text-xs text-gray-500 mb-1">
                   <span>Registration Progress</span>
-                  <span>{Math.round((event.currentParticipants / event.maxParticipants) * 100)}%</span>
+                  <span>{event.capacity ? Math.round(((event.registeredCount || 0) / event.capacity) * 100) : 0}%</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div 
                     className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${(event.currentParticipants / event.maxParticipants) * 100}%` }}
+                    style={{ width: `${event.capacity ? ((event.registeredCount || 0) / event.capacity) * 100 : 0}%` }}
                   ></div>
                 </div>
               </div>
@@ -722,9 +736,13 @@ const EventsManagement = () => {
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="All Youth">All Youth</option>
-                    <option value="Teenagers">Teenagers</option>
-                    <option value="Young Adults">Young Adults</option>
+                    <option value="Adventurers">Adventurers</option>
+                    <option value="Pathfinders">Pathfinders</option>
+                    <option value="Ambassadors">Ambassadors</option>
+                    <option value="Master Guide">Master Guide</option>
+                    <option value="PCM">PCM</option>
                     <option value="Leaders">Leaders</option>
+                    <option value="Parents">Parents</option>
                   </select>
                 </div>
               </div>
