@@ -151,17 +151,17 @@ const Events = () => {
     {
       title: "Upcoming Events",
       color: "text-green-600",
-      events: ensureThreeEvents(upcomingEvents, ['/src/assets/20221227_175624.jpg'], "bg-green-600")
+      events: ensureThreeEvents(upcomingEvents, ['/20221227_175624.jpg'], "bg-green-600")
     },
     {
       title: "This Month",
       color: "text-blue-600",
-      events: ensureThreeEvents(thisMonthEvents, ['/src/assets/20221230_123722.jpg'], "bg-blue-600")
+      events: ensureThreeEvents(thisMonthEvents, ['/20221230_123722.jpg'], "bg-blue-600")
     },
     {
       title: "Past Events",
       color: "text-gray-600",
-      events: ensureThreeEvents(pastEvents, ['/src/assets/20221227_175934.jpg'], "bg-gray-600")
+      events: ensureThreeEvents(pastEvents, ['/20221227_175934.jpg'], "bg-gray-600")
     }
   ]
 

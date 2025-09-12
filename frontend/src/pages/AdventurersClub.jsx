@@ -51,7 +51,7 @@ const AdventurersClub = () => {
             {/* About Section */}
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mr-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🌟</span>
                 </div>
                 <h2 className="text-4xl font-bold text-gray-900">About Our Club</h2>
@@ -82,7 +82,7 @@ const AdventurersClub = () => {
             {/* Activities Section */}
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-2xl flex items-center justify-center mr-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🎨</span>
                 </div>
                 <h2 className="text-4xl font-bold text-gray-900">What We Do</h2>
@@ -156,7 +156,7 @@ const AdventurersClub = () => {
           <div className="space-y-16 animate-slide-in-right">
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-2xl flex items-center justify-center mr-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">💎</span>
                 </div>
                 <h2 className="text-4xl font-bold text-gray-900">Our Core Values</h2>

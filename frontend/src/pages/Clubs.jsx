@@ -7,7 +7,7 @@ const Clubs = () => {
       name: "Adventures",
       color: "text-blue-600",
       borderColor: "border-blue-600",
-      image: "/src/assets/20221227_175624.jpg",
+      image: "/20221227_175624.jpg",
       description: "A club for children aged 4–9 that builds faith, character, and family values. Through fun activities, they learn about Jesus and healthy living.",
       members: "Over 2,000 Members",
       buttonColor: "bg-blue-700"
@@ -16,7 +16,7 @@ const Clubs = () => {
       name: "Pathfinders",
       color: "text-red-600",
       borderColor: "border-red-600",
-      image: "/src/assets/20221227_175934.jpg",
+      image: "/20221227_175934.jpg",
       description: "Designed for youth aged 10–15 to grow in faith, service, and adventure. They develop leadership, Bible knowledge, and survival skills.",
       members: "Over 34,000 Members",
       buttonColor: "bg-red-600"
@@ -25,7 +25,7 @@ const Clubs = () => {
       name: "Ambassadors",
       color: "text-red-800",
       borderColor: "border-red-800",
-      image: "/src/assets/20221230_123722.jpg",
+      image: "/20221230_123722.jpg",
       description: "For older teens (16–21) to deepen their spiritual life and leadership.The club empowers them to face real-life challenges with faith.",
       members: "Over 9,000 Members",
       buttonColor: "bg-orange-500"
@@ -34,7 +34,7 @@ const Clubs = () => {
       name: "Master Guide",
       color: "text-blue-900",
       borderColor: "border-blue-900",
-      image: "/src/assets/DSC_0649.JPG",
+      image: "/DSC_0649.JPG",
       description: "A leadership and mentorship program for experienced youth and young adults. It prepares them to serve, train, and disciple others in all clubs.",
       members: "Over 50,000 Members",
       buttonColor: "bg-green-600"

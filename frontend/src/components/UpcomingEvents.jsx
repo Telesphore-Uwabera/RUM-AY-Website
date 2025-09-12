@@ -84,7 +84,7 @@ const UpcomingEvents = () => {
       description: "A transformative week of adventure, worship, and friendship at the stunning Lake Kivu. Connect with nature and discover life-changing spiritual experiences.",
       location: { name: "Gisenyi-Rubavu" },
       tags: ["Swimming", "Worship", "Camp-Fires"],
-      image: "/src/assets/20221227_175624.jpg"
+      image: "/20221227_175624.jpg"
     },
     {
       _id: 'fallback-2',
@@ -93,7 +93,7 @@ const UpcomingEvents = () => {
       description: "A transformative week of adventure, worship, and friendship at the stunning Lake Kivu. Connect with nature and discover life-changing spiritual experiences.",
       location: { name: "Kigali-Rwanda" },
       tags: ["Swimming", "Worship", "Camp-Fires"],
-      image: "/src/assets/20221230_123722.jpg"
+      image: "/20221230_123722.jpg"
     },
     {
       _id: 'fallback-3',
@@ -102,7 +102,7 @@ const UpcomingEvents = () => {
       description: "A transformative week of adventure, worship, and friendship at the stunning Lake Kivu. Connect with nature and discover life-changing spiritual experiences.",
       location: { name: "Kigali-Rwanda" },
       tags: ["Swimming", "Worship", "Camp-Fires"],
-      image: "/src/assets/DSC_0649.JPG"
+      image: "/DSC_0649.JPG"
     }
   ]
 
@@ -130,7 +130,7 @@ const UpcomingEvents = () => {
             >
               <div className="relative">
                 <img
-                  src={event.images?.[0]?.url || event.image || "/src/assets/20221227_175624.jpg"}
+                  src={event.images?.[0]?.url || event.image || "/20221227_175624.jpg"}
                   alt={event.title}
                   className="w-full h-48 object-cover hover:scale-105 transition-transform duration-500"
                 />
