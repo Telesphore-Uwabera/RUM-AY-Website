@@ -104,11 +104,11 @@ const LatestNews = () => {
                   
                   {/* Main Content */}
                   <div className="flex-1">
-                    {/* Title */}
+                  {/* Title */}
                     <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight group-hover:text-blue-600 transition-colors">
-                      {newsItem.title}
-                    </h3>
-                    
+                    {newsItem.title}
+                  </h3>
+                  
                     {/* Meta Information Row */}
                     <div className="flex items-center space-x-4 mb-3 sm:mb-4 text-xs sm:text-sm text-gray-600">
                       <div className="flex items-center space-x-1">

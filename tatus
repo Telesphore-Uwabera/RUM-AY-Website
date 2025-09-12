@@ -1,0 +1,5 @@
+[33md6689fd[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m feat: Add Azure App Service deployment configuration for backend - Add web.config, deployment scripts, GitHub Actions workflow, and comprehensive documentation
+[33m51b4a62[m[33m ([m[1;31morigin/main[m[33m)[m fix: Resolve MIME type issue for admin panel JavaScript files on Netlify
+[33ma79da58[m feat: Prepare admin panel for Netlify deployment - Add production config, build optimization, and deployment scripts
+[33m74ff411[m feat: Update Ambassadors Club age range from 16-18 to 16-21 years old
+[33meea5061[m feat: Update all club pages - remove Learn More buttons, make Contact Leaders redirect to contact page, update Adventurers age to 4-9, Master Guide age to 16+
