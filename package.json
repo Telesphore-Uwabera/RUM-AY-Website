@@ -1,18 +1,14 @@
 {
-  "name": "ay-rwanda-website",
+  "name": "ay-rwanda-project",
   "version": "1.0.0",
-  "description": "AY Rwanda Website with separate Admin Panel",
+  "description": "AY Rwanda Website Project",
+  "main": "backend/server.js",
   "scripts": {
-    "dev:website": "cd frontend && npm run dev",
-    "dev:admin": "cd admin-panel && npm run dev",
-    "dev:backend": "cd backend && npm run dev",
-    "build:website": "cd frontend && npm run build",
-    "build:admin": "cd admin-panel && npm run build",
-    "install:all": "npm install && cd frontend && npm install && cd ../admin-panel && npm install && cd ../backend && npm install",
-    "start:website": "cd frontend && npm run preview",
-    "start:admin": "cd admin-panel && npm run preview"
+    "start": "cd backend && node server.js",
+    "build": "cd backend && npm install",
+    "dev": "cd backend && npm run dev"
   },
-  "keywords": ["adventist-youth", "rwanda", "website", "admin-panel"],
-  "author": "AY Rwanda",
-  "license": "MIT"
+  "engines": {
+    "node": "18.x"
+  }
 }
