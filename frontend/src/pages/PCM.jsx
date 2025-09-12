@@ -1,23 +1,30 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import pcmImage from '../assets/PCM.jpg';
 
 const PCM = () => {
+  const navigate = useNavigate();
+
+  const handleContactLeaders = () => {
+    navigate('/contact');
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-cyan-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
-        <div className="text-center mb-20 animate-fade-in">
-          <div className="w-40 h-40 mx-auto mb-8 flex items-center justify-center animate-bounce">
+        <div className="text-center mb-12 sm:mb-16 lg:mb-20 animate-fade-in">
+          <div className="w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto mb-6 sm:mb-8 flex items-center justify-center animate-bounce">
             <img 
               src={pcmImage} 
               alt="Public Campus Ministry" 
               className="w-full h-full object-contain"
             />
           </div>
-          <h1 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-600 mb-6 animate-slide-up">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-600 mb-4 sm:mb-6 animate-slide-up">
             Public Campus Ministry
           </h1>
-          <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4">
             A dynamic ministry reaching out to students and young professionals in public campuses and workplaces. 
             Through innovative approaches, we share the gospel and build meaningful relationships in secular environments.
           </p>
@@ -241,11 +248,11 @@ const PCM = () => {
           <p className="text-xl text-emerald-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Be part of a dynamic ministry that's reaching students and professionals in secular environments with the love of Christ and the hope of the gospel.
           </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <button className="bg-white text-emerald-600 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
-              Learn More
-            </button>
-            <button className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-emerald-600 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+          <div className="flex justify-center">
+            <button
+              onClick={handleContactLeaders}
+              className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-emerald-600 transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
+            >
               Contact Leaders
             </button>
           </div>

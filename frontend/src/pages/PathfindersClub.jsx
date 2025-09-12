@@ -13,18 +13,18 @@ const PathfindersClub = () => {
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
-        <div className="text-center mb-20 animate-fade-in">
-          <div className="w-40 h-40 mx-auto mb-8 flex items-center justify-center animate-bounce">
+        <div className="text-center mb-12 sm:mb-16 lg:mb-20 animate-fade-in">
+          <div className="w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto mb-6 sm:mb-8 flex items-center justify-center animate-bounce">
             <img 
               src={pathfindersImage} 
               alt="Pathfinders Club" 
               className="w-full h-full object-contain"
             />
           </div>
-          <h1 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-blue-600 to-teal-600 mb-6 animate-slide-up">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-blue-600 to-teal-600 mb-4 sm:mb-6 animate-slide-up">
             Pathfinders Club
           </h1>
-          <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4">
             An exciting adventure for youth aged 10-15 that develops leadership, outdoor skills, and spiritual growth. 
             Through hands-on experiences, they discover their potential and build lasting friendships.
           </p>

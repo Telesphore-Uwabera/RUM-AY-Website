@@ -27,45 +27,45 @@ const About = () => {
         {/* Core Values - Fun Grid Layout with Hover Effects */}
         <div className="mb-20">
           <h2 className="text-3xl font-bold text-gray-800 mb-12 text-center animate-bounce">Our Core Values</h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
-              <div className="w-32 h-32 mx-auto mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 mx-auto mb-4 sm:mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
                 <img 
                   src="/Bible.webp" 
                   alt="Bible - Spiritual Growth" 
-                  className="w-full h-full object-cover rounded-full shadow-xl border-4 border-green-200 group-hover:border-green-400 transition-all duration-300"
+                  className="w-full h-full object-cover rounded-full shadow-xl border-2 sm:border-4 border-green-200 group-hover:border-green-400 transition-all duration-300"
                 />
               </div>
-              <h3 className="text-2xl font-bold text-green-800 mb-4 group-hover:text-green-600 transition-colors duration-300">Spiritual Growth</h3>
-              <p className="text-green-700 leading-relaxed group-hover:text-green-800 transition-colors duration-300">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-green-800 mb-3 sm:mb-4 group-hover:text-green-600 transition-colors duration-300">Spiritual Growth</h3>
+              <p className="text-sm sm:text-base text-green-700 leading-relaxed group-hover:text-green-800 transition-colors duration-300 px-2">
                 Fostering deep, personal relationships with Christ through prayer, Bible study, and worship.
               </p>
             </div>
             
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
-              <div className="w-32 h-32 mx-auto mb-6 transform group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 mx-auto mb-4 sm:mb-6 transform group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500">
                 <img 
                   src="/20221227_175624.jpg" 
                   alt="Community Service - Youth Activities" 
-                  className="w-full h-full object-cover rounded-full shadow-xl border-4 border-orange-200 group-hover:border-orange-400 transition-all duration-300"
+                  className="w-full h-full object-cover rounded-full shadow-xl border-2 sm:border-4 border-orange-200 group-hover:border-orange-400 transition-all duration-300"
                 />
               </div>
-              <h3 className="text-2xl font-bold text-orange-800 mb-4 group-hover:text-orange-600 transition-colors duration-300">Community Service</h3>
-              <p className="text-orange-700 leading-relaxed group-hover:text-orange-800 transition-colors duration-300">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-orange-800 mb-3 sm:mb-4 group-hover:text-orange-600 transition-colors duration-300">Community Service</h3>
+              <p className="text-sm sm:text-base text-orange-700 leading-relaxed group-hover:text-orange-800 transition-colors duration-300 px-2">
                 Actively serving our communities through outreach programs and volunteer initiatives.
               </p>
             </div>
             
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
-              <div className="w-32 h-32 mx-auto mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 mx-auto mb-4 sm:mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
                 <img 
                   src="/Pr.jpeg" 
                   alt="Pastor Rukundo Isaie - Leadership Development" 
-                  className="w-full h-full object-cover rounded-full shadow-xl border-4 border-purple-200 group-hover:border-purple-400 transition-all duration-300"
+                  className="w-full h-full object-cover rounded-full shadow-xl border-2 sm:border-4 border-purple-200 group-hover:border-purple-400 transition-all duration-300"
                 />
               </div>
-              <h3 className="text-2xl font-bold text-purple-800 mb-4 group-hover:text-purple-600 transition-colors duration-300">Leadership Development</h3>
-              <p className="text-purple-700 leading-relaxed group-hover:text-purple-800 transition-colors duration-300">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-purple-800 mb-3 sm:mb-4 group-hover:text-purple-600 transition-colors duration-300">Leadership Development</h3>
+              <p className="text-sm sm:text-base text-purple-700 leading-relaxed group-hover:text-purple-800 transition-colors duration-300 px-2">
                 Equipping young people with skills and confidence to become effective leaders in their communities.
               </p>
             </div>

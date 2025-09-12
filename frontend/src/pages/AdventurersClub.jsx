@@ -13,18 +13,18 @@ const AdventurersClub = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
-        <div className="text-center mb-20 animate-fade-in">
-          <div className="w-40 h-40 mx-auto mb-8 flex items-center justify-center animate-bounce">
+        <div className="text-center mb-12 sm:mb-16 lg:mb-20 animate-fade-in">
+          <div className="w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto mb-6 sm:mb-8 flex items-center justify-center animate-bounce">
             <img 
               src={adventurersImage} 
               alt="Adventurers Club" 
               className="w-full h-full object-contain"
             />
           </div>
-          <h1 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-6 animate-slide-up">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-4 sm:mb-6 animate-slide-up">
             Adventurers Club
           </h1>
-          <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4">
             A magical journey for children aged 4–9 that builds faith, character, and family values. 
             Through fun activities, they learn about Jesus and healthy living in a safe, nurturing environment.
           </p>
