@@ -10,6 +10,11 @@ const LeaderMessage = () => {
               src="/Pr.jpeg" 
               alt="Pastor Rukundo Isaie" 
               className="w-full h-full object-cover rounded-full shadow-lg border-4 border-purple-200"
+              onError={(e) => {
+                console.error('Failed to load Pr.jpeg in LeaderMessage:', e.target.src);
+                e.target.style.display = 'none';
+              }}
+              onLoad={() => console.log('Successfully loaded Pr.jpeg in LeaderMessage')}
             />
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-purple-800 mb-3 sm:mb-4">Message from Our Leader</h2>

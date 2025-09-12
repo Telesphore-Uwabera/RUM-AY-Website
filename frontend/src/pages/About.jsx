@@ -34,6 +34,11 @@ const About = () => {
                   src="/Bible.webp" 
                   alt="Bible - Spiritual Growth" 
                   className="w-full h-full object-cover rounded-full shadow-xl border-2 sm:border-4 border-green-200 group-hover:border-green-400 transition-all duration-300"
+                  onError={(e) => {
+                    console.error('Failed to load Bible.webp:', e.target.src);
+                    e.target.style.display = 'none';
+                  }}
+                  onLoad={() => console.log('Successfully loaded Bible.webp')}
                 />
               </div>
               <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-green-800 mb-3 sm:mb-4 group-hover:text-green-600 transition-colors duration-300">Spiritual Growth</h3>
@@ -48,6 +53,11 @@ const About = () => {
                   src="/20221227_175624.jpg" 
                   alt="Community Service - Youth Activities" 
                   className="w-full h-full object-cover rounded-full shadow-xl border-2 sm:border-4 border-orange-200 group-hover:border-orange-400 transition-all duration-300"
+                  onError={(e) => {
+                    console.error('Failed to load 20221227_175624.jpg:', e.target.src);
+                    e.target.style.display = 'none';
+                  }}
+                  onLoad={() => console.log('Successfully loaded 20221227_175624.jpg')}
                 />
               </div>
               <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-orange-800 mb-3 sm:mb-4 group-hover:text-orange-600 transition-colors duration-300">Community Service</h3>
@@ -62,6 +72,11 @@ const About = () => {
                   src="/Pr.jpeg" 
                   alt="Pastor Rukundo Isaie - Leadership Development" 
                   className="w-full h-full object-cover rounded-full shadow-xl border-2 sm:border-4 border-purple-200 group-hover:border-purple-400 transition-all duration-300"
+                  onError={(e) => {
+                    console.error('Failed to load Pr.jpeg:', e.target.src);
+                    e.target.style.display = 'none';
+                  }}
+                  onLoad={() => console.log('Successfully loaded Pr.jpeg')}
                 />
               </div>
               <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-purple-800 mb-3 sm:mb-4 group-hover:text-purple-600 transition-colors duration-300">Leadership Development</h3>
