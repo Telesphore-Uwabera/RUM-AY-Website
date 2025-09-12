@@ -142,40 +142,70 @@ const NewsSection = () => {
                   </div>
                   
                   {/* Content Section */}
-                  <div className="flex-1 p-4 sm:p-6 flex flex-col justify-between">
-                    {/* Top Content */}
-                    <div>
-                      {/* Meta Information */}
-                      <div className="flex items-center justify-between mb-2 sm:mb-3">
-                        <div className="flex items-center space-x-2">
-                          <div className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-100 rounded-full flex items-center justify-center">
-                            <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                            </svg>
-                          </div>
-                          <span className="text-xs sm:text-sm text-gray-600">By {item.author?.name || 'AY Rwanda'}</span>
-                        </div>
-                        <time className="text-xs sm:text-sm text-blue-600 font-semibold bg-blue-50 px-2 py-1 rounded-md">
-                          {new Date(item.publishDate).toLocaleDateString()}
-                        </time>
-                      </div>
-                      
+                  <div className="flex-1 p-4 sm:p-6 flex flex-col">
+                    {/* Main Content */}
+                    <div className="flex-1">
                       {/* Title */}
-                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-2 sm:mb-3 leading-tight group-hover:text-blue-600 transition-colors">
+                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight group-hover:text-blue-600 transition-colors">
                         {item.title}
                       </h3>
                       
-                      {/* Excerpt */}
-                      <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                        {item.shortContent || item.content?.substring(0, 150) + '...'}
-                      </p>
+                      {/* Meta Information Row */}
+                      <div className="flex items-center space-x-4 mb-3 sm:mb-4 text-xs sm:text-sm text-gray-600">
+                        <div className="flex items-center space-x-1">
+                          <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                          </svg>
+                          <span>By {item.author?.name || 'AY Rwanda'}</span>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                          </svg>
+                          <span>{new Date(item.publishDate).toLocaleDateString()}</span>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                          </svg>
+                          <span>{item.views || 0} views</span>
+                        </div>
+                      </div>
+                      
+                      {/* Highlighted Excerpt */}
+                      <div className="bg-blue-50 border-l-4 border-blue-500 p-3 mb-3 sm:mb-4">
+                        <p className="text-gray-700 text-xs sm:text-sm leading-relaxed italic">
+                          "{item.shortContent || item.content?.substring(0, 120) + '...'}"
+                        </p>
+                      </div>
+                      
+                      {/* Tags */}
+                      {item.tags && item.tags.length > 0 && (
+                        <div className="flex items-center space-x-2 mb-3 sm:mb-4">
+                          <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                          </svg>
+                          <span className="text-xs text-gray-600">Tags:</span>
+                          <div className="flex flex-wrap gap-1">
+                            {item.tags.slice(0, 2).map((tag, index) => (
+                              <span key={index} className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                #{tag}
+                              </span>
+                            ))}
+                            {item.tags.length > 2 && (
+                              <span className="text-xs text-gray-500">+{item.tags.length - 2} more</span>
+                            )}
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Bottom Actions */}
                     <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                       <button 
                         onClick={() => handleReadMore(item)}
-                        className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg transition-all duration-200 group/btn shadow-sm hover:shadow-md"
+                        className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-all duration-200 group/btn shadow-sm hover:shadow-md"
                       >
                         Read Full Article
                         <svg className="ml-2 w-3 h-3 sm:w-4 sm:h-4 group-hover/btn:translate-x-1 transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
@@ -183,16 +213,16 @@ const NewsSection = () => {
                         </svg>
                       </button>
                       
-                      {/* Social Share */}
+                      {/* Social Actions */}
                       <div className="flex items-center space-x-2">
-                        <button className="p-1.5 text-gray-400 hover:text-blue-600 transition-colors">
+                        <button className="p-2 text-gray-400 hover:text-red-500 transition-colors" title="Like">
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                           </svg>
                         </button>
-                        <button className="p-1.5 text-gray-400 hover:text-blue-600 transition-colors">
+                        <button className="p-2 text-gray-400 hover:text-blue-600 transition-colors" title="Share">
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
                           </svg>
                         </button>
                       </div>
