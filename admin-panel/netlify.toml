@@ -30,6 +30,22 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Fix MIME types for JavaScript files
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+
+[[headers]]
+  for = "*.jsx"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+
+[[headers]]
+  for = "*.mjs"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+
 # Cache service worker
 [[headers]]
   for = "/sw.js"
