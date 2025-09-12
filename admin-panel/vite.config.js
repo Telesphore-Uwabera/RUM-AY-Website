@@ -9,5 +9,26 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
+  },
+  build: {
+    // Optimize for production
+    minify: 'esbuild',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          icons: ['@heroicons/react']
+        }
+      }
+    }
+  },
+  server: {
+    port: 3001,
+    host: true
+  },
+  preview: {
+    port: 3001,
+    host: true
   }
 })
