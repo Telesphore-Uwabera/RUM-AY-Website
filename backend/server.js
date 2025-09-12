@@ -51,9 +51,11 @@ const __dirname = dirname(import.meta.url);
 app.use(helmet());
 app.use(cors({
   origin: [
-    'http://localhost:3000',  // Frontend
-    'http://localhost:5174',  // Admin Panel (Vite)
-    'http://localhost:5173'   // Alternative Vite port
+    'http://localhost:3000',  // Frontend (local)
+    'http://localhost:5174',  // Admin Panel (Vite local)
+    'http://localhost:5173',  // Alternative Vite port
+    'https://ayrum.netlify.app',  // Frontend (production)
+    'https://ayrwandadmin.netlify.app'  // Admin Panel (production)
   ],
   credentials: true
 }));
