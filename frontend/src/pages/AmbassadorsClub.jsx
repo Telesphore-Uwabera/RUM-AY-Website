@@ -25,13 +25,13 @@ const AmbassadorsClub = () => {
             Ambassadors Club
           </h1>
           <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium">
-            A prestigious leadership program for youth aged 16-18 that develops character, service, and spiritual maturity. 
+            A prestigious leadership program for youth aged 16-21 that develops character, service, and spiritual maturity. 
             Through mentorship and leadership opportunities, they become role models and change-makers in their communities.
           </p>
           <div className="mt-8 flex justify-center space-x-4">
             <span className="inline-flex items-center px-4 py-2 bg-red-100 text-red-800 rounded-full text-sm font-semibold">
               <span className="w-2 h-2 bg-red-600 rounded-full mr-2"></span>
-              Ages 16-18
+              Ages 16-21
             </span>
             <span className="inline-flex items-center px-4 py-2 bg-orange-100 text-orange-800 rounded-full text-sm font-semibold">
               <span className="w-2 h-2 bg-orange-600 rounded-full mr-2"></span>
@@ -57,12 +57,12 @@ const AmbassadorsClub = () => {
                 <h2 className="text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
               <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
-                The Ambassadors Club is the pinnacle of youth development for ages 16-18, focusing on advanced leadership, spiritual maturity, and community service. This is a critical age where young people are preparing for adulthood and developing their life mission. Our club provides mentorship, leadership opportunities, and a platform to make a positive impact in society.
+                The Ambassadors Club is the pinnacle of youth development for ages 16-21, focusing on advanced leadership, spiritual maturity, and community service. This is a critical age where young people are preparing for adulthood and developing their life mission. Our club provides mentorship, leadership opportunities, and a platform to make a positive impact in society.
               </p>
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl border border-red-100">
                   <h3 className="text-xl font-bold text-red-700 mb-3">Age Group</h3>
-                  <p className="text-gray-700 font-medium">16-18 years old</p>
+                  <p className="text-gray-700 font-medium">16-21 years old</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-orange-50 to-yellow-50 rounded-2xl border border-orange-100">
                   <h3 className="text-xl font-bold text-orange-700 mb-3">Meeting Frequency</h3>
