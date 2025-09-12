@@ -31,7 +31,7 @@ const About = () => {
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
               <div className="w-32 h-32 mx-auto mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
                 <img 
-                  src="/src/assets/Bible.webp" 
+                  src="/Bible.webp" 
                   alt="Bible - Spiritual Growth" 
                   className="w-full h-full object-cover rounded-full shadow-xl border-4 border-green-200 group-hover:border-green-400 transition-all duration-300"
                 />
@@ -45,7 +45,7 @@ const About = () => {
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
               <div className="w-32 h-32 mx-auto mb-6 transform group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500">
                 <img 
-                  src="/src/assets/20221227_175624.jpg" 
+                  src="/20221227_175624.jpg" 
                   alt="Community Service - Youth Activities" 
                   className="w-full h-full object-cover rounded-full shadow-xl border-4 border-orange-200 group-hover:border-orange-400 transition-all duration-300"
                 />
@@ -59,7 +59,7 @@ const About = () => {
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
               <div className="w-32 h-32 mx-auto mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
                 <img 
-                  src="/src/assets/Pr.jpeg" 
+                  src="/Pr.jpeg" 
                   alt="Pastor Rukundo Isaie - Leadership Development" 
                   className="w-full h-full object-cover rounded-full shadow-xl border-4 border-purple-200 group-hover:border-purple-400 transition-all duration-300"
                 />

@@ -7,7 +7,7 @@ const LeaderMessage = () => {
         <div className="text-center transform hover:scale-105 transition-all duration-500">
           <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-4 sm:mb-6">
             <img 
-              src="/src/assets/Pr.jpeg" 
+              src="/Pr.jpeg" 
               alt="Pastor Rukundo Isaie" 
               className="w-full h-full object-cover rounded-full shadow-lg border-4 border-purple-200"
             />

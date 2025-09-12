@@ -51,19 +51,19 @@ const YouthDevotions = () => {
       _id: 'fallback-1',
       title: "Faith on Fire",
       description: "Ignite your relationship with Jesus through powerful daily devotions designed specifically for young Adventists. Explore life's challenges and opportunities.",
-      image: "/src/assets/20221227_175934.jpg"
+      image: "/20221227_175934.jpg"
     },
     {
       _id: 'fallback-2',
       title: "Walking with God", 
       description: "Discover the joy of walking daily with God through practical spiritual disciplines and meaningful reflections.",
-      image: "/src/assets/DSC_0649.JPG"
+      image: "/DSC_0649.JPG"
     },
     {
       _id: 'fallback-3',
       title: "Youth in Mission",
       description: "Be inspired to live out your faith in practical ways that make a difference in your community and beyond.",
-      image: "/src/assets/DSC_0677.JPG"
+      image: "/DSC_0677.JPG"
     }
   ]
 
@@ -89,7 +89,7 @@ const YouthDevotions = () => {
       return devotion.image
     }
     // Fallback to default images
-    return devotion.image || "/src/assets/20221227_175934.jpg"
+    return devotion.image || "/20221227_175934.jpg"
   }
 
   // Get devotion description

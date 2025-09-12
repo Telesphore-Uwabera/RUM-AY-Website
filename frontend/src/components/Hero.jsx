@@ -5,22 +5,22 @@ const Hero = () => {
   
   const slides = [
     {
-      image: "/src/assets/20221227_175624.jpg",
+      image: "/20221227_175624.jpg",
       title: "Pathfinder Day 2025",
       subtitle: "Making a difference in our communities through service and love."
     },
     {
-      image: "/src/assets/20221227_175934.jpg",
+      image: "/20221227_175934.jpg",
       title: "Youth Leadership Camp",
       subtitle: "Developing young leaders for tomorrow's church."
     },
     {
-      image: "/src/assets/20221230_123722.jpg",
+      image: "/20221230_123722.jpg",
       title: "Community Service Day",
       subtitle: "Serving our communities with love and compassion."
     },
     {
-      image: "/src/assets/DSC_0649.JPG",
+      image: "/DSC_0649.JPG",
       title: "Adventist Youth Rally",
       subtitle: "Come together in faith, fellowship, and fun."
     }
