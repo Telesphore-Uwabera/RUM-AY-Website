@@ -8,7 +8,7 @@ const Clubs = () => {
       color: "text-blue-600",
       borderColor: "border-blue-600",
       image: "/src/assets/20221227_175624.jpg",
-      description: "A club for children aged 6–9 that builds faith, character, and family values. Through fun activities, they learn about Jesus and healthy living.",
+      description: "A club for children aged 4–9 that builds faith, character, and family values. Through fun activities, they learn about Jesus and healthy living.",
       members: "Over 2,000 Members",
       buttonColor: "bg-blue-700"
     },

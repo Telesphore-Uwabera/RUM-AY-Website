@@ -35,8 +35,8 @@ const ClubsManagement = () => {
     {
       id: '2',
       name: 'Adventurers',
-      description: 'For children aged 6-9, focusing on character development, friendship, and fun activities.',
-      ageRange: '6-9',
+      description: 'For children aged 4-9, focusing on character development, friendship, and fun activities.',
+      ageRange: '4-9',
       meetingTime: 'Saturdays 10:00 AM',
       location: 'Youth Center',
       leader: 'Sarah Johnson',

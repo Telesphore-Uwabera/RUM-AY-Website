@@ -1,7 +1,14 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import masterGuideImage from '../assets/Master-guide.png';
 
 const MasterGuideClub = () => {
+  const navigate = useNavigate();
+
+  const handleContactLeaders = () => {
+    navigate('/contact');
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -18,13 +25,13 @@ const MasterGuideClub = () => {
             Master Guide Club
           </h1>
           <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium">
-            An elite mentorship program for young adults aged 18+ who are committed to guiding the next generation. 
+            An elite mentorship program for young adults aged 16+ who are committed to guiding the next generation. 
             Through advanced training and spiritual development, they become master guides and mentors for youth ministry.
           </p>
           <div className="mt-8 flex justify-center space-x-4">
             <span className="inline-flex items-center px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full text-sm font-semibold">
               <span className="w-2 h-2 bg-indigo-600 rounded-full mr-2"></span>
-              Ages 18+
+              Ages 16+
             </span>
             <span className="inline-flex items-center px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold">
               <span className="w-2 h-2 bg-purple-600 rounded-full mr-2"></span>
@@ -50,12 +57,12 @@ const MasterGuideClub = () => {
                 <h2 className="text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
               <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
-                The Master Guide Club is the highest level of youth leadership development for young adults aged 18 and above. This prestigious program focuses on developing master mentors who can guide and inspire the next generation of youth. Our members become certified leaders, spiritual mentors, and role models who are equipped to lead youth ministry programs and mentor young people.
+                The Master Guide Club is the highest level of youth leadership development for young adults aged 16 and above. This prestigious program focuses on developing master mentors who can guide and inspire the next generation of youth. Our members become certified leaders, spiritual mentors, and role models who are equipped to lead youth ministry programs and mentor young people.
               </p>
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl border border-indigo-100">
                   <h3 className="text-xl font-bold text-indigo-700 mb-3">Age Group</h3>
-                  <p className="text-gray-700 font-medium">18+ years old</p>
+                  <p className="text-gray-700 font-medium">16+ years old</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border border-purple-100">
                   <h3 className="text-xl font-bold text-purple-700 mb-3">Meeting Frequency</h3>
@@ -242,11 +249,11 @@ const MasterGuideClub = () => {
           <p className="text-xl text-indigo-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Join an elite group of master mentors who are shaping the future of youth ministry and developing the next generation of leaders through wisdom, guidance, and spiritual excellence.
           </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <button className="bg-white text-indigo-600 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
-              Learn More
-            </button>
-            <button className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-indigo-600 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+          <div className="flex justify-center">
+            <button 
+              onClick={handleContactLeaders}
+              className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-indigo-600 transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
+            >
               Contact Leaders
             </button>
           </div>

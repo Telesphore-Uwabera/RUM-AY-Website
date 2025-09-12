@@ -1,7 +1,14 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import adventurersImage from '../assets/adventurers.png';
 
 const AdventurersClub = () => {
+  const navigate = useNavigate();
+
+  const handleContactLeaders = () => {
+    navigate('/contact');
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -18,13 +25,13 @@ const AdventurersClub = () => {
             Adventurers Club
           </h1>
           <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium">
-            A magical journey for children aged 6–9 that builds faith, character, and family values. 
+            A magical journey for children aged 4–9 that builds faith, character, and family values. 
             Through fun activities, they learn about Jesus and healthy living in a safe, nurturing environment.
           </p>
           <div className="mt-8 flex justify-center space-x-4">
             <span className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">
               <span className="w-2 h-2 bg-blue-600 rounded-full mr-2"></span>
-              Ages 6-9
+              Ages 4-9
             </span>
             <span className="inline-flex items-center px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold">
               <span className="w-2 h-2 bg-purple-600 rounded-full mr-2"></span>
@@ -50,12 +57,12 @@ const AdventurersClub = () => {
                 <h2 className="text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
               <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
-                The Adventurers Club is designed specifically for children aged 6-9 years old. This is a crucial age where children are developing their understanding of the world, building friendships, and forming their character. Our club provides a safe, fun, and nurturing environment where children can grow spiritually, socially, and emotionally.
+                The Adventurers Club is designed specifically for children aged 4-9 years old. This is a crucial age where children are developing their understanding of the world, building friendships, and forming their character. Our club provides a safe, fun, and nurturing environment where children can grow spiritually, socially, and emotionally.
               </p>
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl border border-blue-100">
                   <h3 className="text-xl font-bold text-blue-700 mb-3">Age Group</h3>
-                  <p className="text-gray-700 font-medium">6-9 years old</p>
+                  <p className="text-gray-700 font-medium">4-9 years old</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border border-purple-100">
                   <h3 className="text-xl font-bold text-purple-700 mb-3">Meeting Frequency</h3>
@@ -193,11 +200,11 @@ const AdventurersClub = () => {
           <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Give your child the gift of faith, friendship, and fun in a safe, nurturing environment where they can discover, learn, and grow.
           </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <button className="bg-white text-blue-600 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
-              Learn More
-            </button>
-            <button className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+          <div className="flex justify-center">
+            <button 
+              onClick={handleContactLeaders}
+              className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
+            >
               Contact Leaders
             </button>
           </div>
