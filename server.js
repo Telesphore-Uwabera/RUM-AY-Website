@@ -11,7 +11,7 @@ const __dirname = dirname(__filename);
 process.chdir(join(__dirname, 'backend'));
 
 // Import and start the backend server
-import('./backend/server.js').catch(err => {
+import('./server.js').catch(err => {
   console.error('Failed to start backend server:', err);
   process.exit(1);
 });
