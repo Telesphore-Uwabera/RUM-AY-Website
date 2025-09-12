@@ -99,12 +99,12 @@ const NewsSection = () => {
 
         {/* News Grid */}
         {!loading && !error && newsItems.length > 0 && (
-          <div className="max-w-7xl mx-auto grid gap-6 pr-8 sm:pr-12 md:pr-16 lg:pr-20 xl:pr-24">
+          <div className="max-w-7xl mx-auto grid gap-6 px-4 sm:px-6 lg:px-8">
             {newsItems.map((item, index) => (
               <article key={item._id || index} className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300 group">
-                <div className="flex">
+                <div className="flex flex-col sm:flex-row">
                   {/* Image Section */}
-                  <div className="w-64 h-64 flex-shrink-0">
+                  <div className="w-full sm:w-64 h-48 sm:h-64 flex-shrink-0">
                     <div className="relative w-full h-full">
                       {item.images && item.images.length > 0 ? (
                         <img 
@@ -114,20 +114,20 @@ const NewsSection = () => {
                         />
                       ) : (
                         <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                          <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-8 h-8 sm:w-12 sm:h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
                         </div>
                       )}
                       {/* Category Badge Overlay */}
-                      <div className="absolute top-3 left-3">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-lg">
+                      <div className="absolute top-2 sm:top-3 left-2 sm:left-3">
+                        <span className="inline-flex items-center px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-lg">
                           {item.category}
                         </span>
                       </div>
                       {/* Priority Badge Overlay */}
                       {item.priority && (
-                        <div className="absolute top-3 right-3">
+                        <div className="absolute top-2 sm:top-3 right-2 sm:right-3">
                           <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
                             item.priority === 'Breaking' ? 'bg-red-500 text-white' :
                             item.priority === 'High' ? 'bg-orange-500 text-white' :
@@ -142,31 +142,31 @@ const NewsSection = () => {
                   </div>
                   
                   {/* Content Section */}
-                  <div className="flex-1 p-6 flex flex-col justify-between">
+                  <div className="flex-1 p-4 sm:p-6 flex flex-col justify-between">
                     {/* Top Content */}
                     <div>
                       {/* Meta Information */}
-                      <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center justify-between mb-2 sm:mb-3">
                         <div className="flex items-center space-x-2">
-                          <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
-                            <svg className="w-3 h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <div className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-100 rounded-full flex items-center justify-center">
+                            <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                           </div>
-                          <span className="text-sm text-gray-600">By {item.author?.name || 'AY Rwanda'}</span>
+                          <span className="text-xs sm:text-sm text-gray-600">By {item.author?.name || 'AY Rwanda'}</span>
                         </div>
-                        <time className="text-sm text-gray-500 font-medium">
+                        <time className="text-xs sm:text-sm text-blue-600 font-semibold bg-blue-50 px-2 py-1 rounded-md">
                           {new Date(item.publishDate).toLocaleDateString()}
                         </time>
                       </div>
                       
                       {/* Title */}
-                      <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight group-hover:text-blue-600 transition-colors">
+                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-2 sm:mb-3 leading-tight group-hover:text-blue-600 transition-colors">
                         {item.title}
                       </h3>
                       
                       {/* Excerpt */}
-                      <p className="text-gray-600 text-sm leading-relaxed">
+                      <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
                         {item.shortContent || item.content?.substring(0, 150) + '...'}
                       </p>
                     </div>
@@ -175,10 +175,10 @@ const NewsSection = () => {
                     <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                       <button 
                         onClick={() => handleReadMore(item)}
-                        className="inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold text-sm group/btn"
+                        className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg transition-all duration-200 group/btn shadow-sm hover:shadow-md"
                       >
                         Read Full Article
-                        <svg className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="ml-2 w-3 h-3 sm:w-4 sm:h-4 group-hover/btn:translate-x-1 transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
                         </svg>
                       </button>
