@@ -3,3 +3,8 @@
 [33ma79da58[m feat: Prepare admin panel for Netlify deployment - Add production config, build optimization, and deployment scripts
 [33m74ff411[m feat: Update Ambassadors Club age range from 16-18 to 16-21 years old
 [33meea5061[m feat: Update all club pages - remove Learn More buttons, make Contact Leaders redirect to contact page, update Adventurers age to 4-9, Master Guide age to 16+
+[33mf2e573d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m Fix image paths for production deployment - move assets to public folder
+[33m4311ced[m go
+[33mf279ffc[m Temporarily allow all origins for CORS testing
+[33m3852f1d[m Fix CORS configuration to allow Netlify domains
+[33m1a5cdd3[m Update API URLs to use Render backend as default
