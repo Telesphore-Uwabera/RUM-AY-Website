@@ -150,7 +150,7 @@ app.use((err, req, res, next) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`🚀 AY Rwanda Backend API v2.0 running on port ${PORT}`);
+  console.log(`🚀 AY Rwanda Backend API v2.1 running on port ${PORT}`);
   console.log(`📖 API Documentation: http://localhost:${PORT}`);
   console.log(`🔍 Health Check: http://localhost:${PORT}/api/health`);
   console.log(`✨ New Features: Users, Clubs, Library, Registrations, Contact`);
