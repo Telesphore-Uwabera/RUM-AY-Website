@@ -35,7 +35,7 @@ const bookSchema = new mongoose.Schema({
   // Local asset paths (primary)
   localFileUrl: {
     type: String,
-    required: [true, 'Local file URL is required']
+    default: null
   },
   localCoverUrl: {
     type: String,

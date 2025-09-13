@@ -164,11 +164,21 @@ export const uploadBook = async (req, res) => {
       const fileExtension = bookFile.originalname.split('.').pop();
       const uniqueFilename = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExtension}`;
       
-      // Copy to frontend assets
-      localBookPath = await copyToFrontendAssets(bookFile.buffer, uniqueFilename, 'books');
+      try {
+        // Copy to frontend assets
+        localBookPath = await copyToFrontendAssets(bookFile.buffer, uniqueFilename, 'books');
+      } catch (error) {
+        console.error('Failed to copy to frontend assets:', error);
+        // Continue without local path, will use Cloudinary only
+      }
       
-      // Also upload to Cloudinary as backup
-      bookFileData = await uploadToCloudinary(bookFile.buffer, 'ay-rwanda/books');
+      try {
+        // Also upload to Cloudinary as backup
+        bookFileData = await uploadToCloudinary(bookFile.buffer, 'ay-rwanda/books');
+      } catch (error) {
+        console.error('Failed to upload to Cloudinary:', error);
+        throw new Error('Failed to upload book file');
+      }
     }
 
     // Process cover image (optional)
@@ -179,11 +189,21 @@ export const uploadBook = async (req, res) => {
       const coverExtension = coverImage.originalname.split('.').pop();
       const uniqueCoverFilename = `cover-${Date.now()}-${Math.random().toString(36).substring(7)}.${coverExtension}`;
       
-      // Copy to frontend assets
-      localCoverPath = await copyToFrontendAssets(coverImage.buffer, uniqueCoverFilename, 'books');
+      try {
+        // Copy to frontend assets
+        localCoverPath = await copyToFrontendAssets(coverImage.buffer, uniqueCoverFilename, 'books');
+      } catch (error) {
+        console.error('Failed to copy cover to frontend assets:', error);
+        // Continue without local path, will use Cloudinary only
+      }
       
-      // Also upload to Cloudinary as backup
-      coverImageData = await uploadToCloudinary(coverImage.buffer, 'ay-rwanda/covers');
+      try {
+        // Also upload to Cloudinary as backup
+        coverImageData = await uploadToCloudinary(coverImage.buffer, 'ay-rwanda/covers');
+      } catch (error) {
+        console.error('Failed to upload cover to Cloudinary:', error);
+        // Continue without cover image
+      }
     }
 
     // Determine file format from the original file
@@ -201,6 +221,14 @@ export const uploadBook = async (req, res) => {
       }
       return 'unknown';
     };
+
+    // Ensure we have at least one file URL
+    if (!localBookPath && !bookFileData) {
+      return res.status(400).json({
+        success: false,
+        message: 'Failed to upload book file. Please try again.'
+      });
+    }
 
     // Create book document
     const bookData = {
