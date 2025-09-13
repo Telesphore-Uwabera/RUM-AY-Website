@@ -43,6 +43,15 @@ const connectDB = async () => {
 // Connect to database
 connectDB();
 
+// Import and run database migration
+import { migrateDatabase } from './scripts/migrateDatabase.js';
+
+// Run migration after database connection
+mongoose.connection.once('open', async () => {
+  console.log('🔄 Running database migration...');
+  await migrateDatabase();
+});
+
 // Get current directory
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(import.meta.url);
