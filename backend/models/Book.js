@@ -133,10 +133,8 @@ const bookSchema = new mongoose.Schema({
 });
 
 // Indexes for better performance
-bookSchema.index({ title: 'text', author: 'text', description: 'text' }, { 
-  default_language: 'english',
-  language_override: 'none'
-});
+// Note: Text search index removed due to MongoDB Atlas language support limitations
+// Search will be handled at the application level using regex queries
 bookSchema.index({ category: 1 });
 bookSchema.index({ language: 1 });
 bookSchema.index({ featured: 1 });

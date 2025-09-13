@@ -70,7 +70,12 @@ export const getAllBooks = async (req, res) => {
     if (featured === 'true') query.featured = true;
     
     if (search) {
-      query.$text = { $search: search };
+      // Use regex search instead of text search due to MongoDB Atlas language limitations
+      query.$or = [
+        { title: { $regex: search, $options: 'i' } },
+        { author: { $regex: search, $options: 'i' } },
+        { description: { $regex: search, $options: 'i' } }
+      ];
     }
 
     // Calculate pagination
