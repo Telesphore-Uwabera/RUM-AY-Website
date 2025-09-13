@@ -133,7 +133,10 @@ const bookSchema = new mongoose.Schema({
 });
 
 // Indexes for better performance
-bookSchema.index({ title: 'text', author: 'text', description: 'text' });
+bookSchema.index({ title: 'text', author: 'text', description: 'text' }, { 
+  default_language: 'english',
+  language_override: 'none'
+});
 bookSchema.index({ category: 1 });
 bookSchema.index({ language: 1 });
 bookSchema.index({ featured: 1 });
