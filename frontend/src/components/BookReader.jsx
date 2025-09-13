@@ -62,7 +62,7 @@ const BookReader = ({ bookId, onClose }) => {
       if (response.success) {
         setBook({
           ...response.data,
-          readUrl: response.readUrl.startsWith('/src/assets/') ? response.readUrl : `http://localhost:5000${response.readUrl}`,
+          readUrl: response.readUrl.startsWith('/src/assets/') ? response.readUrl : response.readUrl,
           downloadUrl: response.downloadUrl
         });
         // For PDF files, we'll estimate pages based on file size
