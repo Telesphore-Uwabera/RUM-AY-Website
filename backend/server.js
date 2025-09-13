@@ -75,6 +75,10 @@ app.use(express.urlencoded({ extended: true }));
 // Static files (if needed)
 app.use('/uploads', express.static(join(__dirname, 'uploads')));
 
+// Serve book files
+app.use('/books', express.static(join(__dirname, '..', 'frontend', 'public', 'books')));
+app.use('/books', express.static(join(__dirname, '..', 'admin-panel', 'public', 'books')));
+
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventsRoutes);

@@ -149,11 +149,13 @@ bookSchema.virtual('fileSizeMB').get(function() {
 // Virtual for production-ready file URL
 bookSchema.virtual('productionFileUrl').get(function() {
   if (process.env.NODE_ENV === 'production') {
-    // In production, use /books/ path
+    // In production, use full URL with backend domain
     if (this.localFileUrl) {
       const filename = this.localFileUrl.split('/').pop();
-      return `/books/${filename}`;
+      return `https://ayrwandadmin.onrender.com/books/${filename}`;
     }
+    // Fallback to Cloudinary URL
+    return this.fileUrl;
   }
   // In development, use local asset path
   return this.localFileUrl || this.fileUrl;
