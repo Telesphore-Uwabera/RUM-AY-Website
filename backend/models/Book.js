@@ -148,17 +148,18 @@ bookSchema.virtual('fileSizeMB').get(function() {
 
 // Virtual for production-ready file URL
 bookSchema.virtual('productionFileUrl').get(function() {
-  if (process.env.NODE_ENV === 'production') {
-    // In production, use full URL with backend domain
-    if (this.localFileUrl) {
-      const filename = this.localFileUrl.split('/').pop();
+  if (this.localFileUrl) {
+    const filename = this.localFileUrl.split('/').pop();
+    if (process.env.NODE_ENV === 'production') {
+      // In production, use full URL with backend domain
       return `https://ayrwandadmin.onrender.com/books/${filename}`;
+    } else {
+      // In development, use local backend URL
+      return `http://localhost:5000/books/${filename}`;
     }
-    // Fallback to Cloudinary URL
-    return this.fileUrl;
   }
-  // In development, use local asset path
-  return this.localFileUrl || this.fileUrl;
+  // Fallback to Cloudinary URL
+  return this.fileUrl;
 });
 
 // Pre-save middleware to update the updatedAt field

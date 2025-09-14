@@ -13,16 +13,22 @@ const __dirname = path.dirname(__filename);
 const copyToFrontendAssets = async (fileBuffer, filename, subfolder = 'books') => {
   try {
     // Create the target directories if they don't exist
+    const backendBooksPath = path.join(__dirname, '..', 'public', subfolder);
     const frontendAssetsPath = path.join(__dirname, '..', '..', 'frontend', 'src', 'assets', subfolder);
     const adminAssetsPath = path.join(__dirname, '..', '..', 'admin-panel', 'src', 'assets', subfolder);
     const frontendPublicPath = path.join(__dirname, '..', '..', 'frontend', 'public', subfolder);
     const adminPublicPath = path.join(__dirname, '..', '..', 'admin-panel', 'public', subfolder);
     
     // Ensure all directories exist
+    await fs.promises.mkdir(backendBooksPath, { recursive: true });
     await fs.promises.mkdir(frontendAssetsPath, { recursive: true });
     await fs.promises.mkdir(adminAssetsPath, { recursive: true });
     await fs.promises.mkdir(frontendPublicPath, { recursive: true });
     await fs.promises.mkdir(adminPublicPath, { recursive: true });
+    
+    // Copy to backend public directory (primary for serving)
+    const backendBooksFilePath = path.join(backendBooksPath, filename);
+    await fs.promises.writeFile(backendBooksFilePath, fileBuffer);
     
     // Copy to frontend assets (for development)
     const frontendAssetsFilePath = path.join(frontendAssetsPath, filename);
@@ -42,8 +48,8 @@ const copyToFrontendAssets = async (fileBuffer, filename, subfolder = 'books') =
     
     console.log(`✅ File copied to all locations: ${filename}`);
     
-    // Return the development URL path (production URL is handled by virtual)
-    return `/src/assets/${subfolder}/${filename}`;
+    // Return the backend public path for serving
+    return `/public/${subfolder}/${filename}`;
   } catch (error) {
     console.error('Error copying to frontend assets:', error);
     throw new Error('Failed to copy file to frontend assets');
