@@ -234,20 +234,23 @@ const BookCard = ({ book, onReadOnline }) => {
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
       {/* Cover Image */}
       <div className="aspect-w-3 aspect-h-4 bg-gray-200">
-        {(book.localCoverUrl || book.coverImageUrl) ? (
+        {(book.coverUrl || book.localCoverUrl || book.coverImageUrl) ? (
           <img
-            src={book.localCoverUrl || book.coverImageUrl}
+            src={book.coverUrl || book.localCoverUrl || book.coverImageUrl}
             alt={book.title}
             className="w-full h-48 object-cover"
+            onError={(e) => {
+              e.target.style.display = 'none';
+              e.target.nextSibling.style.display = 'flex';
+            }}
           />
-        ) : (
-          <div className="w-full h-48 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center">
-            <div className="text-center">
-              <div className="text-4xl mb-2">📖</div>
-              <p className="text-gray-500 text-sm">No Cover</p>
-            </div>
+        ) : null}
+        <div className="w-full h-48 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center" style={{display: 'none'}}>
+          <div className="text-center">
+            <div className="text-4xl mb-2">📖</div>
+            <p className="text-gray-500 text-sm">No Cover</p>
           </div>
-        )}
+        </div>
       </div>
 
       {/* Book Info */}

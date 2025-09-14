@@ -434,12 +434,26 @@ export const getBookForReading = async (req, res) => {
       success: true,
       message: 'Book ready for reading',
       readUrl: readUrl,
+      downloadUrl: readUrl, // For download functionality
       data: {
         title: book.title,
         author: book.author,
+        description: book.description,
+        category: book.category,
+        language: book.language,
+        pages: book.pages,
         fileFormat: book.fileFormat,
         fileSize: book.fileSize,
-        views: book.views
+        views: book.views,
+        // Cover image URLs
+        localCoverUrl: book.localCoverUrl,
+        coverImageUrl: book.coverImageUrl,
+        // Use production-ready cover URL
+        coverUrl: book.localCoverUrl ? 
+          (process.env.NODE_ENV === 'production' ? 
+            `https://ayrwandadmin.onrender.com/books/${book.localCoverUrl.split('/').pop()}` : 
+            book.localCoverUrl) : 
+          book.coverImageUrl
       }
     });
   } catch (error) {
