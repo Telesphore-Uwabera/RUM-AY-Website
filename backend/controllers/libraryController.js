@@ -444,8 +444,9 @@ export const getBookForReading = async (req, res) => {
         }
       }
     } catch (e) {
-      // On any error, use backend stream endpoint
-      readUrl = `${req.protocol}://${req.get('host')}/api/library/${id}/stream`;
+      // On any error, use backend stream endpoint (force https in production)
+      const proto = process.env.NODE_ENV === 'production' ? 'https' : req.protocol;
+      readUrl = `${proto}://${req.get('host')}/api/library/${id}/stream`;
     }
 
     res.json({
