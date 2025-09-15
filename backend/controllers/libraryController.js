@@ -449,9 +449,12 @@ export const getBookForReading = async (req, res) => {
       readUrl = `${proto}://${req.get('host')}/api/library/${id}/stream`;
     }
 
-    // Prefer streaming endpoint to normalize headers and avoid CSP/CORS issues
-    const protoFinal = process.env.NODE_ENV === 'production' ? 'https' : req.protocol;
-    readUrl = `${protoFinal}://${req.get('host')}/api/library/${id}/stream`;
+    // Prefer local static file when available; otherwise fall back to Cloudinary direct URL
+    if (book.localFileUrl) {
+      readUrl = book.productionFileUrl;
+    } else if (book.fileUrl) {
+      readUrl = book.fileUrl.split('?')[0];
+    }
 
     res.json({
       success: true,
