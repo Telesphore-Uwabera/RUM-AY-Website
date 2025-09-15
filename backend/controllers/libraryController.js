@@ -433,8 +433,23 @@ export const getBookForReading = async (req, res) => {
     // Increment view count
     await book.incrementViews();
 
-    // Use production-ready URL (handles both dev and prod)
-    const readUrl = book.productionFileUrl;
+    // Determine best read URL. Prefer local production file if it exists; otherwise fallback to Cloudinary
+    let readUrl = book.productionFileUrl;
+    try {
+      if (readUrl && readUrl.startsWith('http')) {
+        const headResp = await fetch(readUrl, { method: 'HEAD' });
+        if (!headResp.ok) {
+          // Fallback to Cloudinary fileUrl if local file not found
+          if (book.fileUrl) {
+            readUrl = book.fileUrl.split('?')[0];
+          }
+        }
+      }
+    } catch (e) {
+      if (book.fileUrl) {
+        readUrl = book.fileUrl.split('?')[0];
+      }
+    }
 
     res.json({
       success: true,
