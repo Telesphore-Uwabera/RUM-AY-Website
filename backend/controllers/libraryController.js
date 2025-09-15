@@ -449,6 +449,10 @@ export const getBookForReading = async (req, res) => {
       readUrl = `${proto}://${req.get('host')}/api/library/${id}/stream`;
     }
 
+    // Prefer streaming endpoint to normalize headers and avoid CSP/CORS issues
+    const protoFinal = process.env.NODE_ENV === 'production' ? 'https' : req.protocol;
+    readUrl = `${protoFinal}://${req.get('host')}/api/library/${id}/stream`;
+
     res.json({
       success: true,
       message: 'Book ready for reading',
@@ -524,11 +528,12 @@ export const streamBook = async (req, res) => {
       }
     }
 
-    // Fetch the file from Cloudinary
+    // Fetch the file from Cloudinary without credentials
     const response = await fetch(fileUrl, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      }
+      },
+      redirect: 'follow'
     });
     
     if (!response.ok) {
@@ -545,6 +550,8 @@ export const streamBook = async (req, res) => {
     res.setHeader('Content-Disposition', `inline; filename="${book.title}.pdf"`);
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.setHeader('Access-Control-Allow-Origin', '*');
+    res.removeHeader('X-Frame-Options');
+    res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://ayrum.netlify.app https://ayrwandadmin.netlify.app");
 
     // Stream the file to the client
     response.body.pipe(res);
