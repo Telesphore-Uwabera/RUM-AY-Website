@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?worker&url';
+import pdfjsWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import apiService from '../services/api';
 
 const BookReader = ({ bookId, onClose }) => {
@@ -69,8 +69,8 @@ const BookReader = ({ bookId, onClose }) => {
         });
         if (response.data.fileFormat === 'pdf') {
           try {
-            // Configure PDF.js worker
-            pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+            // Configure PDF.js worker for Vite
+            pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
             const loadingTask = pdfjsLib.getDocument({ url: response.readUrl });
             const pdf = await loadingTask.promise;
             setTotalPages(pdf.numPages || 1);
