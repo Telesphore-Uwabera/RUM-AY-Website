@@ -452,7 +452,8 @@ export const getBookForReading = async (req, res) => {
 
     // Fallback: stream through backend proxy to avoid Cloudinary 401/CORS
     if (!readUrl) {
-      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      const protocol = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0];
+      const baseUrl = `${protocol}://${req.get('host')}`;
       readUrl = `${baseUrl}/api/library/${book._id}/stream`;
     }
 
