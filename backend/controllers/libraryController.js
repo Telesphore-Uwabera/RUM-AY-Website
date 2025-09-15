@@ -433,28 +433,8 @@ export const getBookForReading = async (req, res) => {
     // Increment view count
     await book.incrementViews();
 
-    // Determine best read URL. Prefer local production file if it exists; otherwise fallback to Cloudinary
-    let readUrl = book.productionFileUrl;
-    try {
-      if (readUrl && readUrl.startsWith('http')) {
-        const headResp = await fetch(readUrl, { method: 'HEAD' });
-        if (!headResp.ok) {
-          // Fallback: stream through backend to avoid CORS/auth issues
-          readUrl = `${req.protocol}://${req.get('host')}/api/library/${id}/stream`;
-        }
-      }
-    } catch (e) {
-      // On any error, use backend stream endpoint (force https in production)
-      const proto = process.env.NODE_ENV === 'production' ? 'https' : req.protocol;
-      readUrl = `${proto}://${req.get('host')}/api/library/${id}/stream`;
-    }
-
-    // Prefer Cloudinary direct URL if available; otherwise use local static file
-    if (book.fileUrl) {
-      readUrl = book.fileUrl.split('?')[0];
-    } else if (book.localFileUrl) {
-      readUrl = book.productionFileUrl;
-    }
+    // Use production-ready URL (handles both dev and prod)
+    const readUrl = book.productionFileUrl;
 
     res.json({
       success: true,
@@ -531,12 +511,11 @@ export const streamBook = async (req, res) => {
       }
     }
 
-    // Fetch the file from Cloudinary without credentials
+    // Fetch the file from Cloudinary
     const response = await fetch(fileUrl, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-      },
-      redirect: 'follow'
+      }
     });
     
     if (!response.ok) {
@@ -553,8 +532,6 @@ export const streamBook = async (req, res) => {
     res.setHeader('Content-Disposition', `inline; filename="${book.title}.pdf"`);
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.removeHeader('X-Frame-Options');
-    res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://ayrum.netlify.app https://ayrwandadmin.netlify.app");
 
     // Stream the file to the client
     response.body.pipe(res);

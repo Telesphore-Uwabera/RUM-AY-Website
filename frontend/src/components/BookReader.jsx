@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfjsWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.js?url';
 import apiService from '../services/api';
 
 const BookReader = ({ bookId, onClose }) => {
@@ -67,17 +65,11 @@ const BookReader = ({ bookId, onClose }) => {
           readUrl: response.readUrl.startsWith('/src/assets/') ? response.readUrl : response.readUrl,
           downloadUrl: response.downloadUrl
         });
+        // For PDF files, we'll estimate pages based on file size
+        // In a real implementation, you'd use a PDF.js library
         if (response.data.fileFormat === 'pdf') {
-          try {
-            // Configure PDF.js worker for Vite
-            pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorkerUrl;
-            const loadingTask = pdfjsLib.getDocument({ url: response.readUrl });
-            const pdf = await loadingTask.promise;
-            setTotalPages(pdf.numPages || 1);
-          } catch (e) {
-            // Fallback to 1 page if PDF.js fails
-            setTotalPages(1);
-          }
+          const estimatedPages = Math.max(1, Math.floor(response.data.fileSize / 50000)); // Rough estimate
+          setTotalPages(estimatedPages);
         } else {
           setTotalPages(1); // For other formats, show as single page
         }
