@@ -5,8 +5,7 @@ const BookReader = ({ bookId, onClose }) => {
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  // Removed explicit page navigation UI
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(true);
 
@@ -65,14 +64,6 @@ const BookReader = ({ bookId, onClose }) => {
           readUrl: response.readUrl.startsWith('/src/assets/') ? response.readUrl : response.readUrl,
           downloadUrl: response.downloadUrl
         });
-        // For PDF files, we'll estimate pages based on file size
-        // In a real implementation, you'd use a PDF.js library
-        if (response.data.fileFormat === 'pdf') {
-          const estimatedPages = Math.max(1, Math.floor(response.data.fileSize / 50000)); // Rough estimate
-          setTotalPages(estimatedPages);
-        } else {
-          setTotalPages(1); // For other formats, show as single page
-        }
       } else {
         setError('Failed to load book');
       }
@@ -251,26 +242,7 @@ const BookReader = ({ bookId, onClose }) => {
                 </div>
               </div>
               
-              {/* Page Navigation */}
-              <div className="flex items-center justify-between p-4 bg-gray-50 border-t">
-                <button
-                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                  disabled={currentPage <= 1}
-                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-300"
-                >
-                  ← Previous
-                </button>
-                <span className="text-sm text-gray-600">
-                  Page {currentPage} of {totalPages}
-                </span>
-                <button
-                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                  disabled={currentPage >= totalPages}
-                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-300"
-                >
-                  Next →
-                </button>
-              </div>
+              {/* Page Navigation removed as not necessary */}
             </div>
           ) : (
             /* Other file formats */
