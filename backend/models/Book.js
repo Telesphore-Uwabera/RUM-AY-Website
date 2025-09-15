@@ -162,6 +162,20 @@ bookSchema.virtual('productionFileUrl').get(function() {
   return this.fileUrl;
 });
 
+// Virtual for production-ready cover image URL
+bookSchema.virtual('coverUrl').get(function() {
+  if (this.localCoverUrl) {
+    const filename = this.localCoverUrl.split('/').pop();
+    if (process.env.NODE_ENV === 'production') {
+      return `https://ayrwandadmin.onrender.com/books/${filename}`;
+    } else {
+      return `http://localhost:5000/books/${filename}`;
+    }
+  }
+  // Fallback to Cloudinary cover image URL
+  return this.coverImageUrl;
+});
+
 // Pre-save middleware to update the updatedAt field
 bookSchema.pre('save', function(next) {
   this.updatedAt = Date.now();

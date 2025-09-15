@@ -52,15 +52,16 @@ mongoose.connection.once('open', async () => {
   await migrateDatabase();
 });
 
-// Get current directory
+// Get current directory (correctly compute __dirname for ESM)
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(import.meta.url);
+const __dirname = dirname(__filename);
 
 // Middleware
 app.use(helmet());
 app.use(cors({
   origin: [
     'http://localhost:3000',  // Frontend (local)
+    'http://localhost:3001',  // Admin Panel (local alt)
     'http://localhost:5174',  // Admin Panel (Vite local)
     'http://localhost:5173',  // Alternative Vite port
     'https://ayrum.netlify.app',  // Frontend (production)
@@ -76,7 +77,15 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(join(__dirname, 'uploads')));
 
 // Serve book files from backend public directory
-app.use('/books', express.static(join(__dirname, 'public', 'books')));
+app.use('/books', (req, res, next) => {
+  // Allow embedding PDFs in iframes from our Netlify frontends
+  res.removeHeader('X-Frame-Options');
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://ayrum.netlify.app https://ayrwandadmin.netlify.app");
+  // Allow cross-origin resource loading for PDFs
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  next();
+}, express.static(join(__dirname, 'public', 'books')));
 
 // API Routes
 app.use('/api/auth', authRoutes);
