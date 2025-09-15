@@ -452,6 +452,16 @@ export const getBookForReading = async (req, res) => {
     // Prefer local static file when available; otherwise fall back to Cloudinary direct URL
     if (book.localFileUrl) {
       readUrl = book.productionFileUrl;
+      try {
+        const headResp = await fetch(readUrl, { method: 'HEAD' });
+        if (!headResp.ok && book.fileUrl) {
+          readUrl = book.fileUrl.split('?')[0];
+        }
+      } catch (e) {
+        if (book.fileUrl) {
+          readUrl = book.fileUrl.split('?')[0];
+        }
+      }
     } else if (book.fileUrl) {
       readUrl = book.fileUrl.split('?')[0];
     }
