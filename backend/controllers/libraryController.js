@@ -548,7 +548,9 @@ export const streamBook = async (req, res) => {
       });
     }
 
-    // Set appropriate headers for PDF viewing
+    // Set appropriate headers for PDF viewing and allow embedding from Netlify
+    res.removeHeader('X-Frame-Options');
+    res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://ayrum.netlify.app https://ayrwandadmin.netlify.app");
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="${book.title}.pdf"`);
     res.setHeader('Cache-Control', 'public, max-age=3600');
