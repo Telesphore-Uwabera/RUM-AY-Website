@@ -433,8 +433,27 @@ export const getBookForReading = async (req, res) => {
     // Increment view count
     await book.incrementViews();
 
-    // Use production-ready URL (handles both dev and prod)
-    const readUrl = book.productionFileUrl;
+    // Decide best read URL: prefer local file if it exists, otherwise fallback to Cloudinary
+    let readUrl = null;
+    if (book.localFileUrl) {
+      try {
+        const filename = book.localFileUrl.split('/').pop();
+        const localDiskPath = path.join(__dirname, '..', 'public', 'books', filename);
+        const exists = fs.existsSync(localDiskPath);
+        if (exists) {
+          readUrl = (process.env.NODE_ENV === 'production')
+            ? `https://ayrwandadmin.onrender.com/books/${filename}`
+            : `http://localhost:5000/books/${filename}`;
+        }
+      } catch (e) {
+        console.error('Error checking local book path:', e.message);
+      }
+    }
+
+    // Fallback to Cloudinary URL when local file is unavailable
+    if (!readUrl) {
+      readUrl = book.fileUrl;
+    }
 
     res.json({
       success: true,
