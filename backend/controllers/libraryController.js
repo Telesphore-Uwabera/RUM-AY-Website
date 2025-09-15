@@ -450,9 +450,10 @@ export const getBookForReading = async (req, res) => {
       }
     }
 
-    // Fallback to Cloudinary URL when local file is unavailable
+    // Fallback: stream through backend proxy to avoid Cloudinary 401/CORS
     if (!readUrl) {
-      readUrl = book.fileUrl;
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      readUrl = `${baseUrl}/api/library/${book._id}/stream`;
     }
 
     res.json({
