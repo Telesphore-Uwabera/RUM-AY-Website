@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import * as pdfjsLib from 'pdfjs-dist';
+import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?worker&url';
 import apiService from '../services/api';
 
 const BookReader = ({ bookId, onClose }) => {
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // Removed explicit page navigation UI
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(true);
 
@@ -64,6 +67,20 @@ const BookReader = ({ bookId, onClose }) => {
           readUrl: response.readUrl.startsWith('/src/assets/') ? response.readUrl : response.readUrl,
           downloadUrl: response.downloadUrl
         });
+        if (response.data.fileFormat === 'pdf') {
+          try {
+            // Configure PDF.js worker
+            pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+            const loadingTask = pdfjsLib.getDocument({ url: response.readUrl });
+            const pdf = await loadingTask.promise;
+            setTotalPages(pdf.numPages || 1);
+          } catch (e) {
+            // Fallback to 1 page if PDF.js fails
+            setTotalPages(1);
+          }
+        } else {
+          setTotalPages(1); // For other formats, show as single page
+        }
       } else {
         setError('Failed to load book');
       }
@@ -242,7 +259,26 @@ const BookReader = ({ bookId, onClose }) => {
                 </div>
               </div>
               
-              {/* Page Navigation removed as not necessary */}
+              {/* Page Navigation */}
+              <div className="flex items-center justify-between p-4 bg-gray-50 border-t">
+                <button
+                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                  disabled={currentPage <= 1}
+                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-300"
+                >
+                  ← Previous
+                </button>
+                <span className="text-sm text-gray-600">
+                  Page {currentPage} of {totalPages}
+                </span>
+                <button
+                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                  disabled={currentPage >= totalPages}
+                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-300"
+                >
+                  Next →
+                </button>
+              </div>
             </div>
           ) : (
             /* Other file formats */
