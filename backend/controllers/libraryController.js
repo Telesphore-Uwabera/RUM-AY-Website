@@ -506,28 +506,20 @@ export const streamBook = async (req, res) => {
       });
     }
 
-    // Try to generate a signed URL for better access
-    let fileUrl = book.fileUrl;
+    // Build a Cloudinary URL that serves PDFs as raw to avoid 401
+    let fileUrl = book.fileUrl || '';
     
     // If it's a Cloudinary URL, try to make it publicly accessible
     if (fileUrl.includes('cloudinary.com')) {
       // Remove any existing query parameters
       fileUrl = fileUrl.split('?')[0];
       
-      // For PDFs, try different approaches to make them accessible
       if (book.fileFormat === 'pdf') {
-        // Try without any flags first
-        try {
-          const testResponse = await fetch(fileUrl, { method: 'HEAD' });
-          if (testResponse.ok) {
-            fileUrl = fileUrl; // Use the clean URL
-          } else {
-            // If that fails, try with different transformations
-            fileUrl = fileUrl.replace('/upload/', '/upload/fl_attachment/');
-          }
-        } catch (e) {
-          // If all else fails, use the original URL
-          fileUrl = book.fileUrl;
+        // Ensure resource_type=raw for PDFs: switch /image/upload/ to /raw/upload/
+        fileUrl = fileUrl.replace('/image/upload/', '/raw/upload/');
+        // Ensure the extension ends with .pdf
+        if (!/\.pdf$/i.test(fileUrl)) {
+          fileUrl = `${fileUrl}.pdf`;
         }
       }
     }
@@ -555,6 +547,7 @@ export const streamBook = async (req, res) => {
     res.setHeader('Content-Disposition', `inline; filename="${book.title}.pdf"`);
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Vary', 'Origin');
 
     // Stream the file to the client
     response.body.pipe(res);
