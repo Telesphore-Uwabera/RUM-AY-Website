@@ -439,16 +439,13 @@ export const getBookForReading = async (req, res) => {
       if (readUrl && readUrl.startsWith('http')) {
         const headResp = await fetch(readUrl, { method: 'HEAD' });
         if (!headResp.ok) {
-          // Fallback to Cloudinary fileUrl if local file not found
-          if (book.fileUrl) {
-            readUrl = book.fileUrl.split('?')[0];
-          }
+          // Fallback: stream through backend to avoid CORS/auth issues
+          readUrl = `${req.protocol}://${req.get('host')}/api/library/${id}/stream`;
         }
       }
     } catch (e) {
-      if (book.fileUrl) {
-        readUrl = book.fileUrl.split('?')[0];
-      }
+      // On any error, use backend stream endpoint
+      readUrl = `${req.protocol}://${req.get('host')}/api/library/${id}/stream`;
     }
 
     res.json({
