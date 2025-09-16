@@ -506,12 +506,13 @@ export const streamBook = async (req, res) => {
       });
     }
 
-    console.log('Streaming book:', {
+    console.log('Book data for streaming:', {
       id: book._id,
       title: book.title,
       fileUrl: book.fileUrl,
       localFileUrl: book.localFileUrl,
-      fileFormat: book.fileFormat
+      fileFormat: book.fileFormat,
+      filePublicId: book.filePublicId
     });
 
     // Try local file first
@@ -523,9 +524,19 @@ export const streamBook = async (req, res) => {
         
         if (exists) {
           console.log('Serving local file:', localDiskPath);
-          return res.sendFile(localDiskPath);
-        } else {
-          console.log('Local file not found:', localDiskPath);
+          // Set appropriate headers for PDF viewing
+          res.removeHeader('X-Frame-Options');
+          res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://ayrum.netlify.app https://ayrwandadmin.netlify.app");
+          res.setHeader('Content-Type', book.fileFormat === 'pdf' ? 'application/pdf' : 'application/octet-stream');
+          res.setHeader('Content-Disposition', `inline; filename="${book.title}.${book.fileFormat}"`);
+          res.setHeader('Cache-Control', 'public, max-age=3600');
+          res.setHeader('Access-Control-Allow-Origin', '*');
+          res.setHeader('Vary', 'Origin');
+          
+          // Stream the local file
+          const fileStream = fs.createReadStream(localDiskPath);
+          fileStream.pipe(res);
+          return;
         }
       } catch (error) {
         console.error('Error serving local file:', error);
@@ -536,8 +547,8 @@ export const streamBook = async (req, res) => {
     if (!book.fileUrl) {
       return res.status(404).json({
         success: false,
-        message: 'Book file not available',
-        details: 'No file URL found for this book'
+        message: 'Book file not found - no file URL available',
+        details: 'The book exists but has no file URL. Please re-upload the book.'
       });
     }
 
@@ -575,9 +586,9 @@ export const streamBook = async (req, res) => {
         message: 'Failed to fetch book file from Cloudinary',
         details: `HTTP ${response.status}: ${response.statusText}`,
         debug: {
-          originalUrl: book.fileUrl,
-          processedUrl: fileUrl,
-          fileFormat: book.fileFormat
+          originalFileUrl: book.fileUrl,
+          processedFileUrl: fileUrl,
+          filePublicId: book.filePublicId
         }
       });
     }
