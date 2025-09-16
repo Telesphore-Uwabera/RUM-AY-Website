@@ -17,13 +17,13 @@ const Hero = () => {
     },
     {
       image: "/20221230_123722.jpg",
-      title: "Community Service Day",
-      subtitle: "Serving our communities with love and compassion."
+      title: "Youth Leaders Examination",
+      subtitle: "Equipping young leaders with knowledge and skills for ministry."
     },
     {
       image: "/DSC_0649.JPG",
-      title: "Adventist Youth Rally",
-      subtitle: "Come together in faith, fellowship, and fun."
+      title: "Community Service Day",
+      subtitle: "Serving our communities with love and compassion."
     }
   ]
 
