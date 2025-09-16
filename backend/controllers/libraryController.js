@@ -506,8 +506,43 @@ export const streamBook = async (req, res) => {
       });
     }
 
+    console.log('Streaming book:', {
+      id: book._id,
+      title: book.title,
+      fileUrl: book.fileUrl,
+      localFileUrl: book.localFileUrl,
+      fileFormat: book.fileFormat
+    });
+
+    // Try local file first
+    if (book.localFileUrl) {
+      try {
+        const filename = book.localFileUrl.split('/').pop();
+        const localDiskPath = path.join(__dirname, '..', 'public', 'books', filename);
+        const exists = fs.existsSync(localDiskPath);
+        
+        if (exists) {
+          console.log('Serving local file:', localDiskPath);
+          return res.sendFile(localDiskPath);
+        } else {
+          console.log('Local file not found:', localDiskPath);
+        }
+      } catch (error) {
+        console.error('Error serving local file:', error);
+      }
+    }
+
+    // Fallback to Cloudinary
+    if (!book.fileUrl) {
+      return res.status(404).json({
+        success: false,
+        message: 'Book file not available',
+        details: 'No file URL found for this book'
+      });
+    }
+
     // Build a Cloudinary URL that serves PDFs as raw to avoid 401
-    let fileUrl = book.fileUrl || '';
+    let fileUrl = book.fileUrl;
     
     // If it's a Cloudinary URL, try to make it publicly accessible
     if (fileUrl.includes('cloudinary.com')) {
@@ -524,6 +559,8 @@ export const streamBook = async (req, res) => {
       }
     }
 
+    console.log('Fetching from Cloudinary:', fileUrl);
+
     // Fetch the file from Cloudinary
     const response = await fetch(fileUrl, {
       headers: {
@@ -532,19 +569,24 @@ export const streamBook = async (req, res) => {
     });
     
     if (!response.ok) {
-      console.error('Cloudinary fetch failed:', response.status, response.statusText);
+      console.error('Cloudinary fetch failed:', response.status, response.statusText, 'URL:', fileUrl);
       return res.status(response.status).json({
         success: false,
         message: 'Failed to fetch book file from Cloudinary',
-        details: `HTTP ${response.status}: ${response.statusText}`
+        details: `HTTP ${response.status}: ${response.statusText}`,
+        debug: {
+          originalUrl: book.fileUrl,
+          processedUrl: fileUrl,
+          fileFormat: book.fileFormat
+        }
       });
     }
 
     // Set appropriate headers for PDF viewing and allow embedding from Netlify
     res.removeHeader('X-Frame-Options');
     res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://ayrum.netlify.app https://ayrwandadmin.netlify.app");
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `inline; filename="${book.title}.pdf"`);
+    res.setHeader('Content-Type', book.fileFormat === 'pdf' ? 'application/pdf' : 'application/octet-stream');
+    res.setHeader('Content-Disposition', `inline; filename="${book.title}.${book.fileFormat}"`);
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Vary', 'Origin');
