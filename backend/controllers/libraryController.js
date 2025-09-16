@@ -12,47 +12,56 @@ const __dirname = path.dirname(__filename);
 // Helper function to copy file to frontend assets and public directories
 const copyToFrontendAssets = async (fileBuffer, filename, subfolder = 'books') => {
   try {
-    // Create the target directories if they don't exist
+    // CRITICAL: Backend public directory is the primary location for serving files
     const backendBooksPath = path.join(__dirname, '..', 'public', subfolder);
-    const frontendAssetsPath = path.join(__dirname, '..', '..', 'frontend', 'src', 'assets', subfolder);
-    const adminAssetsPath = path.join(__dirname, '..', '..', 'admin-panel', 'src', 'assets', subfolder);
-    const frontendPublicPath = path.join(__dirname, '..', '..', 'frontend', 'public', subfolder);
-    const adminPublicPath = path.join(__dirname, '..', '..', 'admin-panel', 'public', subfolder);
     
-    // Ensure all directories exist
+    // Ensure backend directory exists (this is critical)
     await fs.promises.mkdir(backendBooksPath, { recursive: true });
-    await fs.promises.mkdir(frontendAssetsPath, { recursive: true });
-    await fs.promises.mkdir(adminAssetsPath, { recursive: true });
-    await fs.promises.mkdir(frontendPublicPath, { recursive: true });
-    await fs.promises.mkdir(adminPublicPath, { recursive: true });
     
-    // Copy to backend public directory (primary for serving)
+    // Save to backend public directory (PRIMARY - this is what serves the files)
     const backendBooksFilePath = path.join(backendBooksPath, filename);
     await fs.promises.writeFile(backendBooksFilePath, fileBuffer);
     
-    // Copy to frontend assets (for development)
-    const frontendAssetsFilePath = path.join(frontendAssetsPath, filename);
-    await fs.promises.writeFile(frontendAssetsFilePath, fileBuffer);
+    // Verify the file was actually written
+    const stats = await fs.promises.stat(backendBooksFilePath);
+    if (stats.size !== fileBuffer.length) {
+      throw new Error(`File size mismatch: expected ${fileBuffer.length}, got ${stats.size}`);
+    }
     
-    // Copy to admin-panel assets (for development)
-    const adminAssetsFilePath = path.join(adminAssetsPath, filename);
-    await fs.promises.writeFile(adminAssetsFilePath, fileBuffer);
+    console.log(`✅ File saved to backend public: ${backendBooksFilePath} (${stats.size} bytes)`);
     
-    // Copy to frontend public (for production)
-    const frontendPublicFilePath = path.join(frontendPublicPath, filename);
-    await fs.promises.writeFile(frontendPublicFilePath, fileBuffer);
-    
-    // Copy to admin-panel public (for production)
-    const adminPublicFilePath = path.join(adminPublicPath, filename);
-    await fs.promises.writeFile(adminPublicFilePath, fileBuffer);
-    
-    console.log(`✅ File copied to all locations: ${filename}`);
+    // Try to copy to other locations (non-critical)
+    try {
+      const frontendAssetsPath = path.join(__dirname, '..', '..', 'frontend', 'src', 'assets', subfolder);
+      const adminAssetsPath = path.join(__dirname, '..', '..', 'admin-panel', 'src', 'assets', subfolder);
+      const frontendPublicPath = path.join(__dirname, '..', '..', 'frontend', 'public', subfolder);
+      const adminPublicPath = path.join(__dirname, '..', '..', 'admin-panel', 'public', subfolder);
+      
+      // Create directories
+      await fs.promises.mkdir(frontendAssetsPath, { recursive: true });
+      await fs.promises.mkdir(adminAssetsPath, { recursive: true });
+      await fs.promises.mkdir(frontendPublicPath, { recursive: true });
+      await fs.promises.mkdir(adminPublicPath, { recursive: true });
+      
+      // Copy to all locations
+      await Promise.all([
+        fs.promises.writeFile(path.join(frontendAssetsPath, filename), fileBuffer),
+        fs.promises.writeFile(path.join(adminAssetsPath, filename), fileBuffer),
+        fs.promises.writeFile(path.join(frontendPublicPath, filename), fileBuffer),
+        fs.promises.writeFile(path.join(adminPublicPath, filename), fileBuffer)
+      ]);
+      
+      console.log(`✅ File copied to all locations: ${filename}`);
+    } catch (copyError) {
+      console.warn('⚠️ Failed to copy to some locations (non-critical):', copyError.message);
+      // Don't throw - the main file is saved
+    }
     
     // Return the backend public path for serving
     return `/public/${subfolder}/${filename}`;
   } catch (error) {
-    console.error('Error copying to frontend assets:', error);
-    throw new Error('Failed to copy file to frontend assets');
+    console.error('❌ CRITICAL ERROR copying file:', error);
+    throw new Error(`Failed to save file locally: ${error.message}`);
   }
 };
 
@@ -175,20 +184,27 @@ export const uploadBook = async (req, res) => {
       const fileExtension = bookFile.originalname.split('.').pop();
       const uniqueFilename = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExtension}`;
       
+      // ALWAYS save local file first - this is critical for reliability
       try {
-        // Copy to frontend assets
         localBookPath = await copyToFrontendAssets(bookFile.buffer, uniqueFilename, 'books');
+        console.log('✅ Local file saved successfully:', localBookPath);
       } catch (error) {
-        console.error('Failed to copy to frontend assets:', error);
-        // Continue without local path, will use Cloudinary only
+        console.error('❌ CRITICAL: Failed to save local file:', error);
+        // Don't continue without local file - this is required
+        return res.status(500).json({
+          success: false,
+          message: 'Failed to save book file locally. Please try again.',
+          error: error.message
+        });
       }
       
+      // Upload to Cloudinary as backup (optional)
       try {
-        // Also upload to Cloudinary as backup
         bookFileData = await uploadToCloudinary(bookFile.buffer, 'ay-rwanda/books');
+        console.log('✅ Cloudinary backup uploaded:', bookFileData?.secure_url);
       } catch (error) {
-        console.error('Failed to upload to Cloudinary:', error);
-        throw new Error('Failed to upload book file');
+        console.error('⚠️ Cloudinary upload failed (non-critical):', error);
+        // Continue without Cloudinary - local file is the primary source
       }
     }
 
@@ -201,19 +217,21 @@ export const uploadBook = async (req, res) => {
       const uniqueCoverFilename = `cover-${Date.now()}-${Math.random().toString(36).substring(7)}.${coverExtension}`;
       
       try {
-        // Copy to frontend assets
+        // Save cover locally
         localCoverPath = await copyToFrontendAssets(coverImage.buffer, uniqueCoverFilename, 'books');
+        console.log('✅ Cover image saved locally:', localCoverPath);
       } catch (error) {
-        console.error('Failed to copy cover to frontend assets:', error);
-        // Continue without local path, will use Cloudinary only
+        console.error('⚠️ Failed to save cover locally (non-critical):', error);
+        // Continue without cover - not critical for functionality
       }
       
       try {
-        // Also upload to Cloudinary as backup
+        // Upload to Cloudinary as backup
         coverImageData = await uploadToCloudinary(coverImage.buffer, 'ay-rwanda/covers');
+        console.log('✅ Cover uploaded to Cloudinary:', coverImageData?.secure_url);
       } catch (error) {
-        console.error('Failed to upload cover to Cloudinary:', error);
-        // Continue without cover image
+        console.error('⚠️ Cloudinary cover upload failed (non-critical):', error);
+        // Continue without Cloudinary cover
       }
     }
 
@@ -233,11 +251,11 @@ export const uploadBook = async (req, res) => {
       return 'unknown';
     };
 
-    // Ensure we have at least one file URL
-    if (!localBookPath && !bookFileData) {
-      return res.status(400).json({
+    // Ensure we have a local file - this is required for reliability
+    if (!localBookPath) {
+      return res.status(500).json({
         success: false,
-        message: 'Failed to upload book file. Please try again.'
+        message: 'Failed to save book file locally. This is required for the system to work properly.'
       });
     }
 
@@ -433,25 +451,38 @@ export const getBookForReading = async (req, res) => {
     // Increment view count
     await book.incrementViews();
 
-    // Decide best read URL: prefer local file if it exists, otherwise fallback to Cloudinary
+    // ALWAYS try local file first - this should be the primary source
     let readUrl = null;
     if (book.localFileUrl) {
       try {
         const filename = book.localFileUrl.split('/').pop();
         const localDiskPath = path.join(__dirname, '..', 'public', 'books', filename);
         const exists = fs.existsSync(localDiskPath);
+        
         if (exists) {
-          readUrl = (process.env.NODE_ENV === 'production')
-            ? `https://ayrwandadmin.onrender.com/books/${filename}`
-            : `http://localhost:5000/books/${filename}`;
+          // Verify file is readable
+          const stats = await fs.promises.stat(localDiskPath);
+          if (stats.size > 0) {
+            readUrl = (process.env.NODE_ENV === 'production')
+              ? `https://ayrwandadmin.onrender.com/books/${filename}`
+              : `http://localhost:5000/books/${filename}`;
+            console.log(`✅ Local file found and ready: ${filename} (${stats.size} bytes)`);
+          } else {
+            console.warn(`⚠️ Local file exists but is empty: ${filename}`);
+          }
+        } else {
+          console.warn(`⚠️ Local file not found: ${localDiskPath}`);
         }
       } catch (e) {
-        console.error('Error checking local book path:', e.message);
+        console.error('❌ Error checking local book path:', e.message);
       }
+    } else {
+      console.warn('⚠️ No local file URL in database for book:', book._id);
     }
 
-    // Fallback: stream through backend proxy to avoid Cloudinary 401/CORS
+    // Fallback: stream through backend proxy (only if local file fails)
     if (!readUrl) {
+      console.log('🔄 Falling back to streaming proxy for book:', book._id);
       const protocol = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0];
       const baseUrl = `${protocol}://${req.get('host')}`;
       readUrl = `${baseUrl}/api/library/${book._id}/stream`;
