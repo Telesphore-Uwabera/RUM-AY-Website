@@ -1,4 +1,5 @@
 import React from 'react'
+import { canRegisterForEvent, getEventStatus, getEventStatusColor } from '../utils/eventUtils'
 
 const EventsSection = () => {
   const upcomingEvents = [
@@ -6,6 +7,8 @@ const EventsSection = () => {
       id: 1,
       title: "Youth Leadership Camp",
       date: "August 15-20, 2025",
+      startDate: "2025-08-15T09:00:00Z",
+      endDate: "2025-08-20T17:00:00Z",
       location: "Kigali Convention Center",
       description: "An intensive leadership development program for young Adventist leaders.",
       image: "🏕️"
@@ -14,6 +17,8 @@ const EventsSection = () => {
       id: 2,
       title: "Community Service Day",
       date: "August 25, 2025",
+      startDate: "2025-08-25T08:00:00Z",
+      endDate: "2025-08-25T16:00:00Z",
       location: "Various Locations",
       description: "Join us in serving our communities through various outreach activities.",
       image: "🤝"
@@ -22,6 +27,8 @@ const EventsSection = () => {
       id: 3,
       title: "Worship Night",
       date: "September 5, 2025",
+      startDate: "2025-09-05T18:00:00Z",
+      endDate: "2025-09-05T21:00:00Z",
       location: "RUM-AY Headquarters",
       description: "An evening of praise, worship, and spiritual fellowship.",
       image: "🎵"
@@ -47,9 +54,15 @@ const EventsSection = () => {
                 <div className="text-blue-900 font-semibold mb-2">{event.date}</div>
                 <div className="text-blue-900 font-semibold mb-3">{event.location}</div>
                 <p className="text-gray-600 mb-4 leading-relaxed">{event.description}</p>
-                <button className="w-full bg-blue-900 text-white py-3 rounded-full font-semibold hover:bg-blue-800 transition-colors">
-                  Register Now
-                </button>
+                {canRegisterForEvent(event) ? (
+                  <button className="w-full bg-blue-900 text-white py-3 rounded-full font-semibold hover:bg-blue-800 transition-colors">
+                    Register Now
+                  </button>
+                ) : (
+                  <div className="w-full bg-gray-400 text-white py-3 rounded-full font-semibold text-center cursor-not-allowed">
+                    Registration Closed
+                  </div>
+                )}
               </div>
             </div>
           ))}

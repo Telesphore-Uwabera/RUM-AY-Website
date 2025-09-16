@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import apiService from '../services/api'
+import { canRegisterForEvent, getEventStatus, getEventStatusColor } from '../utils/eventUtils'
 
 const UpcomingEvents = () => {
   const [events, setEvents] = useState([])
@@ -152,6 +153,13 @@ const UpcomingEvents = () => {
                   </div>
                 </div>
                 
+                {/* Event Status Badge */}
+                <div className="absolute top-4 right-4">
+                  <span className={`${getEventStatusColor(event)} text-white px-2 py-1 rounded-full text-xs font-semibold`}>
+                    {getEventStatus(event)}
+                  </span>
+                </div>
+                
                 {/* Title Overlay */}
                 <div className="absolute bottom-4 left-4">
                   <h3 className="text-lg sm:text-xl font-bold text-black drop-shadow-lg bg-white/80 px-2 py-1 rounded">{event.title}</h3>
@@ -186,13 +194,19 @@ const UpcomingEvents = () => {
                   </span>
                 </div>
                 
-                {/* Register Button */}
-                <a
-                  href={`/events/register/${event._id || event.id}`}
-                  className="block w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-2 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg text-center"
-                >
-                  Register Now
-                </a>
+                {/* Register Button - Only show for ongoing and upcoming events */}
+                {canRegisterForEvent(event) ? (
+                  <a
+                    href={`/events/register/${event._id || event.id}`}
+                    className="block w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-2 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg text-center"
+                  >
+                    Register Now
+                  </a>
+                ) : (
+                  <div className="block w-full bg-gray-400 text-white py-2 px-4 rounded-lg font-semibold text-center cursor-not-allowed">
+                    Registration Closed
+                  </div>
+                )}
               </div>
             </div>
           ))}

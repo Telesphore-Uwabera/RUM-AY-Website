@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { canRegisterForEvent, getEventStatus, getEventStatusColor } from '../utils/eventUtils'
 
 const EventCard = ({ event }) => {
   return (
@@ -20,6 +21,13 @@ const EventCard = ({ event }) => {
             <div className="text-xs font-light">{event.date.month}</div>
             <div className="text-lg font-bold">{event.date.day}</div>
           </div>
+        </div>
+        
+        {/* Event Status Badge */}
+        <div className="absolute top-4 right-4">
+          <span className={`${getEventStatusColor(event)} text-white px-2 py-1 rounded-full text-xs font-semibold`}>
+            {getEventStatus(event)}
+          </span>
         </div>
         
         {/* Title Overlay */}
@@ -77,13 +85,19 @@ const EventCard = ({ event }) => {
           </div>
         )}
         
-        {/* Register Button */}
-        <Link 
-          to={`/events/register/${event.id}`}
-          className={`block w-full ${event.buttonColor} text-white py-2 px-4 rounded-lg font-semibold hover:opacity-90 transition-opacity text-center`}
-        >
-          Register Now
-        </Link>
+        {/* Register Button - Only show for ongoing and upcoming events */}
+        {canRegisterForEvent(event) ? (
+          <Link 
+            to={`/events/register/${event.id}`}
+            className={`block w-full ${event.buttonColor} text-white py-2 px-4 rounded-lg font-semibold hover:opacity-90 transition-opacity text-center`}
+          >
+            Register Now
+          </Link>
+        ) : (
+          <div className="block w-full bg-gray-400 text-white py-2 px-4 rounded-lg font-semibold text-center cursor-not-allowed">
+            Registration Closed
+          </div>
+        )}
       </div>
     </div>
   )
