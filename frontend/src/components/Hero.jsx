@@ -54,6 +54,14 @@ const Hero = () => {
           src={slides[currentSlide].image}
           alt={slides[currentSlide].title}
           className="w-full h-full object-cover transition-all duration-500"
+          onError={(e) => {
+            console.error('Image failed to load:', slides[currentSlide].image);
+            // Try to load a fallback image
+            e.target.src = '/Bible.webp';
+          }}
+          onLoad={() => {
+            console.log('Image loaded successfully:', slides[currentSlide].image);
+          }}
         />
         
         {/* Overlay */}
