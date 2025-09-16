@@ -33,7 +33,7 @@ const Hero = () => {
     }, 5000) // Change slide every 5 seconds
 
     return () => clearInterval(interval)
-  }, [slides.length])
+  }, []) // Empty dependency array since slides is a constant
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length)
