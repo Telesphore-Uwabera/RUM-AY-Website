@@ -1,21 +1,29 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 const LeaderMessage = () => {
+  const [imageError, setImageError] = useState(false)
+  
   return (
     <div className="py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center transform hover:scale-105 transition-all duration-500">
           <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-4 sm:mb-6">
-            <img 
-              src="/Pr.jpeg" 
-              alt="Pastor Rukundo Isaie" 
-              className="w-full h-full object-cover rounded-full shadow-lg border-4 border-purple-200"
-              onError={(e) => {
-                console.error('Failed to load Pr.jpeg in LeaderMessage:', e.target.src);
-                e.target.style.display = 'none';
-              }}
-              onLoad={() => console.log('Successfully loaded Pr.jpeg in LeaderMessage')}
-            />
+            {!imageError ? (
+              <img 
+                src="/Pr.jpeg" 
+                alt="Pastor Rukundo Isaie" 
+                className="w-full h-full object-cover rounded-full shadow-lg border-4 border-purple-200"
+                onError={() => {
+                  console.error('Failed to load Pr.jpeg in LeaderMessage');
+                  setImageError(true);
+                }}
+                onLoad={() => console.log('Successfully loaded Pr.jpeg in LeaderMessage')}
+              />
+            ) : (
+              <div className="w-full h-full bg-purple-200 rounded-full shadow-lg border-4 border-purple-200 flex items-center justify-center">
+                <span className="text-purple-600 font-semibold text-sm">Pastor Rukundo Isaie</span>
+              </div>
+            )}
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-purple-800 mb-3 sm:mb-4">Message from Our Leader</h2>
           <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 mx-auto rounded-full"></div>

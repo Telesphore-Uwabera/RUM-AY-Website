@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [imageErrors, setImageErrors] = useState(new Set())
   
   const slides = [
     {
@@ -51,13 +52,13 @@ const Hero = () => {
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
       <div className="relative h-64 sm:h-80 md:h-96 lg:h-[450px] overflow-hidden">
         <img
-          src={slides[currentSlide].image}
+          src={imageErrors.has(slides[currentSlide].image) ? '/Bible.webp' : slides[currentSlide].image}
           alt={slides[currentSlide].title}
           className="w-full h-full object-cover transition-all duration-500"
           onError={(e) => {
-            console.error('Image failed to load:', slides[currentSlide].image);
-            // Try to load a fallback image
-            e.target.src = '/Bible.webp';
+            const currentImage = slides[currentSlide].image;
+            console.error('Image failed to load:', currentImage);
+            setImageErrors(prev => new Set([...prev, currentImage]));
           }}
           onLoad={() => {
             console.log('Image loaded successfully:', slides[currentSlide].image);

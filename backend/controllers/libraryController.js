@@ -200,7 +200,7 @@ export const uploadBook = async (req, res) => {
       
       // Upload to Cloudinary as backup (optional)
       try {
-        bookFileData = await uploadToCloudinary(bookFile.buffer, 'ay-rwanda/books');
+      bookFileData = await uploadToCloudinary(bookFile.buffer, 'ay-rwanda/books');
         console.log('✅ Cloudinary backup uploaded:', bookFileData?.secure_url);
       } catch (error) {
         console.error('⚠️ Cloudinary upload failed (non-critical):', error);
@@ -227,7 +227,7 @@ export const uploadBook = async (req, res) => {
       
       try {
         // Upload to Cloudinary as backup
-        coverImageData = await uploadToCloudinary(coverImage.buffer, 'ay-rwanda/covers');
+      coverImageData = await uploadToCloudinary(coverImage.buffer, 'ay-rwanda/covers');
         console.log('✅ Cover uploaded to Cloudinary:', coverImageData?.secure_url);
       } catch (error) {
         console.error('⚠️ Cloudinary cover upload failed (non-critical):', error);
