@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Test - AY Rwanda</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .image-test { margin: 20px 0; }
+        .image-test img { max-width: 300px; height: 200px; object-fit: cover; border: 2px solid #ccc; }
+        .status { margin-top: 10px; padding: 10px; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Image Loading Test</h1>
+    <p>Testing if images load correctly on the deployed site:</p>
+    
+    <div class="image-test">
+        <h3>Hero Images:</h3>
+        <img src="/20221227_175624.jpg" alt="Test Image 1" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+        <div id="status1" class="status"></div>
+        
+        <img src="/20221227_175934.jpg" alt="Test Image 2" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+        <div id="status2" class="status"></div>
+        
+        <img src="/20221230_123722.jpg" alt="Test Image 3" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+        <div id="status3" class="status"></div>
+        
+        <img src="/DSC_0649.JPG" alt="Test Image 4" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+        <div id="status4" class="status"></div>
+    </div>
+    
+    <div class="image-test">
+        <h3>Leader Message Image:</h3>
+        <img src="/Pr.jpeg" alt="Pastor Rukundo Isaie" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+        <div id="status5" class="status"></div>
+    </div>
+    
+    <div class="image-test">
+        <h3>Fallback Image:</h3>
+        <img src="/Bible.webp" alt="Bible Fallback" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+        <div id="status6" class="status"></div>
+    </div>
+
+    <script>
+        let imageCount = 0;
+        const totalImages = 6;
+        
+        function showStatus(img, type) {
+            imageCount++;
+            const statusId = 'status' + imageCount;
+            const statusDiv = document.getElementById(statusId);
+            
+            if (type === 'success') {
+                statusDiv.innerHTML = `✅ ${img.alt} loaded successfully`;
+                statusDiv.className = 'status success';
+            } else {
+                statusDiv.innerHTML = `❌ ${img.alt} failed to load`;
+                statusDiv.className = 'status error';
+            }
+            
+            if (imageCount === totalImages) {
+                const allLoaded = document.querySelectorAll('.status.success').length === totalImages;
+                const summary = document.createElement('div');
+                summary.className = 'status ' + (allLoaded ? 'success' : 'error');
+                summary.innerHTML = allLoaded ? 
+                    '🎉 All images loaded successfully!' : 
+                    '⚠️ Some images failed to load. Check console for details.';
+                document.body.appendChild(summary);
+            }
+        }
+    </script>
+</body>
+</html>

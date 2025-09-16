@@ -70,7 +70,7 @@ jspm_packages/
 
 # Gatsby files
 .cache/
-public
+# public - commented out to allow static assets to be deployed
 
 # Storybook build outputs
 .out
