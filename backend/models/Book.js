@@ -148,32 +148,34 @@ bookSchema.virtual('fileSizeMB').get(function() {
 
 // Virtual for production-ready file URL
 bookSchema.virtual('productionFileUrl').get(function() {
-  if (this.localFileUrl) {
-    const filename = this.localFileUrl.split('/').pop();
-    if (process.env.NODE_ENV === 'production') {
-      // In production, use full URL with backend domain
-      return `https://ayrwandadmin.onrender.com/books/${filename}`;
-    } else {
-      // In development, use local backend URL
+  // In production, always use Cloudinary URLs for reliability
+  if (process.env.NODE_ENV === 'production') {
+    return this.fileUrl; // Use Cloudinary URL directly in production
+  } else {
+    // In development, try local files first
+    if (this.localFileUrl) {
+      const filename = this.localFileUrl.split('/').pop();
       return `http://localhost:5000/books/${filename}`;
     }
+    // Fallback to Cloudinary URL
+    return this.fileUrl;
   }
-  // Fallback to Cloudinary URL
-  return this.fileUrl;
 });
 
 // Virtual for production-ready cover image URL
 bookSchema.virtual('coverUrl').get(function() {
-  if (this.localCoverUrl) {
-    const filename = this.localCoverUrl.split('/').pop();
-    if (process.env.NODE_ENV === 'production') {
-      return `https://ayrwandadmin.onrender.com/books/${filename}`;
-    } else {
+  // In production, always use Cloudinary URLs for reliability
+  if (process.env.NODE_ENV === 'production') {
+    return this.coverImageUrl; // Use Cloudinary cover URL directly in production
+  } else {
+    // In development, try local files first
+    if (this.localCoverUrl) {
+      const filename = this.localCoverUrl.split('/').pop();
       return `http://localhost:5000/books/${filename}`;
     }
+    // Fallback to Cloudinary cover image URL
+    return this.coverImageUrl;
   }
-  // Fallback to Cloudinary cover image URL
-  return this.coverImageUrl;
 });
 
 // Pre-save middleware to update the updatedAt field

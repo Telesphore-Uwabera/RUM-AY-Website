@@ -451,41 +451,48 @@ export const getBookForReading = async (req, res) => {
     // Increment view count
     await book.incrementViews();
 
-    // ALWAYS try local file first - this should be the primary source
+    // In production, always use Cloudinary URLs for reliability
+    // In development, try local files first, then fallback to Cloudinary
     let readUrl = null;
-    if (book.localFileUrl) {
-      try {
-        const filename = book.localFileUrl.split('/').pop();
-        const localDiskPath = path.join(__dirname, '..', 'public', 'books', filename);
-        const exists = fs.existsSync(localDiskPath);
-        
-        if (exists) {
-          // Verify file is readable
-          const stats = await fs.promises.stat(localDiskPath);
-          if (stats.size > 0) {
-            readUrl = (process.env.NODE_ENV === 'production')
-              ? `https://ayrwandadmin.onrender.com/books/${filename}`
-              : `http://localhost:5000/books/${filename}`;
-            console.log(`✅ Local file found and ready: ${filename} (${stats.size} bytes)`);
-          } else {
-            console.warn(`⚠️ Local file exists but is empty: ${filename}`);
-          }
-        } else {
-          console.warn(`⚠️ Local file not found: ${localDiskPath}`);
-        }
-      } catch (e) {
-        console.error('❌ Error checking local book path:', e.message);
-      }
-    } else {
-      console.warn('⚠️ No local file URL in database for book:', book._id);
-    }
-
-    // Fallback: stream through backend proxy (only if local file fails)
-    if (!readUrl) {
-      console.log('🔄 Falling back to streaming proxy for book:', book._id);
+    
+    if (process.env.NODE_ENV === 'production') {
+      // Production: Use Cloudinary URLs directly or stream through backend
+      console.log('🔄 Production mode: Using Cloudinary or streaming proxy');
       const protocol = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0];
       const baseUrl = `${protocol}://${req.get('host')}`;
       readUrl = `${baseUrl}/api/library/${book._id}/stream`;
+    } else {
+      // Development: Try local files first, then fallback to Cloudinary
+      if (book.localFileUrl) {
+        try {
+          const filename = book.localFileUrl.split('/').pop();
+          const localDiskPath = path.join(__dirname, '..', 'public', 'books', filename);
+          const exists = fs.existsSync(localDiskPath);
+          
+          if (exists) {
+            // Verify file is readable
+            const stats = await fs.promises.stat(localDiskPath);
+            if (stats.size > 0) {
+              readUrl = `http://localhost:5000/books/${filename}`;
+              console.log(`✅ Local file found and ready: ${filename} (${stats.size} bytes)`);
+            } else {
+              console.warn(`⚠️ Local file exists but is empty: ${filename}`);
+            }
+          } else {
+            console.warn(`⚠️ Local file not found: ${localDiskPath}`);
+          }
+        } catch (e) {
+          console.error('❌ Error checking local book path:', e.message);
+        }
+      } else {
+        console.warn('⚠️ No local file URL in database for book:', book._id);
+      }
+
+      // Fallback: stream through backend proxy (only if local file fails)
+      if (!readUrl) {
+        console.log('🔄 Falling back to streaming proxy for book:', book._id);
+        readUrl = `http://localhost:5000/api/library/${book._id}/stream`;
+      }
     }
 
     res.json({
@@ -507,11 +514,11 @@ export const getBookForReading = async (req, res) => {
         localCoverUrl: book.localCoverUrl,
         coverImageUrl: book.coverImageUrl,
         // Use production-ready cover URL
-        coverUrl: book.localCoverUrl ? 
-          (process.env.NODE_ENV === 'production' ? 
-            `https://ayrwandadmin.onrender.com/books/${book.localCoverUrl.split('/').pop()}` : 
-            book.localCoverUrl) : 
-          book.coverImageUrl
+        coverUrl: process.env.NODE_ENV === 'production' ? 
+          book.coverImageUrl : // In production, use Cloudinary cover URL
+          (book.localCoverUrl ? 
+            `http://localhost:5000/books/${book.localCoverUrl.split('/').pop()}` : 
+            book.coverImageUrl) // In development, try local first, then Cloudinary
       }
     });
   } catch (error) {
