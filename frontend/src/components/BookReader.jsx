@@ -122,6 +122,13 @@ const BookReader = ({ bookId, onClose }) => {
     }
   };
 
+  const handleReadOnline = () => {
+    if (book?.readUrl) {
+      // Open PDF in browser for viewing (not downloading)
+      window.open(book.readUrl, '_blank');
+    }
+  };
+
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen();
@@ -195,13 +202,19 @@ const BookReader = ({ bookId, onClose }) => {
               <div className="text-center p-8">
                 <div className="text-6xl mb-4">📄</div>
                 <h3 className="text-xl font-semibold text-gray-700 mb-2">PDF Document</h3>
-                <p className="text-gray-600 mb-6">Click below to download this PDF:</p>
-                <div className="flex justify-center">
+                <p className="text-gray-600 mb-6">Choose how you'd like to access this PDF:</p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
                     onClick={handleDownload}
-                    className="bg-green-600 text-white px-8 py-4 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center text-lg"
+                    className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center"
                   >
                     💾 Download PDF
+                  </button>
+                  <button
+                    onClick={handleReadOnline}
+                    className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center"
+                  >
+                    📖 Read Online
                   </button>
                 </div>
               </div>
@@ -214,13 +227,19 @@ const BookReader = ({ bookId, onClose }) => {
                 <h3 className="text-xl font-semibold text-gray-700 mb-2">
                   {book.fileFormat?.toUpperCase()} Document
                 </h3>
-                <p className="text-gray-600 mb-6">Click below to download this document:</p>
-                <div className="flex justify-center">
+                <p className="text-gray-600 mb-6">Choose how you'd like to access this document:</p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
                     onClick={handleDownload}
-                    className="bg-green-600 text-white px-8 py-4 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center text-lg"
+                    className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center"
                   >
                     💾 Download {book.fileFormat?.toUpperCase()}
+                  </button>
+                  <button
+                    onClick={handleReadOnline}
+                    className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center"
+                  >
+                    📖 Read Online
                   </button>
                 </div>
               </div>
