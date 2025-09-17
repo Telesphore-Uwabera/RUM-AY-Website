@@ -288,12 +288,12 @@ const BookCard = ({ book, onReadOnline }) => {
           <span>👁️ {book.views || 0} views</span>
         </div>
 
-        {/* Read Online Button */}
+        {/* Download Button */}
         <button
           onClick={() => onReadOnline(book._id)}
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
+          className="w-full bg-green-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-green-700 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
         >
-          📖 Read Online
+          💾 Download PDF
         </button>
       </div>
     </div>
