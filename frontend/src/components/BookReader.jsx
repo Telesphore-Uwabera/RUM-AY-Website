@@ -124,7 +124,15 @@ const BookReader = ({ bookId, onClose }) => {
 
   const handleReadOnline = () => {
     if (book?.readUrl) {
-      window.open(book.readUrl, '_blank');
+      // Open PDF in browser for viewing (not downloading)
+      const link = document.createElement('a');
+      link.href = book.readUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      // Don't set download attribute - this will open for viewing
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
   };
 
@@ -202,19 +210,19 @@ const BookReader = ({ bookId, onClose }) => {
               <div className="text-center p-8">
                 <div className="text-6xl mb-4">📄</div>
                 <h3 className="text-xl font-semibold text-gray-700 mb-2">PDF Document</h3>
-                <p className="text-gray-600 mb-6">Choose how you'd like to view this PDF:</p>
+                <p className="text-gray-600 mb-6">Choose how you'd like to access this PDF:</p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
                     onClick={handleDownload}
                     className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center"
                   >
-                    💾 Download PDF
+                    💾 Download to Computer
                   </button>
                   <button
                     onClick={handleReadOnline}
                     className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center"
                   >
-                    📖 Open in Browser
+                    👁️ View in Browser
                   </button>
                 </div>
               </div>
@@ -227,19 +235,19 @@ const BookReader = ({ bookId, onClose }) => {
                 <h3 className="text-xl font-semibold text-gray-700 mb-2">
                   {book.fileFormat?.toUpperCase()} Document
                 </h3>
-                <p className="text-gray-600 mb-6">Choose how you'd like to view this document:</p>
+                <p className="text-gray-600 mb-6">Choose how you'd like to access this document:</p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
                     onClick={handleDownload}
                     className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center"
                   >
-                    💾 Download File
+                    💾 Download to Computer
                   </button>
                   <button
                     onClick={handleReadOnline}
                     className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center"
                   >
-                    📖 Open in Browser
+                    👁️ View in Browser
                   </button>
                 </div>
               </div>
