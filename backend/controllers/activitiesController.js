@@ -8,23 +8,31 @@ import Contact from '../models/Contact.js';
 
 // Build a user-friendly display name from available fields
 const getDisplayName = (person) => {
-  if (!person) return 'System';
-  // Prefer unified name field if present
-  if (person.name && typeof person.name === 'string' && person.name.trim().length > 0) return person.name.trim();
-  const fullName = [person.firstName, person.lastName].filter(Boolean).join(' ').trim();
-  if (fullName) return fullName;
-  if (person.name && typeof person.name === 'string' && person.name.trim().length > 0) return person.name;
-  if (person.username && typeof person.username === 'string' && person.username.trim().length > 0) return person.username;
-  if (person.email && typeof person.email === 'string' && person.email.trim().length > 0) return person.email;
-  return 'User';
+  try {
+    if (!person) return 'System';
+    // Prefer unified name field if present
+    if (person.name && typeof person.name === 'string' && person.name.trim().length > 0) return person.name.trim();
+    const fullName = [person.firstName, person.lastName].filter(Boolean).join(' ').trim();
+    if (fullName) return fullName;
+    if (person.name && typeof person.name === 'string' && person.name.trim().length > 0) return person.name;
+    if (person.username && typeof person.username === 'string' && person.username.trim().length > 0) return person.username;
+    if (person.email && typeof person.email === 'string' && person.email.trim().length > 0) return person.email;
+    return 'User';
+  } catch (error) {
+    console.error('Error in getDisplayName:', error, 'person:', person);
+    return 'User';
+  }
 };
 // Get recent activities (last 7 days)
 export const getRecentActivities = async (req, res) => {
   try {
+    console.log('getRecentActivities called');
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    console.log('sevenDaysAgo:', sevenDaysAgo);
 
     // Get activities from different sources
+    console.log('Fetching activities from database...');
     const [
       recentEvents,
       recentUsers,
@@ -97,29 +105,53 @@ export const getRecentActivities = async (req, res) => {
         .limit(10)
     ]);
 
+    console.log('Database query results:');
+    console.log('Events:', recentEvents.length);
+    console.log('Users:', recentUsers.length);
+    console.log('Registrations:', recentRegistrations.length);
+    console.log('Books:', recentBooks.length);
+    console.log('Announcements:', recentAnnouncements.length);
+    console.log('Devotions:', recentDevotions.length);
+    console.log('Contacts:', recentContacts.length);
+
     // Format activities with timestamps and types
     const activities = [];
 
     // Add events
-    recentEvents.forEach(event => {
-      activities.push({
-        id: event._id,
-        type: 'event_created',
-        title: 'Event Created',
-        description: `"${event.title}" event was created`,
-        user: getDisplayName(event.createdBy),
-        timestamp: event.createdAt,
-        icon: 'calendar',
-        color: 'blue',
-        metadata: {
-          eventId: event._id,
-          eventTitle: event.title
+    try {
+      recentEvents.forEach(event => {
+        // Skip if event is null
+        if (!event) {
+          return;
         }
+        
+        activities.push({
+          id: event._id,
+          type: 'event_created',
+          title: 'Event Created',
+          description: `"${event.title}" event was created`,
+          user: getDisplayName(event.createdBy),
+          timestamp: event.createdAt,
+          icon: 'calendar',
+          color: 'blue',
+          metadata: {
+            eventId: event._id,
+            eventTitle: event.title
+          }
+        });
       });
-    });
+    } catch (error) {
+      console.error('Error processing events:', error);
+      throw error;
+    }
 
     // Add user registrations
     recentUsers.forEach(user => {
+      // Skip if user is null
+      if (!user) {
+        return;
+      }
+      
       activities.push({
         id: user._id,
         type: 'user_registered',
@@ -138,6 +170,11 @@ export const getRecentActivities = async (req, res) => {
 
     // Add event registrations
     recentRegistrations.forEach(registration => {
+      // Skip if event or user is null (populate failed)
+      if (!registration.event || !registration.user) {
+        return;
+      }
+      
       activities.push({
         id: registration._id,
         type: 'event_registration',
@@ -159,6 +196,11 @@ export const getRecentActivities = async (req, res) => {
 
     // Add books
     recentBooks.forEach(book => {
+      // Skip if book is null
+      if (!book) {
+        return;
+      }
+      
       activities.push({
         id: book._id,
         type: 'book_added',
@@ -177,6 +219,11 @@ export const getRecentActivities = async (req, res) => {
 
     // Add announcements
     recentAnnouncements.forEach(announcement => {
+      // Skip if announcement is null
+      if (!announcement) {
+        return;
+      }
+      
       activities.push({
         id: announcement._id,
         type: 'announcement_created',
@@ -195,6 +242,11 @@ export const getRecentActivities = async (req, res) => {
 
     // Add devotions
     recentDevotions.forEach(devotion => {
+      // Skip if devotion is null
+      if (!devotion) {
+        return;
+      }
+      
       activities.push({
         id: devotion._id,
         type: 'devotion_created',
@@ -213,6 +265,11 @@ export const getRecentActivities = async (req, res) => {
 
     // Add contacts
     recentContacts.forEach(contact => {
+      // Skip if contact is null
+      if (!contact) {
+        return;
+      }
+      
       activities.push({
         id: contact._id,
         type: 'contact_received',
@@ -339,6 +396,11 @@ export const getActivitiesByDateRange = async (req, res) => {
 
     // Add events
     events.forEach(event => {
+      // Skip if event is null
+      if (!event) {
+        return;
+      }
+      
       activities.push({
         id: event._id,
         type: 'event_created',
@@ -357,6 +419,11 @@ export const getActivitiesByDateRange = async (req, res) => {
 
     // Add user registrations
     users.forEach(user => {
+      // Skip if user is null
+      if (!user) {
+        return;
+      }
+      
       activities.push({
         id: user._id,
         type: 'user_registered',
@@ -375,6 +442,11 @@ export const getActivitiesByDateRange = async (req, res) => {
 
     // Add event registrations
     registrations.forEach(registration => {
+      // Skip if event or user is null (populate failed)
+      if (!registration.event || !registration.user) {
+        return;
+      }
+      
       activities.push({
         id: registration._id,
         type: 'event_registration',
@@ -396,6 +468,11 @@ export const getActivitiesByDateRange = async (req, res) => {
 
     // Add books
     books.forEach(book => {
+      // Skip if book is null
+      if (!book) {
+        return;
+      }
+      
       activities.push({
         id: book._id,
         type: 'book_added',
@@ -414,6 +491,11 @@ export const getActivitiesByDateRange = async (req, res) => {
 
     // Add announcements
     announcements.forEach(announcement => {
+      // Skip if announcement is null
+      if (!announcement) {
+        return;
+      }
+      
       activities.push({
         id: announcement._id,
         type: 'announcement_created',
@@ -432,6 +514,11 @@ export const getActivitiesByDateRange = async (req, res) => {
 
     // Add devotions
     devotions.forEach(devotion => {
+      // Skip if devotion is null
+      if (!devotion) {
+        return;
+      }
+      
       activities.push({
         id: devotion._id,
         type: 'devotion_created',
@@ -450,6 +537,11 @@ export const getActivitiesByDateRange = async (req, res) => {
 
     // Add contacts
     contacts.forEach(contact => {
+      // Skip if contact is null
+      if (!contact) {
+        return;
+      }
+      
       activities.push({
         id: contact._id,
         type: 'contact_received',
