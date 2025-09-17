@@ -22,6 +22,7 @@ import registrationsRoutes from './routes/registrations.js';
 import contactRoutes from './routes/contact.js';
 import activitiesRoutes from './routes/activities.js';
 import notificationsRoutes from './routes/notifications.js';
+import testRoutes from './routes/test.js';
 
 // Load environment variables
 dotenv.config();
@@ -104,6 +105,7 @@ app.use('/api/registrations', registrationsRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/activities', activitiesRoutes);
 app.use('/api/notifications', notificationsRoutes);
+app.use('/api/test', testRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

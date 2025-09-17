@@ -1,6 +1,7 @@
 import Registration from '../models/Registration.js';
 import Event from '../models/Event.js';
 import User from '../models/User.js';
+import { sendRegistrationNotification, sendAdminRegistrationNotification } from '../services/notificationService.js';
 
 // Mock events data for reference
 let events = [
@@ -165,6 +166,14 @@ export const createRegistration = async (req, res) => {
     // Update event registration count
     await event.updateRegistrationCount();
 
+    // Send admin notification about new registration
+    try {
+      await sendAdminRegistrationNotification(newRegistration._id);
+    } catch (emailError) {
+      console.error('Failed to send admin notification:', emailError);
+      // Don't fail the registration if email fails
+    }
+
     res.status(201).json({
       success: true,
       data: newRegistration,
@@ -195,6 +204,9 @@ export const updateRegistration = async (req, res) => {
       });
     }
 
+    // Store old status for comparison
+    const oldStatus = registration.status;
+
     // Update registration
     Object.assign(registration, updateData);
     registration.updatedBy = req.user?.id;
@@ -205,6 +217,35 @@ export const updateRegistration = async (req, res) => {
       const event = await Event.findById(registration.event);
       if (event) {
         await event.updateRegistrationCount();
+      }
+    }
+
+    // Send email notification if status changed
+    if (updateData.status && updateData.status !== oldStatus) {
+      try {
+        let notificationType = 'registration_updated';
+        
+        // Determine specific notification type based on status
+        switch (updateData.status) {
+          case 'Confirmed':
+            notificationType = 'registration_confirmed';
+            break;
+          case 'Cancelled':
+            notificationType = 'registration_cancelled';
+            break;
+          case 'Rejected':
+            notificationType = 'registration_rejected';
+            break;
+          default:
+            notificationType = 'registration_updated';
+        }
+
+        await sendRegistrationNotification(registration._id, notificationType, {
+          cancellationReason: updateData.cancellationReason
+        });
+      } catch (emailError) {
+        console.error('Failed to send registration notification:', emailError);
+        // Don't fail the update if email fails
       }
     }
 
@@ -372,6 +413,14 @@ export const approveRegistration = async (req, res) => {
       updatedAt: new Date().toISOString()
     };
 
+    // Send confirmation email
+    try {
+      await sendRegistrationNotification(id, 'registration_confirmed');
+    } catch (emailError) {
+      console.error('Failed to send confirmation email:', emailError);
+      // Don't fail the approval if email fails
+    }
+
     res.json({
       success: true,
       data: registrations[registrationIndex],
@@ -410,6 +459,16 @@ export const rejectRegistration = async (req, res) => {
       rejectionReason: reason,
       updatedAt: new Date().toISOString()
     };
+
+    // Send rejection email
+    try {
+      await sendRegistrationNotification(id, 'registration_rejected', {
+        cancellationReason: reason
+      });
+    } catch (emailError) {
+      console.error('Failed to send rejection email:', emailError);
+      // Don't fail the rejection if email fails
+    }
 
     res.json({
       success: true,
