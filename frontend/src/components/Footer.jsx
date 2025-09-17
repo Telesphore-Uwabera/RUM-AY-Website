@@ -81,37 +81,37 @@ const Footer = () => {
             <h3 className="text-ayGold text-lg sm:text-xl md:text-2xl font-bold">Development Team</h3>
             <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm md:text-base text-blue-100">
               <div>
-                <a href="https://uwaberatelesphore.netlify.app/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                <a href="https://uwaberatelesphore.netlify.app/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors">
                   MG Telesphore Uwabera
                 </a>
               </div>
               <div>
-                <a href="https://www.linkedin.com/in/umuhoza-blandine-838447217/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                <a href="https://www.linkedin.com/in/umuhoza-blandine-838447217/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors">
                   UMUHOZA Blandine
                 </a>
               </div>
               <div>
-                <p className="font-semibold text-blue-100">
+                <a href="#" className="font-semibold text-blue-100 hover:text-ayGold transition-colors">
                   MG Musoni Flavier
-                </p>
+                </a>
               </div>
               <div>
-                <a href="https://www.linkedin.com/in/akiri-olivier-5a4259251/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                <a href="https://www.linkedin.com/in/akiri-olivier-5a4259251/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors">
                   MG Akiri Olivier
                 </a>
               </div>
               <div>
-                <a href="https://rw.linkedin.com/in/ashimwe-cedrick" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                <a href="https://rw.linkedin.com/in/ashimwe-cedrick" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors">
                   MG Ashimwe Rushinga Cedrick
                 </a>
               </div>
               <div>
-                <a href="https://www.linkedin.com/in/promise-ineza-izere-794286285/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                <a href="https://www.linkedin.com/in/promise-ineza-izere-794286285/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors">
                   MG Izere Ineza Promise
                 </a>
               </div>
               <div>
-                <a href="https://www.linkedin.com/in/patience-m" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                <a href="https://www.linkedin.com/in/patience-m" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors">
                   MG Patience Manizabayo
                 </a>
               </div>
