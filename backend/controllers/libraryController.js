@@ -451,49 +451,16 @@ export const getBookForReading = async (req, res) => {
     // Increment view count
     await book.incrementViews();
 
-    // In production, always use Cloudinary URLs for reliability
-    // In development, try local files first, then fallback to Cloudinary
+    // Always use Cloudinary URLs for consistency across all environments
+    // This ensures development behaves exactly like production
     let readUrl = null;
     
-    if (process.env.NODE_ENV === 'production') {
-      // Production: Use Cloudinary URLs directly or stream through backend
-      console.log('🔄 Production mode: Using Cloudinary or streaming proxy');
-      const protocol = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0];
-      const baseUrl = `${protocol}://${req.get('host')}`;
-      readUrl = `${baseUrl}/api/library/${book._id}/stream`;
-    } else {
-      // Development: Try local files first, then fallback to Cloudinary
-      if (book.localFileUrl) {
-        try {
-          const filename = book.localFileUrl.split('/').pop();
-          const localDiskPath = path.join(__dirname, '..', 'public', 'books', filename);
-          const exists = fs.existsSync(localDiskPath);
-          
-          if (exists) {
-            // Verify file is readable
-            const stats = await fs.promises.stat(localDiskPath);
-            if (stats.size > 0) {
-              readUrl = `http://localhost:5000/books/${filename}`;
-              console.log(`✅ Local file found and ready: ${filename} (${stats.size} bytes)`);
-            } else {
-              console.warn(`⚠️ Local file exists but is empty: ${filename}`);
-            }
-          } else {
-            console.warn(`⚠️ Local file not found: ${localDiskPath}`);
-          }
-        } catch (e) {
-          console.error('❌ Error checking local book path:', e.message);
-        }
-      } else {
-        console.warn('⚠️ No local file URL in database for book:', book._id);
-      }
-
-      // Fallback: stream through backend proxy (only if local file fails)
-      if (!readUrl) {
-        console.log('🔄 Falling back to streaming proxy for book:', book._id);
-        readUrl = `http://localhost:5000/api/library/${book._id}/stream`;
-      }
-    }
+    // Always use streaming proxy for consistent behavior
+    const protocol = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0];
+    const baseUrl = `${protocol}://${req.get('host')}`;
+    readUrl = `${baseUrl}/api/library/${book._id}/stream`;
+    
+    console.log(`🔄 Using streaming proxy for book: ${book._id} (${process.env.NODE_ENV} mode)`);
 
     res.json({
       success: true,
@@ -513,12 +480,8 @@ export const getBookForReading = async (req, res) => {
         // Cover image URLs
         localCoverUrl: book.localCoverUrl,
         coverImageUrl: book.coverImageUrl,
-        // Use production-ready cover URL
-        coverUrl: process.env.NODE_ENV === 'production' ? 
-          book.coverImageUrl : // In production, use Cloudinary cover URL
-          (book.localCoverUrl ? 
-            `http://localhost:5000/books/${book.localCoverUrl.split('/').pop()}` : 
-            book.coverImageUrl) // In development, try local first, then Cloudinary
+        // Always use Cloudinary cover URL for consistency
+        coverUrl: book.coverImageUrl
       }
     });
   } catch (error) {
@@ -553,33 +516,8 @@ export const streamBook = async (req, res) => {
       filePublicId: book.filePublicId
     });
 
-    // Try local file first
-    if (book.localFileUrl) {
-      try {
-        const filename = book.localFileUrl.split('/').pop();
-        const localDiskPath = path.join(__dirname, '..', 'public', 'books', filename);
-        const exists = fs.existsSync(localDiskPath);
-        
-        if (exists) {
-          console.log('Serving local file:', localDiskPath);
-          // Set appropriate headers for PDF viewing
-          res.removeHeader('X-Frame-Options');
-          res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://ayrum.netlify.app https://ayrwandadmin.netlify.app");
-          res.setHeader('Content-Type', book.fileFormat === 'pdf' ? 'application/pdf' : 'application/octet-stream');
-          res.setHeader('Content-Disposition', `inline; filename="${book.title}.${book.fileFormat}"`);
-          res.setHeader('Cache-Control', 'public, max-age=3600');
-          res.setHeader('Access-Control-Allow-Origin', '*');
-          res.setHeader('Vary', 'Origin');
-          
-          // Stream the local file
-          const fileStream = fs.createReadStream(localDiskPath);
-          fileStream.pipe(res);
-          return;
-        }
-      } catch (error) {
-        console.error('Error serving local file:', error);
-      }
-    }
+    // Always prioritize Cloudinary URLs for consistency
+    // Local files are kept as backup but not used in normal operation
 
     // Fallback to Cloudinary
     if (!book.fileUrl) {
