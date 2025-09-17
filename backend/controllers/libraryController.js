@@ -451,16 +451,20 @@ export const getBookForReading = async (req, res) => {
     // Increment view count
     await book.incrementViews();
 
-    // Always use Cloudinary URLs for consistency across all environments
-    // This ensures development behaves exactly like production
+    // Use the Cloudinary URL directly from MongoDB - no processing needed
     let readUrl = null;
     
-    // Always use streaming proxy for consistent behavior
-    const protocol = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0];
-    const baseUrl = `${protocol}://${req.get('host')}`;
-    readUrl = `${baseUrl}/api/library/${book._id}/stream`;
-    
-    console.log(`🔄 Using streaming proxy for book: ${book._id} (${process.env.NODE_ENV} mode)`);
+    if (book.fileUrl) {
+      // Use the stored Cloudinary URL directly
+      readUrl = book.fileUrl;
+      console.log(`✅ Using direct Cloudinary URL: ${readUrl}`);
+    } else {
+      // Fallback to streaming proxy if no Cloudinary URL
+      const protocol = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0];
+      const baseUrl = `${protocol}://${req.get('host')}`;
+      readUrl = `${baseUrl}/api/library/${book._id}/stream`;
+      console.log(`🔄 Falling back to streaming proxy: ${readUrl}`);
+    }
 
     res.json({
       success: true,
@@ -480,7 +484,7 @@ export const getBookForReading = async (req, res) => {
         // Cover image URLs
         localCoverUrl: book.localCoverUrl,
         coverImageUrl: book.coverImageUrl,
-        // Always use Cloudinary cover URL for consistency
+        // Use the stored Cloudinary cover URL directly
         coverUrl: book.coverImageUrl
       }
     });

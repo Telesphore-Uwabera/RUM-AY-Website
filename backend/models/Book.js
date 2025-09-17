@@ -148,13 +148,13 @@ bookSchema.virtual('fileSizeMB').get(function() {
 
 // Virtual for production-ready file URL
 bookSchema.virtual('productionFileUrl').get(function() {
-  // Always use Cloudinary URLs for consistency across all environments
+  // Always return the stored Cloudinary URL directly
   return this.fileUrl;
 });
 
 // Virtual for production-ready cover image URL
 bookSchema.virtual('coverUrl').get(function() {
-  // Always use Cloudinary URLs for consistency across all environments
+  // Always return the stored Cloudinary cover URL directly
   return this.coverImageUrl;
 });
 
