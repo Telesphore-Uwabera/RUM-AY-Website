@@ -29,7 +29,7 @@ export const register = async (req, res) => {
       name,
       email,
       password,
-      role: role || 'youth',
+      role: role || 'member',
       club: club || 'None',
       phone
     });
