@@ -582,7 +582,21 @@ export const streamBook = async (req, res) => {
     res.setHeader('Vary', 'Origin');
 
     // Stream the file to the client
-    response.body.pipe(res);
+    const reader = response.body.getReader();
+    const pump = async () => {
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          res.write(value);
+        }
+        res.end();
+      } catch (error) {
+        console.error('Streaming error:', error);
+        res.end();
+      }
+    };
+    pump();
   } catch (error) {
     console.error('Stream book error:', error);
     res.status(500).json({
