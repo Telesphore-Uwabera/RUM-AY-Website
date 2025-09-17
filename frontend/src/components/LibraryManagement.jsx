@@ -230,6 +230,56 @@ const BookCard = ({ book, onReadOnline }) => {
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
   };
 
+  // Handle direct download without modal
+  const handleDirectDownload = async (book) => {
+    try {
+      // Get the book details for download
+      const response = await fetch(`https://ayrwandadmin.onrender.com/api/library/${book._id}/read`);
+      const data = await response.json();
+      
+      if (data.success && data.downloadUrl) {
+        // Clean the title for filename (remove invalid characters)
+        const cleanTitle = book.title.replace(/[<>:"/\\|?*]/g, '_');
+        const filename = `${cleanTitle}.pdf`;
+        
+        console.log('Direct download:', filename);
+        console.log('Download URL:', data.downloadUrl);
+        
+        // Fetch the file content first
+        const fileResponse = await fetch(data.downloadUrl);
+        if (!fileResponse.ok) {
+          throw new Error('Failed to fetch file');
+        }
+        
+        // Get the file as a blob
+        const blob = await fileResponse.blob();
+        
+        // Create a blob URL with the correct MIME type
+        const blobUrl = URL.createObjectURL(blob);
+        
+        // Create a temporary link and trigger download
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename;
+        link.style.display = 'none';
+        
+        // Add to DOM, click, and remove
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Clean up the blob URL
+        URL.revokeObjectURL(blobUrl);
+      } else {
+        console.error('Failed to get download URL');
+        alert('Failed to download the book. Please try again.');
+      }
+    } catch (error) {
+      console.error('Download error:', error);
+      alert('Failed to download the book. Please try again.');
+    }
+  };
+
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
       {/* Cover Image */}
@@ -290,7 +340,7 @@ const BookCard = ({ book, onReadOnline }) => {
 
         {/* Download Button */}
         <button
-          onClick={() => onReadOnline(book._id)}
+          onClick={() => handleDirectDownload(book)}
           className="w-full bg-green-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-green-700 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
         >
           💾 Download PDF
