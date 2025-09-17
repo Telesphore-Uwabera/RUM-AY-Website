@@ -151,7 +151,7 @@ export const getRecentActivities = async (req, res) => {
           registrationId: registration._id,
           eventId: registration.event._id,
           eventTitle: registration.event.title,
-          userId: registration.user?._id || null,
+          userId: registration.user._id,
           userName: getDisplayName(registration.user)
         }
       });
@@ -233,8 +233,8 @@ export const getRecentActivities = async (req, res) => {
     // Sort all activities by timestamp (most recent first)
     activities.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
-    // Limit to 5 most recent activities
-    const recentActivities = activities.slice(0, 5);
+    // Limit to 20 most recent activities
+    const recentActivities = activities.slice(0, 20);
 
     res.json({
       success: true,
@@ -256,7 +256,7 @@ export const getRecentActivities = async (req, res) => {
 // Get activities by date range
 export const getActivitiesByDateRange = async (req, res) => {
   try {
-    const { startDate, endDate, limit = 500 } = req.query;
+    const { startDate, endDate, limit = 50 } = req.query;
     
     if (!startDate || !endDate) {
       return res.status(400).json({
@@ -388,7 +388,7 @@ export const getActivitiesByDateRange = async (req, res) => {
           registrationId: registration._id,
           eventId: registration.event._id,
           eventTitle: registration.event.title,
-          userId: registration.user?._id || null,
+          userId: registration.user._id,
           userName: getDisplayName(registration.user)
         }
       });

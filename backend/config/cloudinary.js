@@ -17,7 +17,7 @@ export const uploadToCloudinary = async (fileBuffer, folder = 'ay-rwanda', optio
     // Determine resource type based on folder or file type
     let resourceType = 'auto';
     if (folder.includes('books')) {
-      resourceType = 'auto'; // Let Cloudinary auto-detect PDFs for proper thumbnails
+      resourceType = 'raw'; // Use 'raw' for PDFs to ensure direct access
     } else if (folder.includes('covers') || folder.includes('images') || folder.includes('devotions') || folder.includes('events') || folder.includes('news')) {
       resourceType = 'image'; // For images
     }
