@@ -80,44 +80,39 @@ const Footer = () => {
           <div className="space-y-4 sm:space-y-6">
             <h3 className="text-ayGold text-lg sm:text-xl md:text-2xl font-bold">Development Team</h3>
             <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm md:text-base text-blue-100">
-              <div className="space-y-1">
-                <p className="font-semibold">👨‍💻 Telesphore Uwabera</p>
-                <a href="https://uwaberatelesphore.netlify.app/" target="_blank" rel="noopener noreferrer" className="text-blue-200 hover:text-ayGold transition-colors underline">
-                  uwaberatelesphore.netlify.app
+              <div>
+                <a href="https://uwaberatelesphore.netlify.app/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                  MG Telesphore Uwabera
                 </a>
               </div>
-              <div className="space-y-1">
-                <p className="font-semibold">👩‍💻 UMUHOZA Blandine</p>
-                <a href="https://www.linkedin.com/in/umuhoza-blandine-838447217/" target="_blank" rel="noopener noreferrer" className="text-blue-200 hover:text-ayGold transition-colors underline">
-                  LinkedIn Profile
+              <div>
+                <a href="https://www.linkedin.com/in/umuhoza-blandine-838447217/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                  UMUHOZA Blandine
                 </a>
               </div>
-              <div className="space-y-1">
-                <p className="font-semibold">👨‍💻 Musoni Flavier</p>
-                <p className="text-blue-200">Team Member</p>
+              <div>
+                <p className="font-semibold text-blue-100">
+                  MG Musoni Flavier
+                </p>
               </div>
-              <div className="space-y-1">
-                <p className="font-semibold">👨‍💻 Akiri Olivier</p>
-                <a href="https://www.linkedin.com/in/akiri-olivier-5a4259251/" target="_blank" rel="noopener noreferrer" className="text-blue-200 hover:text-ayGold transition-colors underline">
-                  LinkedIn Profile
+              <div>
+                <a href="https://www.linkedin.com/in/akiri-olivier-5a4259251/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                  MG Akiri Olivier
                 </a>
               </div>
-              <div className="space-y-1">
-                <p className="font-semibold">👨‍💻 Ashimwe Rushinga Cedrick</p>
-                <a href="https://rw.linkedin.com/in/ashimwe-cedrick" target="_blank" rel="noopener noreferrer" className="text-blue-200 hover:text-ayGold transition-colors underline">
-                  LinkedIn Profile
+              <div>
+                <a href="https://rw.linkedin.com/in/ashimwe-cedrick" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                  MG Ashimwe Rushinga Cedrick
                 </a>
               </div>
-              <div className="space-y-1">
-                <p className="font-semibold">👩‍💻 Izere Ineza Promise</p>
-                <a href="https://www.linkedin.com/in/promise-ineza-izere-794286285/" target="_blank" rel="noopener noreferrer" className="text-blue-200 hover:text-ayGold transition-colors underline">
-                  LinkedIn Profile
+              <div>
+                <a href="https://www.linkedin.com/in/promise-ineza-izere-794286285/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                  MG Izere Ineza Promise
                 </a>
               </div>
-              <div className="space-y-1">
-                <p className="font-semibold">👩‍💻 Patience Manizabayo</p>
-                <a href="https://www.linkedin.com/in/patience-m" target="_blank" rel="noopener noreferrer" className="text-blue-200 hover:text-ayGold transition-colors underline">
-                  LinkedIn Profile
+              <div>
+                <a href="https://www.linkedin.com/in/patience-m" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors underline">
+                  MG Patience Manizabayo
                 </a>
               </div>
             </div>
