@@ -528,22 +528,21 @@ export const streamBook = async (req, res) => {
       });
     }
 
-    // Build a Cloudinary URL that serves PDFs as raw to avoid 401
+    // Use the Cloudinary URL directly - it's already in the correct format
     let fileUrl = book.fileUrl;
     
-    // If it's a Cloudinary URL, try to make it publicly accessible
+    // If it's a Cloudinary URL, ensure it's clean
     if (fileUrl.includes('cloudinary.com')) {
       // Remove any existing query parameters
       fileUrl = fileUrl.split('?')[0];
       
-      if (book.fileFormat === 'pdf') {
-        // Ensure resource_type=raw for PDFs: switch /image/upload/ to /raw/upload/
+      // For PDFs, ensure we're using raw upload (but don't modify if already correct)
+      if (book.fileFormat === 'pdf' && fileUrl.includes('/image/upload/')) {
         fileUrl = fileUrl.replace('/image/upload/', '/raw/upload/');
-        // Ensure the extension ends with .pdf
-        if (!/\.pdf$/i.test(fileUrl)) {
-          fileUrl = `${fileUrl}.pdf`;
-        }
       }
+      
+      // Don't add .pdf extension - Cloudinary handles this automatically
+      console.log('Using Cloudinary URL directly:', fileUrl);
     }
 
     console.log('Fetching from Cloudinary:', fileUrl);
