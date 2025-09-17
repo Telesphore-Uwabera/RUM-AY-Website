@@ -466,17 +466,11 @@ export const getBookForReading = async (req, res) => {
       console.log(`🔄 Falling back to streaming proxy: ${readUrl}`);
     }
 
-    // Create download URL with proper file extension
-    let downloadUrl = readUrl;
-    if (book.fileFormat === 'pdf' && readUrl && !readUrl.endsWith('.pdf')) {
-      downloadUrl = `${readUrl}.pdf`;
-    }
-
     res.json({
       success: true,
       message: 'Book ready for reading',
       readUrl: readUrl,
-      downloadUrl: downloadUrl, // For download functionality with proper extension
+      downloadUrl: readUrl, // Use the same URL - extension will be handled in frontend
       data: {
         title: book.title,
         author: book.author,
