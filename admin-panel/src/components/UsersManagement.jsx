@@ -436,7 +436,7 @@ const UsersManagement = () => {
                     onChange={(e) => setNewUser({...newUser, role: e.target.value})}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
-                    <option value="youth">Youth</option>
+                    <option value="member">Member</option>
                     <option value="leader">Leader</option>
                     <option value="admin">Admin</option>
                   </select>
