@@ -2,7 +2,7 @@ import fetch from 'node-fetch';
 
 const testProductionEndpoint = async () => {
   try {
-    const bookId = '68cac688551020df82617a19';
+    const bookId = '68cacbcf60bca114626666b0';
     const endpoint = `https://ayrwandadmin.onrender.com/api/library/${bookId}/stream`;
     
     console.log('Testing production endpoint:', endpoint);
