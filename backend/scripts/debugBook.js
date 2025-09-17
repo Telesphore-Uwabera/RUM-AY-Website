@@ -12,7 +12,7 @@ const debugBook = async () => {
     console.log('Connected to MongoDB');
 
     // Find the specific book that's failing
-    const bookId = '68c9d19af8187b9905142987'; // From the error URL
+    const bookId = '68cac688551020df82617a19'; // From the error URL
     const book = await Book.findById(bookId);
     
     if (!book) {
