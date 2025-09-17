@@ -59,12 +59,17 @@ const BookReader = ({ bookId, onClose }) => {
     try {
       setLoading(true);
       const response = await apiService.getBookForReading(bookId);
+      console.log('API Response:', response);
+      console.log('Book title from API:', response.data?.title);
       if (response.success) {
-        setBook({
+        const bookData = {
           ...response.data,
           readUrl: response.readUrl.startsWith('/src/assets/') ? response.readUrl : response.readUrl,
           downloadUrl: response.downloadUrl
-        });
+        };
+        console.log('Setting book data:', bookData);
+        console.log('Book title in bookData:', bookData.title);
+        setBook(bookData);
         // For PDF files, we'll estimate pages based on file size
         // In a real implementation, you'd use a PDF.js library
         if (response.data.fileFormat === 'pdf') {
@@ -85,11 +90,32 @@ const BookReader = ({ bookId, onClose }) => {
   };
 
   const handleDownload = () => {
+    console.log('Download triggered');
+    console.log('Book object:', book);
+    console.log('Book title:', book?.title);
+    console.log('Book fileFormat:', book?.fileFormat);
+    console.log('Download URL:', book?.downloadUrl);
+    
     if (book?.downloadUrl) {
+      // Clean the title for filename (remove invalid characters)
+      const cleanTitle = book.title.replace(/[<>:"/\\|?*]/g, '_');
+      
+      // Ensure PDF files always have .pdf extension
+      const fileExtension = book.fileFormat === 'pdf' ? 'pdf' : book.fileFormat;
+      const filename = `${cleanTitle}.${fileExtension}`;
+      
+      console.log('Setting download filename:', filename);
+      
       // Create a temporary link and trigger download
       const link = document.createElement('a');
       link.href = book.downloadUrl;
-      link.download = `${book.title}.${book.fileFormat}`;
+      link.download = filename;
+      
+      // Set additional attributes to force download
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+      
+      // Add to DOM, click, and remove
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
