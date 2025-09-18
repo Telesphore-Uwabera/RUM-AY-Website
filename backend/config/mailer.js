@@ -9,18 +9,29 @@ let transporter = null;
 
 export const getTransporter = () => {
   if (transporter) return transporter;
-  transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com', // Fixed: Use actual Gmail SMTP instead of environment variable
-    port: 587,
-    secure: false, // true for 465, false for other ports
-    auth: smtpUser && smtpPass ? { 
-      user: smtpUser, 
-      pass: smtpPass 
-    } : undefined,
-    tls: {
-      rejectUnauthorized: false // Allow self-signed certificates
-    }
+  
+  console.log('Email Configuration:', {
+    user: smtpUser,
+    pass: smtpPass ? '***' + smtpPass.slice(-4) : 'undefined',
+    host: smtpHost,
+    port: smtpPort
   });
+  
+  // Check if credentials are available
+  if (!smtpUser || !smtpPass) {
+    throw new Error('Missing email credentials. Please check SMTP_USER and SMTP_PASS environment variables.');
+  }
+  
+  transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+      user: smtpUser,
+      pass: smtpPass
+    },
+    debug: true, // Enable debug logging
+    logger: true // Enable logger
+  });
+  
   return transporter;
 };
 
