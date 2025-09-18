@@ -19,7 +19,16 @@ const VersesManagement = () => {
   const [formData, setFormData] = useState({
     text: '',
     reference: '',
+    version: 'NIV',
+    book: '',
+    chapter: '',
+    verse: '',
+    category: 'Love',
+    theme: '',
     tags: '',
+    context: '',
+    commentary: '',
+    application: '',
     featured: false,
     isActive: true
   });
@@ -62,7 +71,16 @@ const VersesManagement = () => {
       setFormData({
         text: '',
         reference: '',
+        version: 'NIV',
+        book: '',
+        chapter: '',
+        verse: '',
+        category: 'Love',
+        theme: '',
         tags: '',
+        context: '',
+        commentary: '',
+        application: '',
         featured: false,
         isActive: true
       });
@@ -78,7 +96,16 @@ const VersesManagement = () => {
     setFormData({
       text: verse.text,
       reference: verse.reference,
+      version: verse.version || 'NIV',
+      book: verse.book || '',
+      chapter: verse.chapter || '',
+      verse: verse.verse || '',
+      category: verse.category || 'Love',
+      theme: verse.theme || '',
       tags: verse.tags ? verse.tags.join(', ') : '',
+      context: verse.context || '',
+      commentary: verse.commentary || '',
+      application: verse.application || '',
       featured: verse.featured || false,
       isActive: verse.isActive !== false
     });
@@ -160,6 +187,118 @@ const VersesManagement = () => {
                 />
               </div>
 
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Bible Version *
+                  </label>
+                  <select
+                    value={formData.version}
+                    onChange={(e) => setFormData({...formData, version: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  >
+                    <option value="NIV">NIV</option>
+                    <option value="KJV">KJV</option>
+                    <option value="ESV">ESV</option>
+                    <option value="NKJV">NKJV</option>
+                    <option value="Kinyarwanda">Kinyarwanda</option>
+                    <option value="French">French</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Book Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.book}
+                    onChange={(e) => setFormData({...formData, book: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="e.g., John, Psalms, Genesis"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Chapter *
+                  </label>
+                  <input
+                    type="number"
+                    value={formData.chapter}
+                    onChange={(e) => setFormData({...formData, chapter: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="e.g., 3"
+                    min="1"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Verse Number *
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.verse}
+                    onChange={(e) => setFormData({...formData, verse: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="e.g., 16, 1-6, 1-3,5"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Category *
+                  </label>
+                  <select
+                    value={formData.category}
+                    onChange={(e) => setFormData({...formData, category: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  >
+                    <option value="Love">Love</option>
+                    <option value="Faith">Faith</option>
+                    <option value="Hope">Hope</option>
+                    <option value="Peace">Peace</option>
+                    <option value="Joy">Joy</option>
+                    <option value="Strength">Strength</option>
+                    <option value="Guidance">Guidance</option>
+                    <option value="Forgiveness">Forgiveness</option>
+                    <option value="Salvation">Salvation</option>
+                    <option value="Prayer">Prayer</option>
+                    <option value="Worship">Worship</option>
+                    <option value="Service">Service</option>
+                    <option value="Leadership">Leadership</option>
+                    <option value="Youth">Youth</option>
+                    <option value="Family">Family</option>
+                    <option value="Encouragement">Encouragement</option>
+                    <option value="Wisdom">Wisdom</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Theme *
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.theme}
+                    onChange={(e) => setFormData({...formData, theme: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="e.g., God's Love, Salvation, Faith"
+                    required
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Tags (comma-separated)
@@ -170,6 +309,45 @@ const VersesManagement = () => {
                   onChange={(e) => setFormData({...formData, tags: e.target.value})}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   placeholder="love, faith, hope, peace, etc."
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Context (Optional)
+                </label>
+                <textarea
+                  value={formData.context}
+                  onChange={(e) => setFormData({...formData, context: e.target.value})}
+                  rows={3}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Historical or biblical context..."
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Commentary (Optional)
+                </label>
+                <textarea
+                  value={formData.commentary}
+                  onChange={(e) => setFormData({...formData, commentary: e.target.value})}
+                  rows={3}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Brief commentary or explanation..."
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Application (Optional)
+                </label>
+                <textarea
+                  value={formData.application}
+                  onChange={(e) => setFormData({...formData, application: e.target.value})}
+                  rows={3}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="How to apply this verse in daily life..."
                 />
               </div>
 
@@ -209,7 +387,16 @@ const VersesManagement = () => {
                     setFormData({
                       text: '',
                       reference: '',
+                      version: 'NIV',
+                      book: '',
+                      chapter: '',
+                      verse: '',
+                      category: 'Love',
+                      theme: '',
                       tags: '',
+                      context: '',
+                      commentary: '',
+                      application: '',
                       featured: false,
                       isActive: true
                     });
