@@ -70,8 +70,8 @@ export const login = async (req, res) => {
     
     console.log('Login attempt:', { email, passwordLength: password?.length });
 
-    // Find user by email
-    const user = await User.findOne({ email });
+    // Find user by email (case insensitive)
+    const user = await User.findOne({ email: email.toLowerCase() });
     console.log('User found:', user ? { name: user.name, email: user.email, isActive: user.isActive } : 'null');
     
     if (!user) {
@@ -247,8 +247,8 @@ export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
 
-    // Find user by email
-    const user = await User.findOne({ email });
+    // Find user by email (case insensitive)
+    const user = await User.findOne({ email: email.toLowerCase() });
     if (!user) {
       return res.status(404).json({
         success: false,
