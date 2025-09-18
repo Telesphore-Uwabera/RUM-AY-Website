@@ -35,7 +35,7 @@ SMTP_PASS=your_gmail_app_password_here
 # Email Service Settings
 EMAIL_SERVICE=gmail
 EMAIL_FROM_NAME=Adventist Youth Rwanda
-EMAIL_FROM_ADDRESS=no-reply@ayrwanda.org
+EMAIL_FROM_ADDRESS=uwaberatelesphore@gmail.com
 
 # Admin Email List (comma-separated)
 ADMIN_EMAIL=telesphore91073@gmail.com,uwaberatelesphore@gmail.com
