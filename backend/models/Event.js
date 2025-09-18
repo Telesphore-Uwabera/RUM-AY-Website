@@ -66,6 +66,10 @@ const eventSchema = new mongoose.Schema({
     },
     phone: String
   },
+  requiresRegistration: {
+    type: Boolean,
+    default: true
+  },
   capacity: {
     type: Number,
     min: [1, 'Capacity must be at least 1']

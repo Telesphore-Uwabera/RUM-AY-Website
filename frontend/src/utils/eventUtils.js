@@ -50,11 +50,17 @@ export const isEventUpcoming = (event) => {
 };
 
 /**
- * Check if an event can be registered for (ongoing or upcoming)
- * @param {Object} event - Event object with startDate and endDate
+ * Check if an event can be registered for (ongoing or upcoming and requires registration)
+ * @param {Object} event - Event object with startDate, endDate, and requiresRegistration
  * @returns {boolean} - True if registration is allowed
  */
 export const canRegisterForEvent = (event) => {
+  // Check if event requires registration
+  if (event.requiresRegistration === false) {
+    return false;
+  }
+  
+  // Check if event is ongoing or upcoming
   return isEventOngoing(event) || isEventUpcoming(event);
 };
 

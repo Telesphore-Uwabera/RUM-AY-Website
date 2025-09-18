@@ -35,6 +35,7 @@ const EventsManagement = () => {
       email: '',
       phone: ''
     },
+    requiresRegistration: true,
     capacity: '',
     registrationFee: {
       amount: 0,
@@ -131,6 +132,7 @@ const EventsManagement = () => {
         formData.append('organizer[email]', newEvent.organizer.email);
         formData.append('organizer[phone]', newEvent.organizer.phone || '');
         
+        formData.append('requiresRegistration', newEvent.requiresRegistration);
         formData.append('capacity', newEvent.capacity || newEvent.maxParticipants || '');
         formData.append('registrationFee[amount]', newEvent.registrationFee.amount);
         formData.append('registrationFee[currency]', newEvent.registrationFee.currency);
@@ -169,6 +171,7 @@ const EventsManagement = () => {
               email: '',
               phone: ''
             },
+            requiresRegistration: true,
             capacity: '',
             registrationFee: {
               amount: 0,
@@ -591,6 +594,25 @@ const EventsManagement = () => {
                   <option value="Other">Other</option>
                 </select>
               </div>
+
+              {/* Registration Requirements */}
+              <div>
+                <label className="flex items-center space-x-2">
+                  <input
+                    type="checkbox"
+                    checked={newEvent.requiresRegistration}
+                    onChange={(e) => setNewEvent({...newEvent, requiresRegistration: e.target.checked})}
+                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  />
+                  <span className="text-sm font-medium text-gray-700">Requires Registration</span>
+                </label>
+                <p className="text-xs text-gray-500 mt-1">
+                  {newEvent.requiresRegistration 
+                    ? 'Users will see a "Register Now" button and can register for this event'
+                    : 'Users will not see a "Register Now" button - this is an open event'
+                  }
+                </p>
+              </div>
               
               {/* Date and Time */}
               <div className="grid grid-cols-2 gap-4">
@@ -912,6 +934,7 @@ const EventsManagement = () => {
                       email: '',
                       phone: ''
                     },
+                    requiresRegistration: true,
                     capacity: '',
                     registrationFee: {
                       amount: 0,

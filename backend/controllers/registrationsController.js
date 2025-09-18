@@ -122,6 +122,15 @@ export const createRegistration = async (req, res) => {
       });
     }
 
+    // Check if event requires registration
+    if (!event.requiresRegistration) {
+      return res.status(400).json({
+        success: false,
+        error: 'This event does not require registration',
+        code: 'REGISTRATION_NOT_REQUIRED'
+      });
+    }
+
     // Check if user already registered for this event
     const existingRegistration = await Registration.findOne({ 
       event: eventId, 

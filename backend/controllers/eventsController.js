@@ -194,6 +194,7 @@ export const createEvent = async (req, res) => {
       endTime: req.body.endTime,
       location: req.body.location || {},
       organizer: req.body.organizer || {},
+      requiresRegistration: req.body.requiresRegistration === 'true',
       capacity: req.body.capacity,
       registrationFee: req.body.registrationFee || { amount: 0, currency: 'RWF' },
       targetAudience: req.body.targetAudience,
