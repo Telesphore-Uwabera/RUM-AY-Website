@@ -133,7 +133,7 @@ Admin panel runs on: http://localhost:5174
 
 ### 👥 **User Management**
 - Complete user CRUD operations
-- Role-based access control (Admin, Leader, Youth)
+- Role-based access control (Admin, Leader)
 - Club assignment with age validation:
   - **Adventurers**: 6-9 years
   - **Pathfinders**: 10-15 years

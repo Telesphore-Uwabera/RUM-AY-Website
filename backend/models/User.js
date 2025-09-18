@@ -23,8 +23,8 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['admin', 'leader', 'member'],
-    default: 'member'
+    enum: ['admin', 'leader'],
+    default: 'leader'
   },
   club: {
     type: String,

@@ -29,7 +29,7 @@ Complete admin panel for managing the Adventist Youth Rwanda website with compre
 
 ### **1. Overview Dashboard (`/admin/dashboard`)**
 - **Statistics Cards**
-  - Total Users (Youth, Leaders, Admins)
+  - Total Users (Leaders, Admins)
   - Active Events
   - Club Members
   - Pending Registrations
@@ -63,7 +63,7 @@ Complete admin panel for managing the Adventist Youth Rwanda website with compre
   - Profile Image
   - Name
   - Email
-  - Role (Youth/Leader/Admin)
+  - Role (Leader/Admin)
   - Club
   - Status (Active/Inactive)
   - Registration Date

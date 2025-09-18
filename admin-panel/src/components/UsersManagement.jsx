@@ -77,7 +77,7 @@ const UsersManagement = () => {
       email: 'john.doe@example.com',
       firstName: 'John',
       lastName: 'Doe',
-      role: 'member',
+      role: 'leader',
       club: 'Pathfinders',
       phone: '+250788111111',
       status: 'active',
@@ -110,7 +110,7 @@ const UsersManagement = () => {
       email: user.email || '',
       firstName: user.firstName || user.name?.split(' ')[0] || '',
       lastName: user.lastName || user.name?.split(' ').slice(1).join(' ') || '',
-      role: user.role || 'member',
+      role: user.role || 'leader',
       club: user.club || 'None',
       phone: user.phone || '',
       password: ''
@@ -185,7 +185,7 @@ const UsersManagement = () => {
         email: '',
         firstName: '',
         lastName: '',
-        role: 'member',
+        role: 'leader',
         club: '',
         phone: '',
         password: ''
@@ -199,8 +199,7 @@ const UsersManagement = () => {
   const getRoleBadge = (role) => {
     const badges = {
       admin: 'bg-red-100 text-red-800',
-      leader: 'bg-blue-100 text-blue-800',
-      member: 'bg-green-100 text-green-800'
+      leader: 'bg-blue-100 text-blue-800'
     };
     return badges[role] || 'bg-gray-100 text-gray-800';
   };
@@ -273,7 +272,6 @@ const UsersManagement = () => {
               <option value="all">All Roles</option>
               <option value="admin">Admin</option>
               <option value="leader">Leader</option>
-              <option value="member">Member</option>
             </select>
             
             <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors flex items-center space-x-2">
@@ -436,7 +434,6 @@ const UsersManagement = () => {
                     onChange={(e) => setNewUser({...newUser, role: e.target.value})}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
-                    <option value="member">Member</option>
                     <option value="leader">Leader</option>
                     <option value="admin">Admin</option>
                   </select>
@@ -479,7 +476,7 @@ const UsersManagement = () => {
                     email: '',
                     firstName: '',
                     lastName: '',
-                    role: 'member',
+                    role: 'leader',
                     club: '',
                     phone: '',
                     password: ''
