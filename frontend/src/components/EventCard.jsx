@@ -85,7 +85,7 @@ const EventCard = ({ event }) => {
           </div>
         )}
         
-        {/* Register Button - Only show for ongoing and upcoming events */}
+        {/* Event Status Button */}
         {canRegisterForEvent(event) ? (
           <Link 
             to={`/events/register/${event.id}`}
@@ -94,8 +94,8 @@ const EventCard = ({ event }) => {
             Register Now
           </Link>
         ) : (
-          <div className="block w-full bg-gray-400 text-white py-2 px-4 rounded-lg font-semibold text-center cursor-not-allowed">
-            Registration Closed
+          <div className={`block w-full ${getEventStatusColor(event)} text-white py-2 px-4 rounded-lg font-semibold text-center cursor-not-allowed`}>
+            {event.requiresRegistration === false ? 'Open Event' : getEventStatus(event)}
           </div>
         )}
       </div>

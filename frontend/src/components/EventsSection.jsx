@@ -59,8 +59,8 @@ const EventsSection = () => {
                     Register Now
                   </button>
                 ) : (
-                  <div className="w-full bg-gray-400 text-white py-3 rounded-full font-semibold text-center cursor-not-allowed">
-                    Registration Closed
+                  <div className={`w-full ${getEventStatusColor(event)} text-white py-3 rounded-full font-semibold text-center cursor-not-allowed`}>
+                    {event.requiresRegistration === false ? 'Open Event' : getEventStatus(event)}
                   </div>
                 )}
               </div>

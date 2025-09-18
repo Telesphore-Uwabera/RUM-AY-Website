@@ -194,7 +194,7 @@ const UpcomingEvents = () => {
                   </span>
                 </div>
                 
-                {/* Register Button - Only show for ongoing and upcoming events */}
+                {/* Event Status Button */}
                 {canRegisterForEvent(event) ? (
                   <a
                     href={`/events/register/${event._id || event.id}`}
@@ -203,8 +203,8 @@ const UpcomingEvents = () => {
                     Register Now
                   </a>
                 ) : (
-                  <div className="block w-full bg-gray-400 text-white py-2 px-4 rounded-lg font-semibold text-center cursor-not-allowed">
-                    Registration Closed
+                  <div className={`block w-full ${getEventStatusColor(event)} text-white py-2 px-4 rounded-lg font-semibold text-center cursor-not-allowed`}>
+                    {event.requiresRegistration === false ? 'Open Event' : getEventStatus(event)}
                   </div>
                 )}
               </div>
