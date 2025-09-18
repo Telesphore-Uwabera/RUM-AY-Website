@@ -15,8 +15,11 @@ export const register = async (req, res) => {
   try {
     const { name, email, password, role, club, phone } = req.body;
 
+    // Normalize email to lowercase
+    const normalizedEmail = email.toLowerCase().trim();
+
     // Check if user already exists
-    const existingUser = await User.findOne({ email });
+    const existingUser = await User.findOne({ email: normalizedEmail });
     if (existingUser) {
       return res.status(400).json({
         success: false,
@@ -27,7 +30,7 @@ export const register = async (req, res) => {
     // Create new user
     const user = new User({
       name,
-      email,
+      email: normalizedEmail,
       password,
       role: role || 'leader',
       club: club || 'None',

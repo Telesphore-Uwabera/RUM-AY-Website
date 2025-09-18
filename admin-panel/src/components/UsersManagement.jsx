@@ -94,6 +94,10 @@ const UsersManagement = () => {
       if (response.success) {
         fetchUsers();
         setShowAddModal(false);
+        
+        // Show success message with credentials
+        const tempPassword = response.data.tempPassword || 'password123';
+        alert(`✅ User created successfully!\n\n📧 Email: ${userData.email}\n🔑 Password: ${tempPassword}\n\n📬 Credentials have been sent to the user's email.\n\n🧪 You can test login using the "Test Login" button.`);
       } else {
         alert('Failed to create user');
       }
@@ -150,15 +154,33 @@ const UsersManagement = () => {
     }
   };
 
+  const handleTestLogin = async (user) => {
+    try {
+      const response = await adminApiService.testUserLogin({
+        email: user.email,
+        password: 'password123' // Default password for testing
+      });
+      
+      if (response.success) {
+        alert(`✅ Login test successful!\n\nUser: ${user.name || user.firstName + ' ' + user.lastName}\nEmail: ${user.email}\nRole: ${user.role}\n\nUser can login with the default password.`);
+      } else {
+        alert(`❌ Login test failed!\n\nError: ${response.message}\n\nPlease check the user's credentials or reset their password.`);
+      }
+    } catch (err) {
+      console.error('Error testing login:', err);
+      alert('❌ Failed to test login. Please try again.');
+    }
+  };
+
   const [newUser, setNewUser] = useState({
     username: '',
     email: '',
     firstName: '',
     lastName: '',
-    role: 'member',
+    role: 'leader',
     club: '',
     phone: '',
-    password: ''
+    password: 'password123' // Default password
   });
 
   const filteredUsers = displayUsers.filter(user => {
@@ -188,7 +210,7 @@ const UsersManagement = () => {
         role: 'leader',
         club: '',
         phone: '',
-        password: ''
+        password: 'password123'
       });
     }
   };
@@ -345,14 +367,25 @@ const UsersManagement = () => {
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <div className="flex items-center justify-end space-x-2">
                       <button
+                        onClick={() => handleTestLogin(user)}
+                        className="text-green-600 hover:text-green-900 p-1"
+                        title="Test Login"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </button>
+                      <button
                         onClick={() => handleEditUser(user)}
                         className="text-blue-600 hover:text-blue-900 p-1"
+                        title="Edit User"
                       >
                         <PencilIcon className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteUser(user._id || user.id)}
                         className="text-red-600 hover:text-red-900 p-1"
+                        title="Delete User"
                       >
                         <TrashIcon className="h-4 w-4" />
                       </button>
@@ -421,9 +454,14 @@ const UsersManagement = () => {
                   type="password"
                   value={newUser.password}
                   onChange={(e) => setNewUser({...newUser, password: e.target.value})}
-                  placeholder={editingUser ? "Leave blank to keep current" : ""}
+                  placeholder={editingUser ? "Leave blank to keep current" : "password123"}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
+                {!editingUser && (
+                  <p className="text-xs text-gray-500 mt-1">
+                    💡 Default password: <code className="bg-gray-100 px-1 rounded">password123</code> - User will receive credentials via email
+                  </p>
+                )}
               </div>
               
               <div className="grid grid-cols-2 gap-4">
@@ -434,8 +472,8 @@ const UsersManagement = () => {
                     onChange={(e) => setNewUser({...newUser, role: e.target.value})}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
-                    <option value="leader">Leader</option>
-                    <option value="admin">Admin</option>
+                    <option value="leader">Leader (Same as Admin)</option>
+                    <option value="admin">Admin (Full Access)</option>
                   </select>
                 </div>
                 <div>
@@ -479,7 +517,7 @@ const UsersManagement = () => {
                     role: 'leader',
                     club: '',
                     phone: '',
-                    password: ''
+                    password: 'password123'
                   });
                 }}
                 className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"

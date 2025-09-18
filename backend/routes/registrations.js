@@ -4,6 +4,7 @@ import {
   getRegistrationById, 
   createRegistration, 
   updateRegistration, 
+  updateRegistrationStatus,
   deleteRegistration,
   getRegistrationsByEvent,
   getUserRegistrations,
@@ -25,6 +26,7 @@ router.get('/stats', authenticate, requireAdmin, getRegistrationStats);
 router.get('/event/:eventId', authenticate, requireAdmin, getRegistrationsByEvent);
 router.get('/:id', authenticate, requireAdmin, getRegistrationById);
 router.put('/:id', authenticate, requireAdmin, updateRegistration);
+router.put('/:id/status', authenticate, requireAdmin, updateRegistrationStatus);
 router.delete('/:id', authenticate, requireAdmin, deleteRegistration);
 router.put('/:id/approve', authenticate, requireAdmin, approveRegistration);
 router.put('/:id/reject', authenticate, requireAdmin, rejectRegistration);

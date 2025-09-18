@@ -266,6 +266,13 @@ class AdminApiService {
     });
   }
 
+  async testUserLogin(credentials) {
+    return this.request('/users/test-login', {
+      method: 'POST',
+      body: JSON.stringify(credentials),
+    });
+  }
+
   // Clubs API methods removed - clubs are managed separately
 
   // Contact API methods

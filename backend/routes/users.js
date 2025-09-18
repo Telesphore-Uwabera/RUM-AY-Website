@@ -8,7 +8,8 @@ import {
   userLogin,
   userRegister,
   getUserProfile,
-  updateUserProfile
+  updateUserProfile,
+  testUserLogin
 } from '../controllers/usersController.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
 
@@ -28,5 +29,6 @@ router.get('/:id', authenticate, requireAdmin, getUserById);
 router.post('/', authenticate, requireAdmin, createUser);
 router.put('/:id', authenticate, requireAdmin, updateUser);
 router.delete('/:id', authenticate, requireAdmin, deleteUser);
+router.post('/test-login', authenticate, requireAdmin, testUserLogin);
 
 export default router;

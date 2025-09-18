@@ -273,13 +273,14 @@ export const updateRegistration = async (req, res) => {
   }
 };
 
-// Delete registration (Admin only)
-export const deleteRegistration = async (req, res) => {
+// Update registration status (Admin only) - Used by frontend
+export const updateRegistrationStatus = async (req, res) => {
   try {
     const { id } = req.params;
-    const registrationIndex = registrations.findIndex(r => r.id === id);
+    const { status, reason } = req.body;
 
-    if (registrationIndex === -1) {
+    const registration = await Registration.findById(id);
+    if (!registration) {
       return res.status(404).json({
         success: false,
         error: 'Registration not found',
@@ -287,13 +288,108 @@ export const deleteRegistration = async (req, res) => {
       });
     }
 
-    registrations.splice(registrationIndex, 1);
+    // Store old status for comparison
+    const oldStatus = registration.status;
+
+    // Update status
+    registration.status = status;
+    registration.updatedBy = req.user?.id;
+    
+    // Add reason if provided
+    if (reason) {
+      registration.cancellationReason = reason;
+    }
+
+    // Set confirmation/cancellation date
+    if (status === 'Confirmed') {
+      registration.confirmationDate = new Date();
+    } else if (status === 'Cancelled' || status === 'Rejected') {
+      registration.cancellationDate = new Date();
+    }
+
+    await registration.save();
+
+    // Update event registration count
+    const event = await Event.findById(registration.event);
+    if (event) {
+      await event.updateRegistrationCount();
+    }
+
+    // Send email notification if status changed
+    if (status !== oldStatus) {
+      try {
+        let notificationType = 'registration_updated';
+        
+        // Determine specific notification type based on status
+        switch (status) {
+          case 'Confirmed':
+            notificationType = 'registration_confirmed';
+            break;
+          case 'Cancelled':
+            notificationType = 'registration_cancelled';
+            break;
+          case 'Rejected':
+            notificationType = 'registration_rejected';
+            break;
+          default:
+            notificationType = 'registration_updated';
+        }
+
+        await sendRegistrationNotification(registration._id, notificationType, {
+          cancellationReason: reason
+        });
+      } catch (emailError) {
+        console.error('Failed to send registration notification:', emailError);
+        // Don't fail the update if email fails
+      }
+    }
+
+    res.json({
+      success: true,
+      data: registration,
+      message: `Registration ${status.toLowerCase()} successfully`
+    });
+  } catch (error) {
+    console.error('Update registration status error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to update registration status',
+      code: 'REGISTRATION_STATUS_UPDATE_ERROR'
+    });
+  }
+};
+
+// Delete registration (Admin only)
+export const deleteRegistration = async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    const registration = await Registration.findById(id);
+    if (!registration) {
+      return res.status(404).json({
+        success: false,
+        error: 'Registration not found',
+        code: 'REGISTRATION_NOT_FOUND'
+      });
+    }
+
+    // Soft delete by setting isActive to false
+    registration.isActive = false;
+    registration.updatedBy = req.user?.id;
+    await registration.save();
+
+    // Update event registration count
+    const event = await Event.findById(registration.event);
+    if (event) {
+      await event.updateRegistrationCount();
+    }
 
     res.json({
       success: true,
       message: 'Registration deleted successfully'
     });
   } catch (error) {
+    console.error('Delete registration error:', error);
     res.status(500).json({
       success: false,
       error: 'Failed to delete registration',
@@ -390,8 +486,8 @@ export const approveRegistration = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const registrationIndex = registrations.findIndex(r => r.id === id);
-    if (registrationIndex === -1) {
+    const registration = await Registration.findById(id);
+    if (!registration) {
       return res.status(404).json({
         success: false,
         error: 'Registration not found',
@@ -399,28 +495,34 @@ export const approveRegistration = async (req, res) => {
       });
     }
 
-    const registration = registrations[registrationIndex];
-
     // Check if event is full
-    const event = events.find(e => e.id === registration.eventId);
-    const approvedRegistrations = registrations.filter(r => 
-      r.eventId === registration.eventId && r.status === 'approved'
-    );
-
-    if (approvedRegistrations.length >= event.maxParticipants) {
-      return res.status(400).json({
-        success: false,
-        error: 'Event is full',
-        code: 'EVENT_FULL'
+    const event = await Event.findById(registration.event);
+    if (event && event.capacity) {
+      const confirmedRegistrations = await Registration.countDocuments({ 
+        event: registration.event, 
+        status: 'Confirmed', 
+        isActive: true 
       });
+
+      if (confirmedRegistrations >= event.capacity) {
+        return res.status(400).json({
+          success: false,
+          error: 'Event is full',
+          code: 'EVENT_FULL'
+        });
+      }
     }
 
-    // Update status to approved
-    registrations[registrationIndex] = {
-      ...registration,
-      status: 'approved',
-      updatedAt: new Date().toISOString()
-    };
+    // Update status to Confirmed
+    registration.status = 'Confirmed';
+    registration.confirmationDate = new Date();
+    registration.updatedBy = req.user?.id;
+    await registration.save();
+
+    // Update event registration count
+    if (event) {
+      await event.updateRegistrationCount();
+    }
 
     // Send confirmation email
     try {
@@ -432,10 +534,11 @@ export const approveRegistration = async (req, res) => {
 
     res.json({
       success: true,
-      data: registrations[registrationIndex],
+      data: registration,
       message: 'Registration approved successfully'
     });
   } catch (error) {
+    console.error('Approve registration error:', error);
     res.status(500).json({
       success: false,
       error: 'Failed to approve registration',
@@ -450,8 +553,8 @@ export const rejectRegistration = async (req, res) => {
     const { id } = req.params;
     const { reason } = req.body;
 
-    const registrationIndex = registrations.findIndex(r => r.id === id);
-    if (registrationIndex === -1) {
+    const registration = await Registration.findById(id);
+    if (!registration) {
       return res.status(404).json({
         success: false,
         error: 'Registration not found',
@@ -459,15 +562,18 @@ export const rejectRegistration = async (req, res) => {
       });
     }
 
-    const registration = registrations[registrationIndex];
+    // Update status to Rejected
+    registration.status = 'Rejected';
+    registration.cancellationDate = new Date();
+    registration.cancellationReason = reason;
+    registration.updatedBy = req.user?.id;
+    await registration.save();
 
-    // Update status to rejected
-    registrations[registrationIndex] = {
-      ...registration,
-      status: 'rejected',
-      rejectionReason: reason,
-      updatedAt: new Date().toISOString()
-    };
+    // Update event registration count
+    const event = await Event.findById(registration.event);
+    if (event) {
+      await event.updateRegistrationCount();
+    }
 
     // Send rejection email
     try {
@@ -481,10 +587,11 @@ export const rejectRegistration = async (req, res) => {
 
     res.json({
       success: true,
-      data: registrations[registrationIndex],
+      data: registration,
       message: 'Registration rejected successfully'
     });
   } catch (error) {
+    console.error('Reject registration error:', error);
     res.status(500).json({
       success: false,
       error: 'Failed to reject registration',
