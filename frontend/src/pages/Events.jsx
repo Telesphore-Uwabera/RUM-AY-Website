@@ -96,9 +96,9 @@ const Events = () => {
   console.log('This month events:', thisMonthEvents)
   console.log('Past events:', pastEvents)
 
-  // Helper function to ensure exactly 3 events per category
-  const ensureThreeEvents = (categoryEvents, fallbackEvents, buttonColor) => {
-    const mappedEvents = categoryEvents.map(event => ({
+  // Helper function to map events for display
+  const mapEventsForDisplay = (categoryEvents, fallbackEvents, buttonColor) => {
+    return categoryEvents.map(event => ({
       id: event._id,
       image: event.images && event.images.length > 0 ? event.images[0].url : fallbackEvents[0],
       title: event.title,
@@ -117,57 +117,23 @@ const Events = () => {
       startDate: event.startDate,
       endDate: event.endDate
     }))
-    
-    // If we have 3 or more events, return first 3
-    if (mappedEvents.length >= 3) {
-      return mappedEvents.slice(0, 3)
-    }
-    
-    // If we have fewer than 3, fill with recent events from other categories
-    const allOtherEvents = [...upcomingEvents, ...thisMonthEvents, ...pastEvents]
-      .filter(event => !categoryEvents.includes(event))
-      .sort((a, b) => new Date(b.startDate) - new Date(a.startDate)) // Most recent first
-    
-    const additionalEvents = allOtherEvents
-      .slice(0, 3 - mappedEvents.length)
-      .map(event => ({
-        id: event._id,
-        image: event.images && event.images.length > 0 ? event.images[0].url : fallbackEvents[0],
-        title: event.title,
-        date: {
-          day: new Date(event.startDate).getDate().toString(),
-          month: new Date(event.startDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-          dayName: new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short' })
-        },
-        location: event.location?.name || event.location?.city || event.location?.address || event.location || 'TBA',
-        tags: event.tags || [],
-        description: event.description,
-        buttonColor: buttonColor,
-        capacity: event.capacity,
-        registeredCount: event.registeredCount,
-        requiresRegistration: event.requiresRegistration,
-        startDate: event.startDate,
-        endDate: event.endDate
-      }))
-    
-    return [...mappedEvents, ...additionalEvents].slice(0, 3)
   }
 
   const eventPages = [
     {
       title: "Upcoming Events",
       color: "text-green-600",
-      events: ensureThreeEvents(upcomingEvents, ['/20221227_175624.jpg'], "bg-green-600")
+      events: mapEventsForDisplay(upcomingEvents, ['/20221227_175624.jpg'], "bg-green-600")
     },
     {
       title: "This Month",
       color: "text-blue-600",
-      events: ensureThreeEvents(thisMonthEvents, ['/20221230_123722.jpg'], "bg-blue-600")
+      events: mapEventsForDisplay(thisMonthEvents, ['/20221230_123722.jpg'], "bg-blue-600")
     },
     {
       title: "Past Events",
       color: "text-gray-600",
-      events: ensureThreeEvents(pastEvents, ['/20221227_175934.jpg'], "bg-gray-600")
+      events: mapEventsForDisplay(pastEvents, ['/20221227_175934.jpg'], "bg-gray-600")
     }
   ]
 
