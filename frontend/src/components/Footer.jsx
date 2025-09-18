@@ -61,7 +61,6 @@ const Footer = () => {
               <a href="/clubs" className="block text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-blue-100 hover:text-ayGold transition-colors">AY Clubs</a>
               <a href="/contact" className="block text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-blue-100 hover:text-ayGold transition-colors">About Us</a>
               <a href="/events" className="block text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-blue-100 hover:text-ayGold transition-colors">Events</a>
-              <a href="/events" className="block text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-blue-100 hover:text-ayGold transition-colors">Announcement</a>
             </nav>
           </div>
 
