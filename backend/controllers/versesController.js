@@ -206,6 +206,7 @@ export const createVerse = async (req, res) => {
         );
       } catch (e) {
         console.error('Failed to send verse email:', e.message);
+        // Don't fail the verse creation if email fails
       }
 
       try {
@@ -213,11 +214,12 @@ export const createVerse = async (req, res) => {
           title: 'Verse Added',
           message: `Verse ${verse.reference} was added`,
           type: 'info',
-          category: 'verses',
+          category: 'general',
           priority: 'low'
         });
       } catch (e) {
         console.error('Failed to create verse notification:', e.message);
+        // Don't fail the verse creation if notification fails
       }
     }
   } catch (error) {
