@@ -112,7 +112,10 @@ const Events = () => {
       description: event.description,
       buttonColor: buttonColor,
       capacity: event.capacity,
-      registeredCount: event.registeredCount
+      registeredCount: event.registeredCount,
+      requiresRegistration: event.requiresRegistration,
+      startDate: event.startDate,
+      endDate: event.endDate
     }))
     
     // If we have 3 or more events, return first 3
@@ -141,7 +144,10 @@ const Events = () => {
         description: event.description,
         buttonColor: buttonColor,
         capacity: event.capacity,
-        registeredCount: event.registeredCount
+        registeredCount: event.registeredCount,
+        requiresRegistration: event.requiresRegistration,
+        startDate: event.startDate,
+        endDate: event.endDate
       }))
     
     return [...mappedEvents, ...additionalEvents].slice(0, 3)
