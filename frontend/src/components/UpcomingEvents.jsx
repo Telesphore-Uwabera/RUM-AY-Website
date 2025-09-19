@@ -76,39 +76,9 @@ const UpcomingEvents = () => {
     return () => clearInterval(interval)
   }, [])
 
-  // Fallback events if API fails
-  const fallbackEvents = [
-    {
-      _id: 'fallback-1',
-      date: { day: "24", month: "Fri" },
-      title: "AY Summer Camp",
-      description: "A transformative week of adventure, worship, and friendship at the stunning Lake Kivu. Connect with nature and discover life-changing spiritual experiences.",
-      location: { name: "Gisenyi-Rubavu" },
-      tags: ["Swimming", "Worship", "Camp-Fires"],
-      image: "/20221227_175624.jpg"
-    },
-    {
-      _id: 'fallback-2',
-      date: { day: "02", month: "Sun" },
-      title: "AY Awarding Ceremony", 
-      description: "A transformative week of adventure, worship, and friendship at the stunning Lake Kivu. Connect with nature and discover life-changing spiritual experiences.",
-      location: { name: "Kigali-Rwanda" },
-      tags: ["Swimming", "Worship", "Camp-Fires"],
-      image: "/20221230_123722.jpg"
-    },
-    {
-      _id: 'fallback-3',
-      date: { day: "21", month: "Fri" },
-      title: "AY Music Class",
-      description: "A transformative week of adventure, worship, and friendship at the stunning Lake Kivu. Connect with nature and discover life-changing spiritual experiences.",
-      location: { name: "Kigali-Rwanda" },
-      tags: ["Swimming", "Worship", "Camp-Fires"],
-      image: "/DSC_0649.JPG"
-    }
-  ]
 
-  // Use API events or fallback
-  const displayEvents = events.length > 0 ? events : fallbackEvents
+  // Use only API events - no fallback data
+  const displayEvents = events
 
   return (
     <div className="py-16">

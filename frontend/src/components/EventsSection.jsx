@@ -1,39 +1,40 @@
-import React from 'react'
-import { canRegisterForEvent, getEventStatus, getEventStatusColor } from '../utils/eventUtils'
+import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import apiService from '../services/api'
 
 const EventsSection = () => {
-  const upcomingEvents = [
-    {
-      id: 1,
-      title: "Youth Leadership Camp",
-      date: "August 15-20, 2025",
-      startDate: "2025-08-15T09:00:00Z",
-      endDate: "2025-08-20T17:00:00Z",
-      location: "Kigali Convention Center",
-      description: "An intensive leadership development program for young Adventist leaders.",
-      image: "🏕️"
-    },
-    {
-      id: 2,
-      title: "Community Service Day",
-      date: "August 25, 2025",
-      startDate: "2025-08-25T08:00:00Z",
-      endDate: "2025-08-25T16:00:00Z",
-      location: "Various Locations",
-      description: "Join us in serving our communities through various outreach activities.",
-      image: "🤝"
-    },
-    {
-      id: 3,
-      title: "Worship Night",
-      date: "September 5, 2025",
-      startDate: "2025-09-05T18:00:00Z",
-      endDate: "2025-09-05T21:00:00Z",
-      location: "RUM-AY Headquarters",
-      description: "An evening of praise, worship, and spiritual fellowship.",
-      image: "🎵"
+  const [events, setEvents] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        setLoading(true)
+        const response = await apiService.getAllEvents()
+        
+        if (response.success) {
+          const now = new Date()
+          // Get upcoming events (next 3)
+          const upcomingEvents = response.data
+            .filter(event => new Date(event.startDate) > now)
+            .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+            .slice(0, 3)
+          
+          setEvents(upcomingEvents)
+        } else {
+          setError('Failed to load events')
+        }
+      } catch (err) {
+        console.error('Error fetching events:', err)
+        setError('Unable to load events')
+      } finally {
+        setLoading(false)
+      }
     }
-  ]
+
+    fetchEvents()
+  }, [])
 
   return (
     <section className="py-16 bg-gray-50">
@@ -45,36 +46,54 @@ const EventsSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {upcomingEvents.map((event) => (
-            <div key={event.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-              <div className="p-6">
-                <div className="text-4xl mb-4 text-center">{event.image}</div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{event.title}</h3>
-                <div className="text-blue-900 font-semibold mb-2">{event.date}</div>
-                <div className="text-blue-900 font-semibold mb-3">{event.location}</div>
-                <p className="text-gray-600 mb-4 leading-relaxed">{event.description}</p>
-                {canRegisterForEvent(event) ? (
-                  <button className="w-full bg-blue-900 text-white py-3 rounded-full font-semibold hover:bg-blue-800 transition-colors">
-                    Register Now
-                  </button>
-                ) : (
-                  <div className={`w-full ${getEventStatusColor(event)} text-white py-3 rounded-full font-semibold text-center cursor-not-allowed`}>
-                    {event.requiresRegistration === false ? 'Open Event' : getEventStatus(event)}
+        {loading ? (
+          <div className="text-center py-8">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="text-gray-600 mt-4">Loading events...</p>
+          </div>
+        ) : error ? (
+          <div className="text-center py-8">
+            <p className="text-red-500">{error}</p>
+          </div>
+        ) : events.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {events.map((event) => (
+              <div key={event._id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div className="p-6">
+                  <div className="text-4xl mb-4 text-center">📅</div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{event.title}</h3>
+                  <div className="text-blue-900 font-semibold mb-2">
+                    {new Date(event.startDate).toLocaleDateString()}
                   </div>
-                )}
+                  <div className="text-blue-900 font-semibold mb-3">
+                    {typeof event.location === 'string' ? event.location : event.location?.name || event.location?.address || 'TBA'}
+                  </div>
+                  <p className="text-gray-600 mb-4 leading-relaxed">
+                    {event.description || event.shortDescription || 'Join us for this exciting event!'}
+                  </p>
+                  <Link 
+                    to={`/events/${event._id}`}
+                    className="w-full bg-blue-900 text-white py-3 rounded-full font-semibold hover:bg-blue-800 transition-colors block text-center"
+                  >
+                    View More
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-8">
+            <p className="text-gray-500">No upcoming events at this time</p>
+          </div>
+        )}
 
         <div className="text-center mt-12">
-          <a 
-            href="/events" 
+          <Link 
+            to="/events" 
             className="text-blue-900 font-semibold text-lg hover:underline"
           >
             View All Events →
-          </a>
+          </Link>
         </div>
       </div>
     </section>
