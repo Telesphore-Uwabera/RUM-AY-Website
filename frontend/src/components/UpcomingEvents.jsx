@@ -119,7 +119,7 @@ const UpcomingEvents = () => {
             Join us for exciting adventures and spiritual growth
           </p>
           {loading && <p className="text-orange-500 mt-2 text-sm">Loading events...</p>}
-          {error && <p className="text-red-500 mt-2 text-sm">Using sample events</p>}
+          {error && <p className="text-red-500 mt-2 text-sm">Unable to load events at this time</p>}
         </div>
         
         {displayEvents.length > 0 ? (
