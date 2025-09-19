@@ -1,29 +1,40 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import apiService from '../services/api'
 
 const DevotionsSection = () => {
-  const devotions = [
-    {
-      id: 1,
-      title: "Morning Prayer",
-      time: "6:00 AM",
-      description: "Start your day with prayer and reflection on God's word.",
-      icon: "🙏"
-    },
-    {
-      id: 2,
-      title: "Bible Study",
-      time: "7:00 PM",
-      description: "Evening Bible study and discussion with fellow youth.",
-      icon: "📖"
-    },
-    {
-      id: 3,
-      title: "Worship Time",
-      time: "8:00 PM",
-      description: "Praise and worship session with contemporary Christian music.",
-      icon: "🎵"
+  const [devotions, setDevotions] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const fetchDevotions = async () => {
+      try {
+        setLoading(true)
+        
+        // Try to get featured devotions first
+        let response = await apiService.getFeaturedDevotions()
+        
+        // If no featured devotions, get recent devotions
+        if (!response.success || !response.data || response.data.length === 0) {
+          response = await apiService.getAllDevotions({ limit: 3 })
+        }
+        
+        if (response.success && response.data) {
+          setDevotions(response.data)
+        } else {
+          setError('No devotions available')
+        }
+      } catch (err) {
+        console.error('Error fetching devotions:', err)
+        setError('Unable to load devotions')
+      } finally {
+        setLoading(false)
+      }
     }
-  ]
+
+    fetchDevotions()
+  }, [])
 
   return (
     <section className="py-16 bg-gray-50">
@@ -36,24 +47,51 @@ const DevotionsSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {devotions.map((devotion) => (
-            <div key={devotion.id} className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300">
-              <div className="text-4xl mb-4">{devotion.icon}</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">{devotion.title}</h3>
-              <p className="text-blue-900 font-semibold mb-3">{devotion.time}</p>
-              <p className="text-gray-600 leading-relaxed">{devotion.description}</p>
-            </div>
-          ))}
-        </div>
+        {loading ? (
+          <div className="text-center py-8">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="text-gray-600 mt-4">Loading devotions...</p>
+          </div>
+        ) : error ? (
+          <div className="text-center py-8">
+            <p className="text-red-500">{error}</p>
+          </div>
+        ) : devotions.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {devotions.map((devotion) => (
+              <div key={devotion._id} className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300">
+                <div className="text-4xl mb-4">📖</div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{devotion.title}</h3>
+                <p className="text-blue-900 font-semibold mb-3">
+                  {devotion.createdAt ? new Date(devotion.createdAt).toLocaleDateString() : 'Recent'}
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  {devotion.description || devotion.content?.substring(0, 100) + '...' || 'A meaningful devotion to strengthen your faith journey.'}
+                </p>
+                <div className="mt-4">
+                  <Link 
+                    to={`/devotions/${devotion._id}`}
+                    className="inline-block bg-blue-900 text-white py-2 px-4 rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+                  >
+                    Read More
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-8">
+            <p className="text-gray-500">No devotions available at this time</p>
+          </div>
+        )}
 
         <div className="text-center mt-12">
-          <a 
-            href="/devotions" 
+          <Link 
+            to="/devotions" 
             className="text-blue-900 font-semibold text-lg hover:underline"
           >
             View All Devotions →
-          </a>
+          </Link>
         </div>
       </div>
     </section>

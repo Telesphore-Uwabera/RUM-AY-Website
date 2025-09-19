@@ -1,29 +1,33 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import apiService from '../services/api'
 
 const Announcements = () => {
-  const announcements = [
-    {
-      id: 1,
-      title: "Youth Leadership Training",
-      date: "January 20, 2025",
-      content: "Join us for an intensive leadership development workshop designed specifically for young people.",
-      priority: "high"
-    },
-    {
-      id: 2,
-      title: "Community Service Day",
-      date: "January 25, 2025",
-      content: "Let's serve our community together! We'll be visiting local schools and hospitals.",
-      priority: "medium"
-    },
-    {
-      id: 3,
-      title: "Bible Study Group",
-      date: "Every Wednesday",
-      content: "Weekly Bible study sessions for young people. All are welcome to join!",
-      priority: "low"
+  const [announcements, setAnnouncements] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const fetchAnnouncements = async () => {
+      try {
+        setLoading(true)
+        const response = await apiService.getAllNews({ limit: 3 })
+        
+        if (response.success && response.data) {
+          setAnnouncements(response.data)
+        } else {
+          setError('No announcements available')
+        }
+      } catch (err) {
+        console.error('Error fetching announcements:', err)
+        setError('Unable to load announcements')
+      } finally {
+        setLoading(false)
+      }
     }
-  ]
+
+    fetchAnnouncements()
+  }, [])
 
   const getPriorityColor = (priority) => {
     switch (priority) {
@@ -58,41 +62,62 @@ const Announcements = () => {
         <p className="text-pink-600 text-sm">Stay updated with latest news</p>
       </div>
       
-      <div className="space-y-4">
-        {announcements.map((announcement) => (
-          <div 
-            key={announcement.id}
-            className="bg-white rounded-xl p-4 shadow-md border border-pink-200 transform hover:scale-105 transition-all duration-300 hover:shadow-lg"
-          >
-            <div className="flex items-start justify-between mb-2">
-              <h3 className="font-semibold text-pink-800 text-sm leading-tight">
-                {announcement.title}
-              </h3>
-              <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full text-white bg-gradient-to-r ${getPriorityColor(announcement.priority)}`}>
-                {getPriorityText(announcement.priority)}
-              </span>
+      {loading ? (
+        <div className="text-center py-4">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-pink-600 mx-auto"></div>
+          <p className="text-gray-600 mt-2 text-sm">Loading announcements...</p>
+        </div>
+      ) : error ? (
+        <div className="text-center py-4">
+          <p className="text-red-500 text-sm">{error}</p>
+        </div>
+      ) : announcements.length > 0 ? (
+        <div className="space-y-4">
+          {announcements.map((announcement) => (
+            <div 
+              key={announcement._id}
+              className="bg-white rounded-xl p-4 shadow-md border border-pink-200 transform hover:scale-105 transition-all duration-300 hover:shadow-lg"
+            >
+              <div className="flex items-start justify-between mb-2">
+                <h3 className="font-semibold text-pink-800 text-sm leading-tight">
+                  {announcement.title}
+                </h3>
+                <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full text-white bg-gradient-to-r ${getPriorityColor(announcement.priority || 'medium')}`}>
+                  {getPriorityText(announcement.priority || 'medium')}
+                </span>
+              </div>
+              
+              <p className="text-pink-700 text-xs mb-2 leading-relaxed text-justify">
+                {announcement.content || announcement.description || 'Check back for updates!'}
+              </p>
+              
+              <div className="flex items-center justify-between">
+                <span className="text-pink-500 text-xs font-medium">
+                  {announcement.createdAt ? new Date(announcement.createdAt).toLocaleDateString() : 'Recent'}
+                </span>
+                <Link 
+                  to={`/news/${announcement._id}`}
+                  className="text-pink-600 hover:text-pink-800 text-xs font-medium transition-colors duration-300"
+                >
+                  Read More →
+                </Link>
+              </div>
             </div>
-            
-            <p className="text-pink-700 text-xs mb-2 leading-relaxed text-justify">
-              {announcement.content}
-            </p>
-            
-            <div className="flex items-center justify-between">
-              <span className="text-pink-500 text-xs font-medium">
-                {announcement.date}
-              </span>
-              <button className="text-pink-600 hover:text-pink-800 text-xs font-medium transition-colors duration-300">
-                Read More →
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-4">
+          <p className="text-gray-500 text-sm">No announcements at this time</p>
+        </div>
+      )}
       
       <div className="text-center mt-6">
-        <button className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-pink-600 hover:to-rose-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg">
+        <Link 
+          to="/news"
+          className="inline-block bg-gradient-to-r from-pink-500 to-rose-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-pink-600 hover:to-rose-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
+        >
           View All Announcements
-        </button>
+        </Link>
       </div>
     </div>
   )
