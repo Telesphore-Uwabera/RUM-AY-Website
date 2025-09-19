@@ -35,12 +35,6 @@ const EventsManagement = () => {
       email: '',
       phone: ''
     },
-    requiresRegistration: true,
-    capacity: '',
-    registrationFee: {
-      amount: 0,
-      currency: 'RWF'
-    },
     requirements: [],
     tags: [],
     targetAudience: 'All Youth',
@@ -132,10 +126,6 @@ const EventsManagement = () => {
         formData.append('organizer[email]', newEvent.organizer.email);
         formData.append('organizer[phone]', newEvent.organizer.phone || '');
         
-        formData.append('requiresRegistration', newEvent.requiresRegistration);
-        formData.append('capacity', newEvent.capacity || newEvent.maxParticipants || '');
-        formData.append('registrationFee[amount]', newEvent.registrationFee.amount);
-        formData.append('registrationFee[currency]', newEvent.registrationFee.currency);
         formData.append('targetAudience', newEvent.targetAudience);
         formData.append('isOnline', newEvent.isOnline);
         formData.append('onlineLink', newEvent.onlineLink || '');
@@ -170,12 +160,6 @@ const EventsManagement = () => {
               name: '',
               email: '',
               phone: ''
-            },
-            requiresRegistration: true,
-            capacity: '',
-            registrationFee: {
-              amount: 0,
-              currency: 'RWF'
             },
             requirements: [],
             tags: [],
@@ -254,8 +238,6 @@ const EventsManagement = () => {
       endTime: formatTimeInput(event.endTime || event.startTime || event.time || ''),
       location: safeLocation,
       organizer: safeOrganizer,
-      capacity: event.capacity || event.maxParticipants || '',
-      registrationFee: safeRegFee,
       requirements: event.requirements || [],
       tags: event.tags || [],
       targetAudience: event.targetAudience || 'All Youth',
@@ -296,10 +278,6 @@ const EventsManagement = () => {
         formData.append('organizer[name]', newEvent.organizer.name || '');
         formData.append('organizer[email]', newEvent.organizer.email || '');
         formData.append('organizer[phone]', newEvent.organizer.phone || '');
-        // fee
-        formData.append('capacity', newEvent.capacity || '');
-        formData.append('registrationFee[amount]', newEvent.registrationFee.amount || 0);
-        formData.append('registrationFee[currency]', newEvent.registrationFee.currency || 'RWF');
         formData.append('targetAudience', newEvent.targetAudience || 'All Youth');
         formData.append('isOnline', newEvent.isOnline);
         formData.append('onlineLink', newEvent.onlineLink || '');
@@ -319,8 +297,6 @@ const EventsManagement = () => {
           endTime: newEvent.endTime,
           location: newEvent.location,
           organizer: newEvent.organizer,
-          capacity: newEvent.capacity,
-          registrationFee: newEvent.registrationFee,
           targetAudience: newEvent.targetAudience,
           isOnline: newEvent.isOnline,
           onlineLink: newEvent.onlineLink,
@@ -497,24 +473,6 @@ const EventsManagement = () => {
                   <MapPinIcon className="h-4 w-4 mr-2" />
                   {typeof event.location === 'string' ? event.location : event.location?.address || 'Location TBD'}
                 </div>
-                <div className="flex items-center text-sm text-gray-500">
-                  <UsersIcon className="h-4 w-4 mr-2" />
-                  {event.registeredCount || 0}/{event.capacity || 0} participants
-                </div>
-              </div>
-              
-              {/* Progress Bar */}
-              <div className="mb-4">
-                <div className="flex justify-between text-xs text-gray-500 mb-1">
-                  <span>Registration Progress</span>
-                  <span>{event.capacity ? Math.round(((event.registeredCount || 0) / event.capacity) * 100) : 0}%</span>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${event.capacity ? ((event.registeredCount || 0) / event.capacity) * 100 : 0}%` }}
-                  ></div>
-                </div>
               </div>
               
               {/* Actions */}
@@ -595,24 +553,6 @@ const EventsManagement = () => {
                 </select>
               </div>
 
-              {/* Registration Requirements */}
-              <div>
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={newEvent.requiresRegistration}
-                    onChange={(e) => setNewEvent({...newEvent, requiresRegistration: e.target.checked})}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="text-sm font-medium text-gray-700">Requires Registration</span>
-                </label>
-                <p className="text-xs text-gray-500 mt-1">
-                  {newEvent.requiresRegistration 
-                    ? 'Users will see a "Register Now" button and can register for this event'
-                    : 'Users will not see a "Register Now" button - this is an open event'
-                  }
-                </p>
-              </div>
               
               {/* Date and Time */}
               <div className="grid grid-cols-2 gap-4">
@@ -769,31 +709,6 @@ const EventsManagement = () => {
                 </div>
               </div>
 
-              {/* Registration Fee */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Registration Fee (Amount)</label>
-                  <input
-                    type="number"
-                    value={newEvent.registrationFee.amount}
-                    onChange={(e) => setNewEvent({...newEvent, registrationFee: {...newEvent.registrationFee, amount: e.target.value}})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Enter fee amount"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Currency</label>
-                  <select
-                    value={newEvent.registrationFee.currency}
-                    onChange={(e) => setNewEvent({...newEvent, registrationFee: {...newEvent.registrationFee, currency: e.target.value}})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  >
-                    <option value="RWF">RWF</option>
-                    <option value="USD">USD</option>
-                    <option value="EUR">EUR</option>
-                  </select>
-                </div>
-              </div>
 
               {/* Online Event Options */}
               <div className="border-t pt-4">
@@ -933,12 +848,6 @@ const EventsManagement = () => {
                       name: '',
                       email: '',
                       phone: ''
-                    },
-                    requiresRegistration: true,
-                    capacity: '',
-                    registrationFee: {
-                      amount: 0,
-                      currency: 'RWF'
                     },
                     requirements: [],
                     tags: [],

@@ -3,7 +3,6 @@ import AdminSidebar from '../components/AdminSidebar';
 import Dashboard from '../components/Dashboard';
 import UsersManagement from '../components/UsersManagement';
 import EventsManagement from '../components/EventsManagement';
-import EventRegistrations from '../components/EventRegistrations';
 import LibraryManagement from '../components/LibraryManagement';
 import ContactManagement from '../components/ContactManagement';
 import DevotionsManagement from '../components/DevotionsManagement';
@@ -307,8 +306,6 @@ const Admin = () => {
         return <UsersManagement />;
       case 'events':
         return <EventsManagement />;
-      case 'registrations':
-        return <EventRegistrations />;
       case 'library':
         return <LibraryManagement />;
       case 'contact':

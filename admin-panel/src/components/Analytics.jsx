@@ -17,7 +17,6 @@ const Analytics = ({ onNavigate }) => {
   const [analyticsData, setAnalyticsData] = useState({
     users: { total: 0, growth: 0, trend: 'up' },
     events: { total: 0, upcoming: 0, completed: 0, participants: 0, avgAttendance: 0 },
-    registrations: { total: 0, pending: 0, approved: 0, rejected: 0 },
     library: { totalBooks: 0, categories: 0, downloads: 0 },
     announcements: { total: 0, published: 0, draft: 0 },
     devotions: { total: 0, published: 0, draft: 0 },
@@ -60,7 +59,6 @@ const Analytics = ({ onNavigate }) => {
       const [
         usersRes,
         eventsRes,
-        registrationsRes,
         booksRes,
         announcementsRes,
         devotionsRes,
@@ -69,7 +67,6 @@ const Analytics = ({ onNavigate }) => {
       ] = await Promise.all([
         adminApiService.getAllUsers().catch(() => ({ success: false, data: [] })),
         adminApiService.getAllEvents().catch(() => ({ success: false, data: [] })),
-        adminApiService.getAllRegistrations().catch(() => ({ success: false, data: [] })),
         adminApiService.getAllBooks().catch(() => ({ success: false, data: [] })),
         adminApiService.getAllAnnouncements().catch(() => ({ success: false, data: [] })),
         adminApiService.getAllDevotions().catch(() => ({ success: false, data: [] })),
@@ -79,7 +76,6 @@ const Analytics = ({ onNavigate }) => {
 
       const users = usersRes.success ? usersRes.data : [];
       const events = eventsRes.success ? eventsRes.data : [];
-      const registrations = registrationsRes.success ? registrationsRes.data : [];
       const books = booksRes.success ? booksRes.data : [];
       const announcements = announcementsRes.success ? announcementsRes.data : [];
       const devotions = devotionsRes.success ? devotionsRes.data : [];
@@ -95,9 +91,6 @@ const Analytics = ({ onNavigate }) => {
       const upcomingEvents = events.filter(event => getEventDate(event) > now);
       const completedEvents = events.filter(event => getEventDate(event) <= now);
       
-      const pendingRegistrations = registrations.filter(reg => reg.status === 'pending');
-      const approvedRegistrations = registrations.filter(reg => reg.status === 'confirmed');
-      const rejectedRegistrations = registrations.filter(reg => reg.status === 'cancelled');
       
       const publishedAnnouncements = announcements.filter(ann => ann.status === 'published');
       const draftAnnouncements = announcements.filter(ann => ann.status === 'draft');
@@ -118,14 +111,8 @@ const Analytics = ({ onNavigate }) => {
           total: events.length,
           upcoming: upcomingEvents.length,
           completed: completedEvents.length,
-          participants: registrations.length,
-          avgAttendance: events.length > 0 ? Math.round((registrations.length / Math.max(events.length, 1)) * 100) / 100 : 0
-        },
-        registrations: {
-          total: registrations.length,
-          pending: pendingRegistrations.length,
-          approved: approvedRegistrations.length,
-          rejected: rejectedRegistrations.length
+          participants: 0,
+          avgAttendance: 0
         },
         library: {
           totalBooks: books.length,
@@ -268,22 +255,6 @@ const Analytics = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Event Registrations</p>
-                <p className="text-2xl font-bold text-gray-900">{formatNumber(analyticsData.registrations.total)}</p>
-              </div>
-              <div className="p-3 rounded-full bg-purple-50">
-                <ChartBarIcon className="h-6 w-6 text-purple-600" />
-              </div>
-            </div>
-            <div className="mt-4">
-              <p className="text-sm text-gray-500">
-                {analyticsData.registrations.pending} pending approval
-              </p>
-            </div>
-          </div>
 
           <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
             <div className="flex items-center justify-between">
@@ -325,7 +296,7 @@ const Analytics = ({ onNavigate }) => {
             <div className="text-center">
               <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-2" />
               <p className="text-gray-500">Event Participation Chart</p>
-              <p className="text-sm text-gray-400">Monthly event registrations</p>
+              <p className="text-sm text-gray-400">Monthly event participation</p>
             </div>
           </div>
         </div>
@@ -465,7 +436,6 @@ const Analytics = ({ onNavigate }) => {
                 const iconMap = {
                   'event_created': '📅',
                   'user_registered': '👤',
-                  'event_registration': '🎫',
                   'book_added': '📚',
                   'announcement_created': '📢',
                   'devotion_created': '❤️',

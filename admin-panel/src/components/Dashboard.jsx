@@ -222,8 +222,6 @@ const Dashboard = ({ onNavigate }) => {
 
   const getActivityIcon = (type) => {
     switch (type) {
-      case 'registration':
-        return <CalendarIcon className="h-5 w-5 text-blue-600" />;
       case 'user':
         return <UsersIcon className="h-5 w-5 text-green-600" />;
       case 'event':

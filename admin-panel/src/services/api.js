@@ -304,27 +304,6 @@ class AdminApiService {
     });
   }
 
-  // Registrations API methods
-  async getAllRegistrations() {
-    return this.request('/registrations');
-  }
-
-  async getRegistrationById(id) {
-    return this.request(`/registrations/${id}`);
-  }
-
-  async updateRegistrationStatus(id, status) {
-    return this.request(`/registrations/${id}/status`, {
-      method: 'PUT',
-      body: JSON.stringify({ status })
-    });
-  }
-
-  async deleteRegistration(id) {
-    return this.request(`/registrations/${id}`, {
-      method: 'DELETE'
-    });
-  }
 
   // Devotions API methods
   async getAllDevotions() {
