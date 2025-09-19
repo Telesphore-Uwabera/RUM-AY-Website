@@ -178,9 +178,10 @@ export const createRegistration = async (req, res) => {
     // Send admin notification about new registration
     try {
       await sendAdminRegistrationNotification(newRegistration._id);
+      console.log('Admin notification sent successfully');
     } catch (emailError) {
       console.error('Failed to send admin notification:', emailError);
-      // Don't fail the registration if email fails
+      // Don't fail the registration if email fails - this is expected if email is not configured
     }
 
     res.status(201).json({

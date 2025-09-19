@@ -73,6 +73,11 @@ export const sendBulkRegistrationNotifications = async (registrationIds, notific
 // Send admin notification about new registration
 export const sendAdminRegistrationNotification = async (registrationId) => {
   try {
+    // Check if email configuration is available
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      console.log('Email configuration not available, skipping admin notification');
+      return { success: false, error: 'Email configuration not available' };
+    }
     const registration = await Registration.findById(registrationId)
       .populate('event', 'title startDate endDate location')
       .populate('user', 'name email phone club');
