@@ -78,7 +78,7 @@ const LatestNews = () => {
             Stay updated with the latest news and updates from AY Rwanda
           </p>
           {loading && <p className="text-blue-500 mt-2 text-sm sm:text-base">Loading news...</p>}
-          {error && <p className="text-red-500 mt-2 text-sm sm:text-base">Using sample news</p>}
+          {error && <p className="text-red-500 mt-2 text-sm sm:text-base">Unable to load news at this time</p>}
         </div>
         
         {displayNews.length > 0 ? (

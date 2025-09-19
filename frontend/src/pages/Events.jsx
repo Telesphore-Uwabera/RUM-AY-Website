@@ -100,7 +100,7 @@ const Events = () => {
   const mapEventsForDisplay = (categoryEvents, fallbackEvents, buttonColor) => {
     return categoryEvents.map(event => ({
       id: event._id,
-      image: event.images && event.images.length > 0 ? event.images[0].url : fallbackEvents[0],
+      image: event.images && event.images.length > 0 ? event.images[0].url : null,
       title: event.title,
       date: {
         day: new Date(event.startDate).getDate().toString(),
@@ -123,17 +123,17 @@ const Events = () => {
     {
       title: "Upcoming Events",
       color: "text-green-600",
-      events: mapEventsForDisplay(upcomingEvents, ['/20221227_175624.jpg'], "bg-green-600")
+      events: mapEventsForDisplay(upcomingEvents, [], "bg-green-600")
     },
     {
       title: "This Month",
       color: "text-blue-600",
-      events: mapEventsForDisplay(thisMonthEvents, ['/20221230_123722.jpg'], "bg-blue-600")
+      events: mapEventsForDisplay(thisMonthEvents, [], "bg-blue-600")
     },
     {
       title: "Past Events",
       color: "text-gray-600",
-      events: mapEventsForDisplay(pastEvents, ['/20221227_175934.jpg'], "bg-gray-600")
+      events: mapEventsForDisplay(pastEvents, [], "bg-gray-600")
     }
   ]
 

@@ -45,39 +45,12 @@ const YouthDevotions = () => {
     return () => clearInterval(interval)
   }, [])
 
-  // Fallback devotions if API fails
-  const fallbackDevotions = [
-    {
-      _id: 'fallback-1',
-      title: "Faith on Fire",
-      description: "Ignite your relationship with Jesus through powerful daily devotions designed specifically for young Adventists. Explore life's challenges and opportunities.",
-      image: "/20221227_175934.jpg"
-    },
-    {
-      _id: 'fallback-2',
-      title: "Walking with God", 
-      description: "Discover the joy of walking daily with God through practical spiritual disciplines and meaningful reflections.",
-      image: "/DSC_0649.JPG"
-    },
-    {
-      _id: 'fallback-3',
-      title: "Youth in Mission",
-      description: "Be inspired to live out your faith in practical ways that make a difference in your community and beyond.",
-      image: "/DSC_0677.JPG"
-    }
-  ]
-
-  // Use API devotions or fallback
-  const displayDevotions = devotions.length > 0 ? devotions : fallbackDevotions
+  // Use only API devotions - no fallback data
+  const displayDevotions = devotions
 
   const handleReadMore = (devotion) => {
-    if (devotion._id && devotion._id.startsWith('fallback')) {
-      // For fallback devotions, show a message
-      alert('This is a sample devotion. Real devotions will be available when the admin uploads content.')
-    } else {
-      // Toggle expanded state
-      setExpandedDevotion(expandedDevotion === devotion._id ? null : devotion._id)
-    }
+    // Toggle expanded state
+    setExpandedDevotion(expandedDevotion === devotion._id ? null : devotion._id)
   }
 
   // Get devotion image
@@ -122,7 +95,7 @@ const YouthDevotions = () => {
             Daily spiritual nourishment for young hearts and minds
           </p>
           {loading && <p className="text-green-500 mt-2 text-sm">Loading devotions...</p>}
-          {error && <p className="text-red-500 mt-2 text-sm">Using sample devotions</p>}
+          {error && <p className="text-red-500 mt-2 text-sm">Unable to load devotions at this time</p>}
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

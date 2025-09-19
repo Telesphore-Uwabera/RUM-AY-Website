@@ -6,11 +6,22 @@ const EventCard = ({ event }) => {
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
       <div className="relative">
-        <img
-          src={event.images?.[0]?.url || event.image}
-          alt={event.title}
-          className="w-full h-48 object-cover"
-        />
+        {event.images?.[0]?.url || event.image ? (
+          <img
+            src={event.images?.[0]?.url || event.image}
+            alt={event.title}
+            className="w-full h-48 object-cover"
+          />
+        ) : (
+          <div className="w-full h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+            <div className="text-center">
+              <svg className="w-12 h-12 text-blue-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <p className="text-blue-600 text-sm font-medium">Event</p>
+            </div>
+          </div>
+        )}
         
         {/* Date Badge */}
         <div className="absolute top-4 left-4">
