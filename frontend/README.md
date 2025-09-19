@@ -1,8 +1,8 @@
-# AY Rwanda Frontend
+# 🌐 AY Rwanda Frontend
 
-This is the frontend application for the AY Rwanda Website, built with React and Tailwind CSS.
+A modern, responsive frontend application for the Adventist Youth Rwanda website, built with React 18, Vite, and Tailwind CSS.
 
-## Features
+## ✨ Features
 
 - **Modern React 18** with hooks and functional components
 - **Responsive design** with Tailwind CSS
@@ -10,28 +10,36 @@ This is the frontend application for the AY Rwanda Website, built with React and
 - **Component-based architecture** for maintainability
 - **API integration** with backend services
 - **Mobile-first approach** for all devices
+- **Real-time data** synchronization
+- **Event registration** functionality
+- **Library management** with online reading
+- **Contact form** with validation
 
-## Pages & Components
+## 📱 Pages & Components
 
-### Pages
-- **Home** (`/`) - Main landing page with hero, welcome, devotions, events, and leader message
-- **Library** (`/library`) - Digital library with books, categories, and today's lesson
+### 🏠 Pages
+- **Home** (`/`) - Main landing page with hero, devotions, events, and announcements
+- **About** (`/about`) - Mission, vision, and team information
+- **Events** (`/events`) - Event listings and registration
+- **Library** (`/library`) - Digital library with books and categories
 - **Clubs** (`/clubs`) - Youth clubs and activities information
-- **Events** (`/events`) - Events management and registration
 - **Contact** (`/contact`) - Contact information and forms
 
-### Key Components
-- **Hero** - Image carousel with event highlights
-- **YouthDevotions** - Daily spiritual content
-- **UpcomingEvents** - Event cards with registration
+### 🧩 Key Components
+- **Hero** - Dynamic image carousel with event highlights
+- **YouthDevotions** - Daily spiritual content with auto-refresh
+- **UpcomingEvents** - Event cards with registration functionality
 - **LeaderMessage** - Message from AY Director
 - **FeaturedBooks** - Library book showcase
-- **VerseOfTheDay** - Daily Bible verse
+- **VerseOfTheDay** - Daily Bible verse with auto-refresh
+- **EventRegistrationForm** - Comprehensive event registration
+- **LibraryManagement** - Book browsing and online reading
+- **ContactForm** - Contact form with validation
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js (v14 or higher)
+- Node.js (v18 or higher)
 - npm or yarn
 
 ### Installation
@@ -41,15 +49,21 @@ This is the frontend application for the AY Rwanda Website, built with React and
    npm install
    ```
 
-2. **Start development server:**
+2. **Create environment file (optional):**
+   ```bash
+   # Create .env file
+   VITE_API_URL=https://rum-ay-website.vercel.app/api
+   ```
+
+3. **Start development server:**
    ```bash
    npm run dev
    ```
 
-3. **Access the application:**
-   Open http://localhost:3000 in your browser
+4. **Access the application:**
+   Open http://localhost:5173 in your browser
 
-## Development
+## 🛠️ Development
 
 ### Running the Application
 ```bash
@@ -61,66 +75,125 @@ npm run build
 
 # Preview production build
 npm run preview
+
+# Lint code
+npm run lint
 ```
 
 ### Project Structure
 ```
 frontend/
 ├── src/
-│   ├── components/     # Reusable UI components
-│   ├── pages/         # Page-level components
-│   ├── assets/        # Images and static files
-│   ├── App.jsx        # Main app component
-│   ├── main.jsx       # Entry point
-│   └── index.css      # Global styles
-├── index.html          # HTML template
-├── package.json        # Dependencies
-├── tailwind.config.js  # Tailwind configuration
-└── postcss.config.js   # PostCSS configuration
+│   ├── components/          # Reusable UI components
+│   │   ├── Hero.jsx        # Hero section with carousel
+│   │   ├── YouthDevotions.jsx # Daily devotions
+│   │   ├── UpcomingEvents.jsx # Event listings
+│   │   ├── LeaderMessage.jsx # Leader message section
+│   │   ├── FeaturedBooks.jsx # Book showcase
+│   │   ├── VerseOfTheDay.jsx # Daily Bible verse
+│   │   ├── EventRegistrationForm.jsx # Event registration
+│   │   ├── LibraryManagement.jsx # Library interface
+│   │   ├── ContactForm.jsx # Contact form
+│   │   └── ...             # Other components
+│   ├── pages/              # Page-level components
+│   │   ├── Home.jsx        # Home page
+│   │   ├── About.jsx       # About page
+│   │   ├── Events.jsx      # Events page
+│   │   ├── Library.jsx     # Library page
+│   │   ├── Clubs.jsx       # Clubs page
+│   │   └── Contact.jsx     # Contact page
+│   ├── services/           # API services
+│   │   └── api.js          # API service class
+│   ├── assets/             # Images and static files
+│   │   ├── images/         # Image assets
+│   │   └── ...             # Other assets
+│   ├── App.jsx             # Main app component
+│   ├── main.jsx            # Entry point
+│   └── index.css           # Global styles
+├── public/                 # Public assets
+│   ├── books/              # Book files
+│   ├── images/             # Public images
+│   └── ...                 # Other public files
+├── index.html              # HTML template
+├── package.json            # Dependencies and scripts
+├── tailwind.config.js      # Tailwind configuration
+├── vite.config.js          # Vite configuration
+└── README.md               # This file
 ```
 
-## API Integration
+## 🔌 API Integration
 
 The frontend connects to the backend API for dynamic content:
 
-- **Events**: `/api/events`
+### API Endpoints Used
+- **Events**: `/api/events`, `/api/events/:id`
+- **Registrations**: `/api/registrations`
 - **Announcements**: `/api/announcements`
-- **Devotions**: `/api/devotions`
-- **Verses**: `/api/verses`
+- **Devotions**: `/api/devotions/daily`
+- **Verses**: `/api/verses/daily`
+- **Books**: `/api/library`, `/api/library/:id/read`
+- **Contact**: `/api/contact`
+
+### API Service Configuration
+```javascript
+// Default API URL (can be overridden with environment variable)
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://rum-ay-website.vercel.app/api';
+```
 
 ### Environment Configuration
 Create a `.env` file in the frontend directory:
 ```env
-VITE_API_BASE_URL=http://localhost:5000
+VITE_API_URL=https://rum-ay-website.vercel.app/api
 VITE_API_TIMEOUT=10000
 ```
 
-## Styling
+## 🎨 Styling
 
 ### Tailwind CSS
 - **Utility-first** CSS framework
 - **Responsive design** with mobile-first approach
 - **Custom color scheme** for AY branding
 - **Component-based** styling approach
+- **Dark mode** support (if needed)
 
 ### Custom CSS
 - Global styles in `src/index.css`
 - Component-specific styles when needed
 - Responsive breakpoints for all screen sizes
+- Custom animations and transitions
 
-## Component Development
+### Color Scheme
+```css
+/* Primary Colors */
+--primary-blue: #1e40af
+--primary-dark: #1e3a8a
+--accent-gold: #f59e0b
+
+/* Background Colors */
+--bg-light: #f8fafc
+--bg-dark: #1e293b
+```
+
+## 🧩 Component Development
 
 ### Creating New Components
 1. Create component file in `src/components/`
 2. Export as default function
 3. Use Tailwind classes for styling
 4. Follow naming conventions (PascalCase)
+5. Add PropTypes or TypeScript for type safety
 
 ### Component Structure
 ```jsx
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 
 const ComponentName = ({ prop1, prop2 }) => {
+  const [state, setState] = useState('')
+  
+  useEffect(() => {
+    // Side effects
+  }, [])
+  
   return (
     <div className="bg-white rounded-lg shadow-md p-6">
       {/* Component content */}
@@ -131,88 +204,230 @@ const ComponentName = ({ prop1, prop2 }) => {
 export default ComponentName
 ```
 
-## State Management
+### Component Best Practices
+- Use functional components with hooks
+- Implement proper error boundaries
+- Add loading states for async operations
+- Use proper accessibility attributes
+- Follow responsive design principles
+
+## 📊 State Management
 
 Currently using React's built-in state management:
 - **useState** for local component state
 - **useEffect** for side effects and API calls
 - **Props** for parent-child communication
+- **Context API** for global state (if needed)
 
-Future enhancements may include:
-- Context API for global state
+### Future Enhancements
+- React Query for server state management
 - Redux Toolkit for complex state
-- React Query for server state
+- Zustand for lightweight state management
 
-## Performance Optimization
+## 🚀 Performance Optimization
 
+### Implemented Optimizations
 - **Code splitting** with React Router
 - **Lazy loading** for components
 - **Image optimization** with proper sizing
 - **Bundle analysis** with build tools
+- **Memoization** for expensive calculations
 
-## Testing
+### Performance Monitoring
+```bash
+# Analyze bundle size
+npm run build
+npx vite-bundle-analyzer dist
+```
 
-### Manual Testing
-- Test all routes and navigation
-- Verify responsive design on different devices
-- Check API integration and error handling
-- Validate form submissions and validation
+### Best Practices
+- Use React.memo for pure components
+- Implement proper key props for lists
+- Optimize images with proper formats
+- Minimize bundle size with tree shaking
+- Use dynamic imports for code splitting
 
-### Future Testing
+## 🧪 Testing
+
+### Manual Testing Checklist
+- [ ] Test all routes and navigation
+- [ ] Verify responsive design on different devices
+- [ ] Check API integration and error handling
+- [ ] Validate form submissions and validation
+- [ ] Test event registration flow
+- [ ] Verify library functionality
+- [ ] Check contact form submission
+
+### Future Testing Implementation
 - Unit tests with Jest and React Testing Library
 - Integration tests for API calls
 - E2E tests with Cypress or Playwright
+- Visual regression testing
+- Performance testing
 
-## Build & Deployment
+## 🚀 Build & Deployment
 
 ### Production Build
 ```bash
 npm run build
 ```
 
+### Build Optimization
+- Automatic code splitting
+- Tree shaking for unused code
+- Minification and compression
+- Asset optimization
+- Source map generation
+
 ### Deployment Options
-- **Vercel** - Recommended for React apps
-- **Netlify** - Easy deployment with Git integration
-- **GitHub Pages** - Free hosting for open source
-- **AWS S3 + CloudFront** - Scalable cloud hosting
 
-## Browser Support
+#### Vercel (Recommended)
+1. Connect GitHub repository
+2. Configure build settings:
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+   - Install Command: `npm install`
+3. Deploy automatically on push
 
-- **Modern browsers** (Chrome, Firefox, Safari, Edge)
-- **Mobile browsers** (iOS Safari, Chrome Mobile)
-- **IE11+** (with polyfills if needed)
+#### Netlify
+1. Connect GitHub repository
+2. Configure build settings
+3. Set environment variables if needed
+4. Deploy automatically
 
-## Contributing
+#### GitHub Pages
+1. Enable GitHub Pages in repository settings
+2. Use GitHub Actions for deployment
+3. Configure custom domain if needed
 
+### Environment Variables for Production
+```env
+VITE_API_URL=https://rum-ay-website.vercel.app/api
+VITE_APP_NAME=AY Rwanda
+VITE_APP_VERSION=1.0.0
+```
+
+## 🌐 Browser Support
+
+### Supported Browsers
+- **Modern browsers** (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
+- **Mobile browsers** (iOS Safari 14+, Chrome Mobile 90+)
+- **Progressive Web App** features supported
+
+### Polyfills
+- Automatic polyfills for older browsers via Vite
+- Custom polyfills for specific features if needed
+
+## 📱 Progressive Web App (PWA)
+
+### PWA Features (Future Implementation)
+- Service worker for offline functionality
+- Web app manifest for app-like experience
+- Push notifications
+- Background sync
+- App installation prompts
+
+## 🔧 Configuration Files
+
+### Vite Configuration (`vite.config.js`)
+```javascript
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    open: true
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: true
+  }
+})
+```
+
+### Tailwind Configuration (`tailwind.config.js`)
+```javascript
+module.exports = {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          blue: '#1e40af',
+          dark: '#1e3a8a'
+        }
+      }
+    }
+  },
+  plugins: []
+}
+```
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **Port conflicts**:
+   ```bash
+   # Change port in vite.config.js
+   server: { port: 3001 }
+   ```
+
+2. **API connection errors**:
+   - Check backend server status
+   - Verify API URL in environment variables
+   - Check CORS settings
+
+3. **Build failures**:
+   ```bash
+   # Clear cache and reinstall
+   rm -rf node_modules package-lock.json
+   npm install
+   ```
+
+4. **Styling issues**:
+   - Verify Tailwind configuration
+   - Check CSS import order
+   - Ensure proper class names
+
+### Debug Mode
+```bash
+# Enable debug logging
+DEBUG=true npm run dev
+```
+
+## 🤝 Contributing
+
+### Development Workflow
 1. Fork the repository
-2. Create a feature branch
+2. Create a feature branch: `git checkout -b feature/new-feature`
 3. Make your changes
 4. Test thoroughly
-5. Submit a pull request
+5. Commit with conventional commits: `git commit -m "feat: add new feature"`
+6. Push to your fork: `git push origin feature/new-feature`
+7. Submit a pull request
 
-### Code Style
+### Code Style Guidelines
 - Use functional components with hooks
 - Follow React best practices
 - Maintain consistent naming conventions
 - Add proper comments and documentation
+- Use Prettier for code formatting
+- Follow ESLint rules
 
-## Troubleshooting
+### Pull Request Guidelines
+- Provide clear description of changes
+- Include screenshots for UI changes
+- Test on multiple browsers/devices
+- Ensure all tests pass
+- Update documentation if needed
 
-### Common Issues
-- **Port conflicts**: Change port in `vite.config.js`
-- **API errors**: Check backend server and CORS settings
-- **Build failures**: Clear `node_modules` and reinstall
-- **Styling issues**: Verify Tailwind configuration
+## 📄 License
 
-### Getting Help
-- Check the backend API documentation
-- Review component examples in the codebase
-- Contact the development team
+This project is developed for Adventist Youth Rwanda Union Mission.
 
-## License
+## 📞 Support
 
-This project is licensed under the ISC License.
-
-## Support
-
-For support or questions, please contact the AY Rwanda development team.
+For support or questions, please contact:
+- **Developer**: Telesphore Uwabera
+- **Email**: telesphore91073@gmail.com
+- **GitHub**: [@Telesphore-Uwabera](https://github.com/Telesphore-Uwabera)
