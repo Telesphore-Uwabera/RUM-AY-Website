@@ -132,8 +132,11 @@ registrationSchema.index({ paymentStatus: 1 });
 registrationSchema.index({ registrationDate: -1 });
 registrationSchema.index({ 'registrationData.email': 1 });
 
-// Compound index to prevent duplicate registrations
-registrationSchema.index({ event: 1, user: 1 }, { unique: true });
+// Compound index to prevent duplicate registrations (only when user is not null)
+registrationSchema.index({ event: 1, user: 1 }, { unique: true, partialFilterExpression: { user: { $ne: null } } });
+
+// Compound index to prevent duplicate registrations by email for the same event
+registrationSchema.index({ event: 1, 'registrationData.email': 1 }, { unique: true });
 
 // Virtual for registration age
 registrationSchema.virtual('registrationAge').get(function() {

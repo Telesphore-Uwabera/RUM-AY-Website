@@ -4,8 +4,7 @@ const verseSchema = new mongoose.Schema({
   reference: {
     type: String,
     required: [true, 'Verse reference is required'],
-    trim: true,
-    unique: true
+    trim: true
   },
   text: {
     type: String,
@@ -98,7 +97,7 @@ const verseSchema = new mongoose.Schema({
 });
 
 // Indexes
-verseSchema.index({ reference: 1 });
+verseSchema.index({ reference: 1 }, { unique: true });
 verseSchema.index({ book: 1, chapter: 1 });
 verseSchema.index({ category: 1 });
 verseSchema.index({ theme: 1 });

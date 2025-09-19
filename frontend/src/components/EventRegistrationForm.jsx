@@ -11,6 +11,7 @@ const EventRegistrationForm = () => {
     email: '',
     phone: '',
     age: '',
+    gender: '',
     church: '',
     club: 'None',
     emergencyContact: '',
@@ -70,7 +71,7 @@ const EventRegistrationForm = () => {
           email: formData.email,
           phone: formData.phone,
           age: parseInt(formData.age),
-          gender: formData.gender || 'Other',
+          gender: formData.gender,
           club: formData.club || 'None',
           emergencyContact: {
             name: formData.emergencyContact,
@@ -266,6 +267,24 @@ const EventRegistrationForm = () => {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   />
+                </div>
+                <div>
+                  <label htmlFor="gender" className="block text-sm font-medium text-gray-700 mb-1">
+                    Gender *
+                  </label>
+                  <select
+                    id="gender"
+                    name="gender"
+                    required
+                    value={formData.gender}
+                    onChange={handleInputChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent"
+                  >
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
                 </div>
                 <div>
                   <label htmlFor="church" className="block text-sm font-medium text-gray-700 mb-1">

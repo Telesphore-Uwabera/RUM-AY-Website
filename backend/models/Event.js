@@ -215,7 +215,7 @@ eventSchema.methods.incrementViews = function() {
 
 // Instance method to update registration count
 eventSchema.methods.updateRegistrationCount = function() {
-  return mongoose.model('Registration').countDocuments({ event: this._id, status: 'confirmed' })
+  return mongoose.model('Registration').countDocuments({ event: this._id, status: 'Confirmed', isActive: true })
     .then(count => {
       this.registeredCount = count;
       return this.save();
