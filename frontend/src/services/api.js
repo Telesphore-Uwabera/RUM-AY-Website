@@ -451,21 +451,6 @@ class ApiService {
     });
   }
 
-  // Registration API methods
-  async createRegistration(registrationData) {
-    return this.request('/registrations', {
-      method: 'POST',
-      body: JSON.stringify(registrationData),
-    });
-  }
-
-  async getRegistrationsByEvent(eventId) {
-    return this.request(`/registrations/event/${eventId}`);
-  }
-
-  async getUserRegistrations() {
-    return this.request('/registrations/user');
-  }
 
   // Health check
   async healthCheck() {

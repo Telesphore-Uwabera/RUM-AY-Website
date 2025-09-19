@@ -129,12 +129,12 @@ A comprehensive admin panel for managing the Adventist Youth Rwanda website cont
 ## 🛠️ Development
 
 ### Running the Application
-```bash
+   ```bash
 # Development mode with hot reload
 npm run dev
 
 # Build for production
-npm run build
+   npm run build
 
 # Preview production build
 npm run preview

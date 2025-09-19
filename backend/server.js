@@ -18,7 +18,6 @@ import newsRoutes from './routes/news.js';
 import usersRoutes from './routes/users.js';
 import clubsRoutes from './routes/clubs.js';
 import libraryRoutes from './routes/library.js';
-import registrationsRoutes from './routes/registrations.js';
 import contactRoutes from './routes/contact.js';
 import activitiesRoutes from './routes/activities.js';
 import notificationsRoutes from './routes/notifications.js';
@@ -101,7 +100,6 @@ app.use('/api/news', newsRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/clubs', clubsRoutes);
 app.use('/api/library', libraryRoutes);
-app.use('/api/registrations', registrationsRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/activities', activitiesRoutes);
 app.use('/api/notifications', notificationsRoutes);
@@ -139,7 +137,6 @@ app.get('/', (req, res) => {
       
       // Community features
       clubs: '/api/clubs',
-      registrations: '/api/registrations',
       
       // Resources
       library: '/api/library',

@@ -196,7 +196,6 @@ export const createEvent = async (req, res) => {
       organizer: req.body.organizer || {},
       requiresRegistration: req.body.requiresRegistration === 'true',
       capacity: req.body.capacity,
-      registrationFee: req.body.registrationFee || { amount: 0, currency: 'RWF' },
       targetAudience: req.body.targetAudience,
       isOnline: req.body.isOnline === 'true',
       onlineLink: req.body.onlineLink,
@@ -391,35 +390,6 @@ export const deleteEvent = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Failed to delete event',
-      error: error.message
-    });
-  }
-};
-
-// Update event registration count
-export const updateEventRegistrationCount = async (req, res) => {
-  try {
-    const event = await Event.findById(req.params.id);
-
-    if (!event) {
-      return res.status(404).json({
-        success: false,
-        message: 'Event not found'
-      });
-    }
-
-    await event.updateRegistrationCount();
-
-    res.json({
-      success: true,
-      message: 'Event registration count updated successfully',
-      data: { registeredCount: event.registeredCount }
-    });
-  } catch (error) {
-    console.error('Update event registration count error:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Failed to update event registration count',
       error: error.message
     });
   }

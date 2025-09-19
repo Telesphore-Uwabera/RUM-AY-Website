@@ -23,8 +23,8 @@ import News from './pages/News'
 import NewsDetail from './pages/NewsDetail'
 import Contact from './pages/Contact'
 import About from './pages/About'
-import EventRegistrationForm from './components/EventRegistrationForm'
 import DevotionDetail from './components/DevotionDetail'
+import EventDetail from './components/EventDetail'
 
 // Club and PCM pages
 import PCM from './pages/PCM'
@@ -79,7 +79,7 @@ function App() {
           <Route path="/library" element={<PageLayout><Library /></PageLayout>} />
           <Route path="/clubs" element={<PageLayout><Clubs /></PageLayout>} />
           <Route path="/events" element={<PageLayout><Events /></PageLayout>} />
-          <Route path="/events/register/:eventId" element={<EventRegistrationForm />} />
+          <Route path="/events/:id" element={<EventDetail />} />
           <Route path="/news" element={<PageLayout><News /></PageLayout>} />
           <Route path="/news/:id" element={<NewsDetail />} />
           <Route path="/devotions/:id" element={<DevotionDetail />} />

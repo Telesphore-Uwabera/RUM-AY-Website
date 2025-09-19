@@ -74,25 +74,6 @@ const eventSchema = new mongoose.Schema({
     type: Number,
     min: [1, 'Capacity must be at least 1']
   },
-  registeredCount: {
-    type: Number,
-    default: 0
-  },
-  registrationDeadline: {
-    type: Date
-  },
-  registrationFee: {
-    amount: {
-      type: Number,
-      min: [0, 'Fee cannot be negative'],
-      default: 0
-    },
-    currency: {
-      type: String,
-      default: 'RWF'
-    },
-    includes: [String] // What's included in the fee
-  },
   requirements: [String], // What participants need to bring
   agenda: [{
     time: String,
@@ -191,14 +172,6 @@ eventSchema.virtual('duration').get(function() {
   return null;
 });
 
-// Virtual for registration status
-eventSchema.virtual('registrationStatus').get(function() {
-  if (!this.registrationDeadline) return 'Open';
-  const now = new Date();
-  if (now > this.registrationDeadline) return 'Closed';
-  if (this.capacity && this.registeredCount >= this.capacity) return 'Full';
-  return 'Open';
-});
 
 // Virtual for main image
 eventSchema.virtual('mainImage').get(function() {
@@ -213,14 +186,6 @@ eventSchema.methods.incrementViews = function() {
   return this.save();
 };
 
-// Instance method to update registration count
-eventSchema.methods.updateRegistrationCount = function() {
-  return mongoose.model('Registration').countDocuments({ event: this._id, status: 'Confirmed', isActive: true })
-    .then(count => {
-      this.registeredCount = count;
-      return this.save();
-    });
-};
 
 // Static method to find upcoming events
 eventSchema.statics.findUpcoming = function(limit = 10) {

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { canRegisterForEvent, getEventStatus, getEventStatusColor } from '../utils/eventUtils'
+import { getEventStatus, getEventStatusColor } from '../utils/eventUtils'
 
 const EventCard = ({ event }) => {
   return (
@@ -66,38 +66,14 @@ const EventCard = ({ event }) => {
           </span>
         </div>
         
-        {/* Registration Progress */}
-        {event.capacity && (
-          <div className="mb-4">
-            <div className="flex justify-between text-xs text-gray-500 mb-1">
-              <span>Registration Progress</span>
-              <span>{Math.round(((event.registeredCount || 0) / event.capacity) * 100)}%</span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div 
-                className="bg-green-600 h-2 rounded-full transition-all duration-300"
-                style={{ width: `${((event.registeredCount || 0) / event.capacity) * 100}%` }}
-              ></div>
-            </div>
-            <div className="text-xs text-gray-500 mt-1">
-              {event.registeredCount || 0} of {event.capacity} spots filled
-            </div>
-          </div>
-        )}
         
-        {/* Event Status Button */}
-        {canRegisterForEvent(event) ? (
-          <Link 
-            to={`/events/register/${event.id}`}
-            className={`block w-full ${event.buttonColor} text-white py-2 px-4 rounded-lg font-semibold hover:opacity-90 transition-opacity text-center`}
-          >
-            Register Now
-          </Link>
-        ) : (
-          <div className={`block w-full ${getEventStatusColor(event)} text-white py-2 px-4 rounded-lg font-semibold text-center cursor-not-allowed`}>
-            {event.requiresRegistration === false ? 'Open Event' : getEventStatus(event)}
-          </div>
-        )}
+        {/* View More Button */}
+        <Link 
+          to={`/events/${event.id}`}
+          className={`block w-full ${event.buttonColor} text-white py-2 px-4 rounded-lg font-semibold hover:opacity-90 transition-opacity text-center`}
+        >
+          View More
+        </Link>
       </div>
     </div>
   )
