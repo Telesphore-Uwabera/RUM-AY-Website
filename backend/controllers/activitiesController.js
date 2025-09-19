@@ -1,6 +1,5 @@
 import Event from '../models/Event.js';
 import User from '../models/User.js';
-import Registration from '../models/Registration.js';
 import Book from '../models/Book.js';
 import Announcement from '../models/Announcement.js';
 import Devotion from '../models/Devotion.js';
@@ -116,7 +115,6 @@ export const getActivitiesByDateRange = async (req, res) => {
     const [
       events,
       users,
-      registrations,
       books,
       announcements,
       devotions,
@@ -135,15 +133,6 @@ export const getActivitiesByDateRange = async (req, res) => {
         isActive: true 
       })
         .sort({ createdAt: -1 })
-        .limit(parseInt(limit)),
-
-      Registration.find({ 
-        registrationDate: { $gte: start, $lte: end },
-        isActive: true 
-      })
-        .populate('event', 'title')
-        .populate('user', 'name email')
-        .sort({ registrationDate: -1 })
         .limit(parseInt(limit)),
 
       Book.find({ 
@@ -227,31 +216,6 @@ export const getActivitiesByDateRange = async (req, res) => {
       });
     });
 
-    // Add event registrations
-    registrations.forEach(registration => {
-      // Skip if event or user is null (populate failed)
-      if (!registration.event || !registration.user) {
-        return;
-      }
-      
-      activities.push({
-        id: registration._id,
-        type: 'event_registration',
-        title: 'Event Registration',
-        description: `${getDisplayName(registration.user)} registered for "${registration.event.title}"`,
-        user: getDisplayName(registration.user),
-        timestamp: registration.registrationDate,
-        icon: 'ticket',
-        color: 'purple',
-        metadata: {
-          registrationId: registration._id,
-          eventId: registration.event._id,
-          eventTitle: registration.event.title,
-          userId: registration.user._id,
-          userName: getDisplayName(registration.user)
-        }
-      });
-    });
 
     // Add books
     books.forEach(book => {

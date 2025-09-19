@@ -234,7 +234,7 @@ const BookCard = ({ book, onReadOnline }) => {
   const handleDirectDownload = async (book) => {
     try {
       // Get the book details for download
-      const response = await fetch(`https://rum-ay-website.vercel.app/api/library/${book._id}/read`);
+      const response = await fetch(`http://localhost:5000/api/library/${book._id}/read`);
       const data = await response.json();
       
       if (data.success && data.downloadUrl) {

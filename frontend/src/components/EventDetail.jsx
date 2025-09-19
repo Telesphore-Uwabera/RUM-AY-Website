@@ -101,7 +101,7 @@ const EventDetail = () => {
                   {getEventStatus(event)}
                 </span>
                 {event.isFeatured && (
-                  <span className="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full text-sm font-semibold">
+                  <span className="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-full text-sm font-semibold mx-2">
                     Featured
                   </span>
                 )}
