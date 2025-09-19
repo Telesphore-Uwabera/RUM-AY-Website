@@ -110,17 +110,21 @@ export const getRegistrationById = async (req, res) => {
 // Create new registration (Public)
 export const createRegistration = async (req, res) => {
   try {
+    console.log('Registration request received:', { eventId: req.body.eventId, hasRegistrationData: !!req.body.registrationData });
     const { eventId, registrationData } = req.body;
 
     // Check if event exists
+    console.log('Checking if event exists:', eventId);
     const event = await Event.findById(eventId);
     if (!event) {
+      console.log('Event not found:', eventId);
       return res.status(404).json({
         success: false,
         error: 'Event not found',
         code: 'EVENT_NOT_FOUND'
       });
     }
+    console.log('Event found:', event.title);
 
     // Check if event requires registration
     if (!event.requiresRegistration) {
@@ -132,18 +136,21 @@ export const createRegistration = async (req, res) => {
     }
 
     // Check if user already registered for this event
+    console.log('Checking for existing registration with email:', registrationData.email);
     const existingRegistration = await Registration.findOne({ 
       event: eventId, 
       'registrationData.email': registrationData.email,
       isActive: true 
     });
     if (existingRegistration) {
+      console.log('Duplicate registration found');
       return res.status(400).json({
         success: false,
         error: 'User already registered for this event',
         code: 'ALREADY_REGISTERED'
       });
     }
+    console.log('No existing registration found, proceeding...');
 
     // Check if event is full
     const confirmedRegistrations = await Registration.countDocuments({ 
@@ -160,6 +167,7 @@ export const createRegistration = async (req, res) => {
     }
 
     // Create new registration
+    console.log('Creating new registration...');
     const newRegistration = new Registration({
       event: eventId,
       user: req.user?.id || null, // Allow null for public registrations
@@ -170,7 +178,9 @@ export const createRegistration = async (req, res) => {
       createdBy: req.user?.id || null
     });
 
+    console.log('Saving registration to database...');
     await newRegistration.save();
+    console.log('Registration saved successfully:', newRegistration._id);
 
     // Update event registration count
     await event.updateRegistrationCount();
