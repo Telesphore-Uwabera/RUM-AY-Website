@@ -84,7 +84,7 @@ SMTP_PASS=your_16_character_app_password
 
 ## **🚨 CRITICAL: Missing Environment Variables for Deployment**
 
-### **❌ Currently Missing from Render Deployment:**
+### **❌ Currently Missing from Vercel Deployment:**
 1. **ADMIN_EMAIL** - Admin notification recipients
 2. **EMAIL_FROM_NAME** - Sender display name
 3. **EMAIL_FROM_ADDRESS** - Sender email address
@@ -113,9 +113,9 @@ SMTP_PASS=your_16_character_app_password
 
 ---
 
-## **🔧 Render Deployment Steps**
+## **🔧 Vercel Deployment Steps**
 
-### **1. Add Missing Environment Variables in Render Dashboard:**
+### **1. Add Missing Environment Variables in Vercel Dashboard:**
 ```bash
 ADMIN_EMAIL=telesphore91073@gmail.com,uwaberatelesphore@gmail.com
 EMAIL_FROM_NAME=Adventist Youth Rwanda
@@ -132,7 +132,7 @@ JWT_SECRET=your_production_jwt_secret
 ```
 
 ### **3. Redeploy Application**
-- Render will automatically redeploy when environment variables are updated
+- Vercel will automatically redeploy when environment variables are updated
 
 ---
 
@@ -140,12 +140,12 @@ JWT_SECRET=your_production_jwt_secret
 
 ### **1. Test Email Health:**
 ```bash
-GET https://ayrwandadmin.onrender.com/api/test/email/health
+GET https://rum-ay-website.vercel.app/api/test/email/health
 ```
 
 ### **2. Test Email Sending:**
 ```bash
-POST https://ayrwandadmin.onrender.com/api/test/email
+POST https://rum-ay-website.vercel.app/api/test/email
 Content-Type: application/json
 
 {
@@ -155,7 +155,7 @@ Content-Type: application/json
 
 ### **3. Test Forgot Password:**
 ```bash
-POST https://ayrwandadmin.onrender.com/api/auth/forgot-password
+POST https://rum-ay-website.vercel.app/api/auth/forgot-password
 Content-Type: application/json
 
 {

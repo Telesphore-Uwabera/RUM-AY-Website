@@ -3,7 +3,7 @@ import fetch from 'node-fetch';
 const testProductionEndpoint = async () => {
   try {
     const bookId = '68cacbcf60bca114626666b0';
-    const endpoint = `https://ayrwandadmin.onrender.com/api/library/${bookId}/stream`;
+    const endpoint = `https://rum-ay-website.vercel.app/api/library/${bookId}/stream`;
     
     console.log('Testing production endpoint:', endpoint);
     

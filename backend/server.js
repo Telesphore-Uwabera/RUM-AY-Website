@@ -30,7 +30,7 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Trust proxy to correctly detect HTTPS via x-forwarded-proto on Render
+// Trust proxy to correctly detect HTTPS via x-forwarded-proto on Vercel
 app.set('trust proxy', 1);
 
 // Connect to MongoDB
