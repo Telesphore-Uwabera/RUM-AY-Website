@@ -74,9 +74,9 @@ router.get('/', getAllBooks);
 router.get('/featured', getFeaturedBooks);
 router.get('/category/:category', getBooksByCategory);
 router.get('/test-config', testCloudinaryConfig);
-router.get('/:id', getBookById);
 router.get('/:id/read', getBookForReading);
 router.get('/:id/stream', streamBook);
+router.get('/:id', getBookById);
 
 // Test routes
 router.post('/test-post', authenticate, requireAdmin, testPostEndpoint);

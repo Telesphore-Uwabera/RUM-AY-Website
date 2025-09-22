@@ -2,6 +2,7 @@ import Book from '../models/Book.js';
 import { uploadToCloudinary, deleteFromCloudinary, getOptimizedImageUrl } from '../config/cloudinary.js';
 import { notifyAdmins } from '../config/mailer.js';
 import { createNotification } from './notificationsController.js';
+import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -160,6 +161,14 @@ export const getAllBooks = async (req, res) => {
 export const getBookById = async (req, res) => {
   try {
     const { id } = req.params;
+    
+    // Validate ObjectId format
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid book ID format'
+      });
+    }
     
     const book = await Book.findById(id)
       .populate('uploadedBy', 'name email');
