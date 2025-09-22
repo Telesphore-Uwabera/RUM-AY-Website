@@ -348,7 +348,7 @@ export const uploadBook = async (req, res) => {
       category,
       language,
       pages: pages ? parseInt(pages) : undefined,
-      isbn,
+      isbn: isbn && isbn.trim() !== '' ? isbn.trim() : null,
       publishedYear: publishedYear ? parseInt(publishedYear) : undefined,
       tags: tags ? tags.split(',').map(tag => tag.trim()) : [],
       // Local asset paths (primary)
@@ -408,6 +408,32 @@ export const uploadBook = async (req, res) => {
   } catch (error) {
     console.error('❌ Upload book error:', error);
     console.error('Error stack:', error.stack);
+    
+    // Handle specific MongoDB errors
+    if (error.code === 11000) {
+      // Duplicate key error
+      const field = Object.keys(error.keyPattern)[0];
+      const value = error.keyValue[field];
+      
+      if (field === 'isbn') {
+        return res.status(400).json({
+          success: false,
+          message: `A book with ISBN "${value}" already exists. Please use a different ISBN or update the existing book.`,
+          error: 'Duplicate ISBN',
+          duplicateField: field,
+          duplicateValue: value
+        });
+      }
+      
+      return res.status(400).json({
+        success: false,
+        message: `A book with this ${field} already exists.`,
+        error: `Duplicate ${field}`,
+        duplicateField: field,
+        duplicateValue: value
+      });
+    }
+    
     res.status(500).json({
       success: false,
       message: 'Failed to upload book',

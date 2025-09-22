@@ -78,7 +78,8 @@ const bookSchema = new mongoose.Schema({
   isbn: {
     type: String,
     unique: true,
-    sparse: true // Allows multiple null values
+    sparse: true, // Allows multiple null values
+    default: null
   },
   publishedYear: {
     type: Number,
