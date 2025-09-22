@@ -58,7 +58,7 @@ const Header = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-2 lg:space-x-3">
+          <nav className="hidden md:flex space-x-1">
             <Link
               to="/"
               className={`nav-link px-4 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 ${
