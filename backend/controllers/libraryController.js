@@ -778,3 +778,33 @@ export const testCloudinaryConfig = async (req, res) => {
     });
   }
 };
+
+// Test POST endpoint without file uploads
+export const testPostEndpoint = async (req, res) => {
+  try {
+    console.log('🧪 Testing POST endpoint without file uploads');
+    console.log('Request body:', req.body);
+    console.log('Request headers:', req.headers);
+    console.log('Request files:', req.files);
+    console.log('User:', req.user ? req.user.email : 'No user');
+    
+    res.json({
+      success: true,
+      message: 'POST endpoint test successful',
+      data: {
+        body: req.body,
+        hasFiles: !!req.files,
+        fileCount: req.files ? Object.keys(req.files).length : 0,
+        user: req.user ? req.user.email : null,
+        timestamp: new Date().toISOString()
+      }
+    });
+  } catch (error) {
+    console.error('❌ POST endpoint test error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'POST endpoint test failed',
+      error: error.message
+    });
+  }
+};
