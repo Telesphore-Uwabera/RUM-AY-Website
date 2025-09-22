@@ -12,53 +12,83 @@ const __dirname = path.dirname(__filename);
 // Helper function to copy file to frontend assets and public directories
 const copyToFrontendAssets = async (fileBuffer, filename, subfolder = 'books') => {
   try {
-    // CRITICAL: Backend public directory is the primary location for serving files
-    const backendBooksPath = path.join(__dirname, '..', 'public', subfolder);
+    // Check if we're running on Vercel (serverless environment)
+    const isVercel = process.env.VERCEL === '1' || process.env.NODE_ENV === 'production';
     
-    // Ensure backend directory exists (this is critical)
-    await fs.promises.mkdir(backendBooksPath, { recursive: true });
-    
-    // Save to backend public directory (PRIMARY - this is what serves the files)
-    const backendBooksFilePath = path.join(backendBooksPath, filename);
-    await fs.promises.writeFile(backendBooksFilePath, fileBuffer);
-    
-    // Verify the file was actually written
-    const stats = await fs.promises.stat(backendBooksFilePath);
-    if (stats.size !== fileBuffer.length) {
-      throw new Error(`File size mismatch: expected ${fileBuffer.length}, got ${stats.size}`);
+    if (isVercel) {
+      // On Vercel, we can only write to /tmp directory
+      console.log('☁️ Running on Vercel - using /tmp directory for file storage');
+      const tmpPath = path.join('/tmp', subfolder);
+      
+      // Ensure tmp directory exists
+      await fs.promises.mkdir(tmpPath, { recursive: true });
+      
+      // Save to tmp directory
+      const tmpFilePath = path.join(tmpPath, filename);
+      await fs.promises.writeFile(tmpFilePath, fileBuffer);
+      
+      // Verify the file was actually written
+      const stats = await fs.promises.stat(tmpFilePath);
+      if (stats.size !== fileBuffer.length) {
+        throw new Error(`File size mismatch: expected ${fileBuffer.length}, got ${stats.size}`);
+      }
+      
+      console.log(`✅ File saved to Vercel tmp: ${tmpFilePath} (${stats.size} bytes)`);
+      
+      // Return a path that indicates it's in tmp
+      return `/tmp/${subfolder}/${filename}`;
+    } else {
+      // Local development - use the original logic
+      console.log('🏠 Running locally - using backend public directory');
+      
+      // CRITICAL: Backend public directory is the primary location for serving files
+      const backendBooksPath = path.join(__dirname, '..', 'public', subfolder);
+      
+      // Ensure backend directory exists (this is critical)
+      await fs.promises.mkdir(backendBooksPath, { recursive: true });
+      
+      // Save to backend public directory (PRIMARY - this is what serves the files)
+      const backendBooksFilePath = path.join(backendBooksPath, filename);
+      await fs.promises.writeFile(backendBooksFilePath, fileBuffer);
+      
+      // Verify the file was actually written
+      const stats = await fs.promises.stat(backendBooksFilePath);
+      if (stats.size !== fileBuffer.length) {
+        throw new Error(`File size mismatch: expected ${fileBuffer.length}, got ${stats.size}`);
+      }
+      
+      console.log(`✅ File saved to backend public: ${backendBooksFilePath} (${stats.size} bytes)`);
+      
+      // Try to copy to other locations (non-critical)
+      try {
+        const frontendAssetsPath = path.join(__dirname, '..', '..', 'frontend', 'src', 'assets', subfolder);
+        const adminAssetsPath = path.join(__dirname, '..', '..', 'admin-panel', 'src', 'assets', subfolder);
+        const frontendPublicPath = path.join(__dirname, '..', '..', 'frontend', 'public', subfolder);
+        const adminPublicPath = path.join(__dirname, '..', '..', 'admin-panel', 'public', subfolder);
+        
+        // Create directories
+        await fs.promises.mkdir(frontendAssetsPath, { recursive: true });
+        await fs.promises.mkdir(adminAssetsPath, { recursive: true });
+        await fs.promises.mkdir(frontendPublicPath, { recursive: true });
+        await fs.promises.mkdir(adminPublicPath, { recursive: true });
+        
+        // Copy to all locations
+        await Promise.all([
+          fs.promises.writeFile(path.join(frontendAssetsPath, filename), fileBuffer),
+          fs.promises.writeFile(path.join(adminAssetsPath, filename), fileBuffer),
+          fs.promises.writeFile(path.join(frontendPublicPath, filename), fileBuffer),
+          fs.promises.writeFile(path.join(adminPublicPath, filename), fileBuffer)
+        ]);
+        
+        console.log(`✅ File copied to all locations: ${filename}`);
+      } catch (copyError) {
+        console.warn('⚠️ Failed to copy to some locations (non-critical):', copyError.message);
+        // Don't throw - the main file is saved
+      }
+      
+      // Return the backend public path for serving
+      return `/public/${subfolder}/${filename}`;
     }
-    
-    console.log(`✅ File saved to backend public: ${backendBooksFilePath} (${stats.size} bytes)`);
-    
-    // Try to copy to other locations (non-critical)
-    try {
-      const frontendAssetsPath = path.join(__dirname, '..', '..', 'frontend', 'src', 'assets', subfolder);
-      const adminAssetsPath = path.join(__dirname, '..', '..', 'admin-panel', 'src', 'assets', subfolder);
-      const frontendPublicPath = path.join(__dirname, '..', '..', 'frontend', 'public', subfolder);
-      const adminPublicPath = path.join(__dirname, '..', '..', 'admin-panel', 'public', subfolder);
-      
-      // Create directories
-      await fs.promises.mkdir(frontendAssetsPath, { recursive: true });
-      await fs.promises.mkdir(adminAssetsPath, { recursive: true });
-      await fs.promises.mkdir(frontendPublicPath, { recursive: true });
-      await fs.promises.mkdir(adminPublicPath, { recursive: true });
-      
-      // Copy to all locations
-      await Promise.all([
-        fs.promises.writeFile(path.join(frontendAssetsPath, filename), fileBuffer),
-        fs.promises.writeFile(path.join(adminAssetsPath, filename), fileBuffer),
-        fs.promises.writeFile(path.join(frontendPublicPath, filename), fileBuffer),
-        fs.promises.writeFile(path.join(adminPublicPath, filename), fileBuffer)
-      ]);
-      
-      console.log(`✅ File copied to all locations: ${filename}`);
-    } catch (copyError) {
-      console.warn('⚠️ Failed to copy to some locations (non-critical):', copyError.message);
-      // Don't throw - the main file is saved
-    }
-    
-    // Return the backend public path for serving
-    return `/public/${subfolder}/${filename}`;
   } catch (error) {
     console.error('❌ CRITICAL ERROR copying file:', error);
     throw new Error(`Failed to save file locally: ${error.message}`);
@@ -224,14 +254,26 @@ export const uploadBook = async (req, res) => {
         });
       }
       
-      // Upload to Cloudinary as backup (optional)
+      // Upload to Cloudinary (critical on Vercel, backup on local)
       try {
         console.log('☁️ Uploading to Cloudinary...');
         bookFileData = await uploadToCloudinary(bookFile.buffer, 'ay-rwanda/books');
-        console.log('✅ Cloudinary backup uploaded:', bookFileData?.secure_url);
+        console.log('✅ Cloudinary uploaded:', bookFileData?.secure_url);
       } catch (error) {
-        console.error('⚠️ Cloudinary upload failed (non-critical):', error);
-        // Continue without Cloudinary - local file is the primary source
+        console.error('❌ Cloudinary upload failed:', error);
+        
+        // On Vercel, Cloudinary is critical for file access
+        const isVercel = process.env.VERCEL === '1' || process.env.NODE_ENV === 'production';
+        if (isVercel) {
+          return res.status(500).json({
+            success: false,
+            message: 'Failed to upload book to cloud storage. Please check your Cloudinary configuration.',
+            error: error.message
+          });
+        } else {
+          console.warn('⚠️ Cloudinary upload failed (non-critical on local):', error);
+          // Continue without Cloudinary on local - local file is the primary source
+        }
       }
     }
 
@@ -254,7 +296,8 @@ export const uploadBook = async (req, res) => {
       
       try {
         // Upload to Cloudinary as backup
-      coverImageData = await uploadToCloudinary(coverImage.buffer, 'ay-rwanda/covers');
+        console.log('☁️ Uploading cover to Cloudinary...');
+        coverImageData = await uploadToCloudinary(coverImage.buffer, 'ay-rwanda/covers');
         console.log('✅ Cover uploaded to Cloudinary:', coverImageData?.secure_url);
       } catch (error) {
         console.error('⚠️ Cloudinary cover upload failed (non-critical):', error);
