@@ -9,7 +9,8 @@ import {
   getBookForReading,
   streamBook,
   getBooksByCategory,
-  getFeaturedBooks
+  getFeaturedBooks,
+  testCloudinaryConfig
 } from '../controllers/libraryController.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
 import { parseFormData } from '../middleware/parseFormData.js';
@@ -53,6 +54,7 @@ const upload = multer({
 router.get('/', getAllBooks);
 router.get('/featured', getFeaturedBooks);
 router.get('/category/:category', getBooksByCategory);
+router.get('/test-config', testCloudinaryConfig);
 router.get('/:id', getBookById);
 router.get('/:id/read', getBookForReading);
 router.get('/:id/stream', streamBook);

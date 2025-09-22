@@ -746,3 +746,35 @@ export const getBooksByCategory = async (req, res) => {
     });
   }
 };
+
+// Test Cloudinary configuration
+export const testCloudinaryConfig = async (req, res) => {
+  try {
+    const config = {
+      cloud_name: process.env.CLOUDINARY_CLOUD_NAME ? '✅ Set' : '❌ Missing',
+      api_key: process.env.CLOUDINARY_API_KEY ? '✅ Set' : '❌ Missing',
+      api_secret: process.env.CLOUDINARY_API_SECRET ? '✅ Set' : '❌ Missing',
+      vercel: process.env.VERCEL === '1' ? '✅ Yes' : '❌ No',
+      node_env: process.env.NODE_ENV || 'undefined'
+    };
+    
+    console.log('🔍 Cloudinary configuration check:', config);
+    
+    res.json({
+      success: true,
+      message: 'Cloudinary configuration check',
+      config,
+      environment: {
+        vercel: process.env.VERCEL,
+        node_env: process.env.NODE_ENV
+      }
+    });
+  } catch (error) {
+    console.error('Cloudinary config test error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to test Cloudinary configuration',
+      error: error.message
+    });
+  }
+};
