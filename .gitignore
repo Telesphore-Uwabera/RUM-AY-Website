@@ -98,3 +98,6 @@ Thumbs.db
 
 # Uploads directory
 backend/uploads/
+
+# Local Netlify folder
+.netlify

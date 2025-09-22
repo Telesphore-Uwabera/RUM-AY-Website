@@ -161,15 +161,33 @@ export const getBookById = async (req, res) => {
 // Upload new book
 export const uploadBook = async (req, res) => {
   try {
+    console.log('📚 Upload book request received');
+    console.log('Request body:', req.body);
+    console.log('Request files:', req.files);
+    console.log('Request headers:', req.headers);
+    console.log('User:', req.user ? req.user.email : 'No user');
+    
     const { title, author, description, category, language, pages, isbn, publishedYear, tags } = req.body;
+    
+    // Validate required fields
+    if (!title || !author || !description || !category || !language) {
+      console.error('❌ Missing required fields:', { title, author, description, category, language });
+      return res.status(400).json({
+        success: false,
+        message: 'Missing required fields: title, author, description, category, and language are required'
+      });
+    }
     
     // Check if files are uploaded
     if (!req.files || !req.files.bookFile) {
+      console.error('❌ No book file provided');
       return res.status(400).json({
         success: false,
         message: 'Book file is required'
       });
     }
+
+    console.log('✅ Basic validation passed, processing files...');
 
     let bookFileData = null;
     let coverImageData = null;
@@ -179,10 +197,18 @@ export const uploadBook = async (req, res) => {
     // Process book file
     if (req.files.bookFile) {
       const bookFile = req.files.bookFile[0];
+      console.log('📄 Processing book file:', {
+        originalname: bookFile.originalname,
+        mimetype: bookFile.mimetype,
+        size: bookFile.size,
+        fieldname: bookFile.fieldname
+      });
       
       // Generate unique filename
       const fileExtension = bookFile.originalname.split('.').pop();
       const uniqueFilename = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExtension}`;
+      
+      console.log('📝 Generated filename:', uniqueFilename);
       
       // ALWAYS save local file first - this is critical for reliability
       try {
@@ -200,7 +226,8 @@ export const uploadBook = async (req, res) => {
       
       // Upload to Cloudinary as backup (optional)
       try {
-      bookFileData = await uploadToCloudinary(bookFile.buffer, 'ay-rwanda/books');
+        console.log('☁️ Uploading to Cloudinary...');
+        bookFileData = await uploadToCloudinary(bookFile.buffer, 'ay-rwanda/books');
         console.log('✅ Cloudinary backup uploaded:', bookFileData?.secure_url);
       } catch (error) {
         console.error('⚠️ Cloudinary upload failed (non-critical):', error);
@@ -259,6 +286,8 @@ export const uploadBook = async (req, res) => {
       });
     }
 
+    console.log('📝 Creating book document...');
+
     // Create book document
     const bookData = {
       title,
@@ -283,8 +312,18 @@ export const uploadBook = async (req, res) => {
       uploadedBy: req.user.id // Assuming user is authenticated
     };
 
+    console.log('📚 Book data prepared:', {
+      title: bookData.title,
+      author: bookData.author,
+      fileFormat: bookData.fileFormat,
+      fileSize: bookData.fileSize,
+      uploadedBy: bookData.uploadedBy
+    });
+
     const book = new Book(bookData);
     await book.save();
+
+    console.log('✅ Book saved successfully with ID:', book._id);
 
     res.status(201).json({
       success: true,
@@ -315,7 +354,8 @@ export const uploadBook = async (req, res) => {
       console.error('Failed to create book notification:', e.message);
     }
   } catch (error) {
-    console.error('Upload book error:', error);
+    console.error('❌ Upload book error:', error);
+    console.error('Error stack:', error.stack);
     res.status(500).json({
       success: false,
       message: 'Failed to upload book',
