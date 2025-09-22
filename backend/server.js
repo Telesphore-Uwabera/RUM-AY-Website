@@ -167,8 +167,17 @@ app.use('*', (req, res) => {
 
 // Error handler
 app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ error: 'Something went wrong!' });
+  console.error('❌ Unhandled error:', err);
+  console.error('Error stack:', err.stack);
+  console.error('Request URL:', req.url);
+  console.error('Request method:', req.method);
+  console.error('Request headers:', req.headers);
+  
+  res.status(500).json({ 
+    error: 'Something went wrong!',
+    message: err.message || 'Internal server error',
+    timestamp: new Date().toISOString()
+  });
 });
 
 // Start server
