@@ -24,7 +24,7 @@ const AdventurersClub = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-4 sm:mb-6 animate-slide-up">
             Adventurers Club
           </h1>
-          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4 text-justify">
             A magical journey for children aged 4–9 that builds faith, character, and family values. 
             Through fun activities, they learn about Jesus and healthy living in a safe, nurturing environment.
           </p>
@@ -197,7 +197,7 @@ const AdventurersClub = () => {
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Start Your Child's Adventure Today!</h2>
-          <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed text-justify">
             Give your child the gift of faith, friendship, and fun in a safe, nurturing environment where they can discover, learn, and grow.
           </p>
           <div className="flex justify-center">

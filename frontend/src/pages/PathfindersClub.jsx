@@ -24,7 +24,7 @@ const PathfindersClub = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-blue-600 to-teal-600 mb-4 sm:mb-6 animate-slide-up">
             Pathfinders Club
           </h1>
-          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4 text-justify">
             An exciting adventure for youth aged 10-15 that develops leadership, outdoor skills, and spiritual growth. 
             Through hands-on experiences, they discover their potential and build lasting friendships.
           </p>
@@ -246,7 +246,7 @@ const PathfindersClub = () => {
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-green-600 via-blue-600 to-teal-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Begin Your Pathfinding Journey!</h2>
-          <p className="text-xl text-green-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-green-100 mb-8 max-w-3xl mx-auto leading-relaxed text-justify">
             Join a community of adventurous youth who are discovering their potential, building lasting friendships, and growing in faith through exciting outdoor experiences.
           </p>
           <div className="flex justify-center">

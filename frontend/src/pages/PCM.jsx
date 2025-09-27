@@ -24,7 +24,7 @@ const PCM = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-600 mb-4 sm:mb-6 animate-slide-up">
             Public Campus Ministry
           </h1>
-          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4 text-justify">
             A dynamic ministry reaching out to students and young professionals in public campuses and workplaces. 
             Through innovative approaches, we share the gospel and build meaningful relationships in secular environments.
           </p>
@@ -245,7 +245,7 @@ const PCM = () => {
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Join Our Campus Ministry!</h2>
-          <p className="text-xl text-emerald-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-emerald-100 mb-8 max-w-3xl mx-auto leading-relaxed text-justify">
             Be part of a dynamic ministry that's reaching students and professionals in secular environments with the love of Christ and the hope of the gospel.
           </p>
           <div className="flex justify-center">

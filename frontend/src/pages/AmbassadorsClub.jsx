@@ -24,7 +24,7 @@ const AmbassadorsClub = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-orange-600 to-yellow-600 mb-4 sm:mb-6 animate-slide-up">
             Ambassadors Club
           </h1>
-          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4 text-justify">
             A prestigious leadership program for youth aged 16-21 that develops character, service, and spiritual maturity. 
             Through mentorship and leadership opportunities, they become role models and change-makers in their communities.
           </p>
@@ -246,7 +246,7 @@ const AmbassadorsClub = () => {
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-red-600 via-orange-600 to-yellow-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Become a Leader of Tomorrow!</h2>
-          <p className="text-xl text-red-100 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-red-100 mb-8 max-w-3xl mx-auto leading-relaxed text-justify">
             Join an elite group of young leaders who are developing the skills, character, and vision to make a positive impact in their communities and the world.
           </p>
           <div className="flex justify-center">
