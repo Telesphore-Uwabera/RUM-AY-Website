@@ -54,7 +54,7 @@ const MasterGuideClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🎓</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">About Our Club</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
               <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
                 The Master Guide Club is the highest level of youth leadership development for young adults aged 16 and above. This prestigious program focuses on developing master mentors who can guide and inspire the next generation of youth. Our members become certified leaders, spiritual mentors, and role models who are equipped to lead youth ministry programs and mentor young people.
@@ -85,7 +85,7 @@ const MasterGuideClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🎯</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">What We Do</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">What We Do</h2>
               </div>
               <div className="space-y-8">
                 <div className="grid md:grid-cols-2 gap-6">
@@ -159,7 +159,7 @@ const MasterGuideClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-indigo-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">⚡</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">Leadership Development</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Leadership Development</h2>
               </div>
               <div className="space-y-8">
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-pink-50 to-indigo-50 rounded-3xl border border-pink-200">
@@ -201,7 +201,7 @@ const MasterGuideClub = () => {
               <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full flex items-center justify-center mr-6">
                 <span className="text-4xl">🚀</span>
               </div>
-              <h2 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">
                 Master Guide Excellence Program
               </h2>
             </div>
@@ -245,7 +245,7 @@ const MasterGuideClub = () => {
 
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
-          <h2 className="text-4xl font-bold mb-6">Become a Master Guide!</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Become a Master Guide!</h2>
           <p className="text-xl text-indigo-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Join an elite group of master mentors who are shaping the future of youth ministry and developing the next generation of leaders through wisdom, guidance, and spiritual excellence.
           </p>

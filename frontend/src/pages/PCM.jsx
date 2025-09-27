@@ -53,7 +53,7 @@ const PCM = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🏫</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">About PCM</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">About PCM</h2>
               </div>
               <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
                 Public Campus Ministry (PCM) is a specialized outreach program designed to reach students and young professionals in secular environments. We understand the unique challenges and opportunities of sharing faith in public campuses, workplaces, and other secular settings. Our ministry focuses on building genuine relationships, demonstrating Christ's love through actions, and creating safe spaces for spiritual conversations.
@@ -84,7 +84,7 @@ const PCM = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🎯</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">Core Ministry Areas</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Core Ministry Areas</h2>
               </div>
               <div className="space-y-8">
                 <div className="grid md:grid-cols-2 gap-6">
@@ -158,7 +158,7 @@ const PCM = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">💎</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">Our Vision & Mission</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Our Vision & Mission</h2>
               </div>
               <div className="space-y-8">
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-emerald-50 rounded-3xl border border-blue-200">
@@ -200,7 +200,7 @@ const PCM = () => {
               <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-6">
                 <span className="text-4xl">🚀</span>
               </div>
-              <h2 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
                 Ministry Excellence Program
               </h2>
             </div>
@@ -244,7 +244,7 @@ const PCM = () => {
 
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
-          <h2 className="text-4xl font-bold mb-6">Join Our Campus Ministry!</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Join Our Campus Ministry!</h2>
           <p className="text-xl text-emerald-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Be part of a dynamic ministry that's reaching students and professionals in secular environments with the love of Christ and the hope of the gospel.
           </p>

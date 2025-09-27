@@ -54,7 +54,7 @@ const AmbassadorsClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">👑</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">About Our Club</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
               <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
                 The Ambassadors Club is the pinnacle of youth development for ages 16-21, focusing on advanced leadership, spiritual maturity, and community service. This is a critical age where young people are preparing for adulthood and developing their life mission. Our club provides mentorship, leadership opportunities, and a platform to make a positive impact in society.
@@ -85,7 +85,7 @@ const AmbassadorsClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🎯</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">What We Do</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">What We Do</h2>
               </div>
               <div className="space-y-8">
                 <div className="grid md:grid-cols-2 gap-6">
@@ -159,7 +159,7 @@ const AmbassadorsClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-yellow-500 to-red-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">⚡</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">Leadership Focus</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Leadership Focus</h2>
               </div>
               <div className="space-y-8">
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-yellow-50 to-red-50 rounded-3xl border border-yellow-200">
@@ -201,7 +201,7 @@ const AmbassadorsClub = () => {
               <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-6">
                 <span className="text-4xl">🚀</span>
               </div>
-              <h2 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
                 Leadership Excellence Program
               </h2>
             </div>
@@ -245,7 +245,7 @@ const AmbassadorsClub = () => {
 
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-red-600 via-orange-600 to-yellow-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
-          <h2 className="text-4xl font-bold mb-6">Become a Leader of Tomorrow!</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Become a Leader of Tomorrow!</h2>
           <p className="text-xl text-red-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Join an elite group of young leaders who are developing the skills, character, and vision to make a positive impact in their communities and the world.
           </p>

@@ -54,7 +54,7 @@ const AdventurersClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🌟</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">About Our Club</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
               <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
                 The Adventurers Club is designed specifically for children aged 4-9 years old. This is a crucial age where children are developing their understanding of the world, building friendships, and forming their character. Our club provides a safe, fun, and nurturing environment where children can grow spiritually, socially, and emotionally.
@@ -85,7 +85,7 @@ const AdventurersClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">🎨</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">What We Do</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">What We Do</h2>
               </div>
               <div className="space-y-8">
                 <div className="grid md:grid-cols-2 gap-6">
@@ -159,7 +159,7 @@ const AdventurersClub = () => {
                 <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center mr-4">
                   <span className="text-2xl">💎</span>
                 </div>
-                <h2 className="text-4xl font-bold text-gray-900">Our Core Values</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Our Core Values</h2>
               </div>
               <div className="space-y-8">
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-pink-50 to-red-50 rounded-3xl border border-pink-200">
@@ -196,7 +196,7 @@ const AdventurersClub = () => {
 
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
-          <h2 className="text-4xl font-bold mb-6">Start Your Child's Adventure Today!</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Start Your Child's Adventure Today!</h2>
           <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
             Give your child the gift of faith, friendship, and fun in a safe, nurturing environment where they can discover, learn, and grow.
           </p>
