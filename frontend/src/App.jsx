@@ -7,6 +7,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Sidebar from './components/Sidebar'
 import RightContent from './components/RightContent'
+import SEO from './components/SEO'
 
 // Home layout components
 import Hero from './components/Hero'
@@ -59,6 +60,37 @@ function PageLayout({ children, showRightContent = false }) {
 function Home() {
   return (
     <>
+      <SEO
+        title="Adventist Youth Rwanda – Youth Ministry Hub"
+        description="Connect with Adventist Youth Rwanda: discover upcoming events, daily devotions, leadership messages, and youth programs across the Rwanda Union Mission."
+        url="/"
+        keywords={[
+          'Adventist Youth Rwanda events',
+          'RUM AY devotions',
+          'Rwanda Union Mission youth ministry',
+          'Seventh-day Adventist youth Rwanda',
+          'Christian youth events Rwanda',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'Adventist Youth Rwanda Union Mission',
+          url: 'https://rum-ay-website.vercel.app/',
+          logo: 'https://rum-ay-website.vercel.app/Bible.webp',
+          sameAs: [
+            'https://www.facebook.com',
+            'https://www.youtube.com',
+          ],
+          description:
+            'Official digital platform for Adventist Youth Rwanda Union Mission delivering events, devotions, resources, and leadership updates.',
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'Customer Support',
+            email: 'info@ayrwanda.org',
+            areaServed: 'RW',
+          },
+        }}
+      />
       <Hero />
       <Welcome />
       <YouthDevotions />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import pcmImage from '../assets/PCM.jpg';
+import SEO from '../components/SEO';
 
 const PCM = () => {
   const navigate = useNavigate();
@@ -10,7 +11,38 @@ const PCM = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-cyan-50">
+    <>
+      <SEO
+        title="Public Campus Ministries (PCM) Rwanda"
+        description="Discover Adventist Youth Rwanda's Public Campus Ministries—supporting students and professionals on public campuses through evangelism, mentorship, and community engagement."
+        url="/pcm"
+        keywords={[
+          'Public Campus Ministries Rwanda',
+          'PCM Rwanda',
+          'Adventist PCM',
+          'Campus ministry Rwanda',
+          'Christian student ministry Rwanda',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'Adventist Youth Rwanda Public Campus Ministries',
+          url: 'https://rum-ay-website.vercel.app/pcm',
+          description:
+            'Adventist Youth Rwanda PCM equips students and professionals to share Christ on public campuses and workplaces.',
+          areaServed: 'RW',
+          memberOf: {
+            '@type': 'Organization',
+            name: 'Adventist Youth Rwanda Union Mission',
+          },
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'Ministry Inquiries',
+            email: 'info@ayrwandaunion.org',
+          },
+        }}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-cyan-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
         <div className="text-center mb-12 sm:mb-16 lg:mb-20 animate-fade-in">
@@ -258,7 +290,8 @@ const PCM = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

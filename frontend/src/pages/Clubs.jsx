@@ -1,10 +1,12 @@
 import React from 'react'
 import ClubCard from '../components/ClubCard'
+import SEO from '../components/SEO'
 
 const Clubs = () => {
   const clubs = [
     {
-      name: "Adventures",
+      name: "Adventurers",
+      slug: "adventurers",
       color: "text-blue-600",
       borderColor: "border-blue-600",
       image: "/20221227_175624.jpg",
@@ -14,6 +16,7 @@ const Clubs = () => {
     },
     {
       name: "Pathfinders",
+      slug: "pathfinders",
       color: "text-red-600",
       borderColor: "border-red-600",
       image: "/20221227_175934.jpg",
@@ -23,6 +26,7 @@ const Clubs = () => {
     },
     {
       name: "Ambassadors",
+      slug: "ambassadors",
       color: "text-red-800",
       borderColor: "border-red-800",
       image: "/20221230_123722.jpg",
@@ -32,6 +36,7 @@ const Clubs = () => {
     },
     {
       name: "Master Guide",
+      slug: "master-guide",
       color: "text-blue-900",
       borderColor: "border-blue-900",
       image: "/DSC_0649.JPG",
@@ -41,8 +46,35 @@ const Clubs = () => {
     }
   ]
 
+  const structuredClubs = clubs.map((club, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: club.name,
+    description: club.description,
+    url: `https://rum-ay-website.vercel.app/clubs/${club.slug}`,
+  }))
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <>
+      <SEO
+        title="Adventist Youth Clubs in Rwanda"
+        description="Discover Adventist Youth clubs in Rwanda Union Mission: Adventurers, Pathfinders, Ambassadors, Master Guide, and PCM programs for every age group."
+        url="/clubs"
+        keywords={[
+          'Adventist Youth clubs',
+          'Pathfinders Rwanda',
+          'Adventurers Rwanda',
+          'Master Guide Rwanda',
+          'Ambassadors Rwanda',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Adventist Youth Rwanda Clubs',
+          itemListElement: structuredClubs,
+        }}
+      />
+      <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="text-center mb-12">
@@ -57,7 +89,8 @@ const Clubs = () => {
           ))}
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 }
 

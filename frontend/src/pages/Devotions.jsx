@@ -10,6 +10,7 @@ import {
   UserIcon
 } from '@heroicons/react/24/outline';
 import apiService from '../services/api';
+import SEO from '../components/SEO';
 
 const Devotions = () => {
   const navigate = useNavigate();
@@ -131,8 +132,54 @@ const Devotions = () => {
     );
   }
 
+  const structuredDevotions = devotions
+    .filter((devotion) => devotion && devotion._id)
+    .slice(0, 10)
+    .map((devotion) => ({
+    '@type': 'Article',
+    headline: devotion.title,
+    datePublished: devotion.date || devotion.createdAt,
+    author: devotion.author
+      ? {
+          '@type': 'Person',
+          name: devotion.author.name || 'Adventist Youth Rwanda',
+        }
+      : {
+          '@type': 'Organization',
+          name: 'Adventist Youth Rwanda Union Mission',
+        },
+    image:
+      devotion.images && devotion.images.length > 0
+        ? devotion.images[0].url
+        : 'https://rum-ay-website.vercel.app/20221227_175934.jpg',
+    description: getDevotionExcerpt(devotion),
+    url: `https://rum-ay-website.vercel.app/devotions/${devotion._id}`,
+  }));
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
+    <>
+      <SEO
+        title="Youth Devotions – Daily Inspiration"
+        description="Read Adventist Youth Rwanda daily devotions tailored for Adventurers, Pathfinders, Ambassadors, Master Guides, and PCM leaders."
+        url="/devotions"
+        type="article"
+        keywords={[
+          'Adventist Youth devotions',
+          'RUM AY daily devotion',
+          'Christian youth devotion Rwanda',
+          'Seventh-day Adventist devotionals',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Adventist Youth Rwanda Devotions',
+          description:
+            'Daily and weekly devotionals for Adventist Youth Rwanda Union Mission members and leaders.',
+          url: 'https://rum-ay-website.vercel.app/devotions',
+          hasPart: structuredDevotions,
+        }}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="text-center mb-8">
@@ -318,7 +365,8 @@ const Devotions = () => {
           </div>
         )}
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

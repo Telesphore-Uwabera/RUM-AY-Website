@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import masterGuideImage from '../assets/Master-guide.png';
+import SEO from '../components/SEO';
 
 const MasterGuideClub = () => {
   const navigate = useNavigate();
@@ -10,7 +11,36 @@ const MasterGuideClub = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+    <>
+      <SEO
+        title="Master Guide Club Rwanda"
+        description="Advance your ministry calling with Adventist Youth Rwanda Master Guide Club—leadership certification, mentorship, and youth ministry impact for ages 16+."
+        url="/clubs/master-guide"
+        keywords={[
+          'Master Guide Rwanda',
+          'Adventist Master Guide',
+          'Youth mentor Rwanda',
+          'Christian leadership training Rwanda',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'EducationalOrganization',
+          name: 'Adventist Youth Rwanda Master Guide Club',
+          url: 'https://rum-ay-website.vercel.app/clubs/master-guide',
+          description:
+            'Master Guide Club equips young adults in Rwanda Union Mission to mentor Adventist youth through advanced leadership and ministry training.',
+          areaServed: 'RW',
+          parentOrganization: {
+            '@type': 'Organization',
+            name: 'Adventist Youth Rwanda Union Mission',
+          },
+          audience: {
+            '@type': 'PeopleAudience',
+            suggestedMinAge: 16,
+          },
+        }}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
         <div className="text-center mb-12 sm:mb-16 lg:mb-20 animate-fade-in">
@@ -259,7 +289,8 @@ const MasterGuideClub = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

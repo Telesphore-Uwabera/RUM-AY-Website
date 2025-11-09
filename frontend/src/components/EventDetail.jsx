@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import apiService from '../services/api'
 import { getEventStatus, getEventStatusColor } from '../utils/eventUtils'
+import SEO from './SEO'
 
 const EventDetail = () => {
   const { id } = useParams()
@@ -77,8 +78,81 @@ const EventDetail = () => {
     )
   }
 
+  const description =
+    event.description?.substring(0, 160) ||
+    'Discover details about this Adventist Youth Rwanda Union Mission event.'
+  const headline = event.title || 'Adventist Youth Rwanda Event'
+  const image =
+    event.images && event.images.length > 0
+      ? event.images[0].url
+      : 'https://rum-ay-website.vercel.app/Bible.webp'
+  const canonicalPath = `/events/${event.slug || event._id}`
+  const statusLabel = getEventStatus(event)
+  const statusSchemaMap = {
+    Upcoming: 'EventScheduled',
+    Ongoing: 'EventInProgress',
+    Past: 'EventCompleted',
+    Unknown: 'EventScheduled',
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <>
+      <SEO
+        title={headline}
+        description={description}
+        url={canonicalPath}
+        type="event"
+        image={image}
+        keywords={[
+          event.title,
+          event.eventType,
+          event.targetAudience,
+          statusLabel && `${statusLabel} Adventist Youth event`,
+          'Adventist Youth Rwanda event',
+        ].filter(Boolean)}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Event',
+          name: headline,
+          startDate: event.startDate,
+          endDate: event.endDate || event.startDate,
+          eventStatus: `https://schema.org/${statusSchemaMap[statusLabel] || 'EventScheduled'}`,
+          eventAttendanceMode: event.isOnline
+            ? 'https://schema.org/OnlineEventAttendanceMode'
+            : 'https://schema.org/OfflineEventAttendanceMode',
+          description,
+          image,
+          location: event.location
+            ? {
+                '@type': 'Place',
+                name: event.location.name || 'Rwanda Union Mission',
+                address: event.location.address || event.location.city || 'Rwanda',
+              }
+            : {
+                '@type': 'VirtualLocation',
+                url: event.onlineLink || 'https://rum-ay-website.vercel.app/events',
+              },
+          organizer: event.organizer
+            ? {
+                '@type': 'Organization',
+                name: event.organizer.name,
+                email: event.organizer.email,
+                telephone: event.organizer.phone,
+              }
+            : {
+                '@type': 'Organization',
+                name: 'Adventist Youth Rwanda Union Mission',
+              },
+          offers: {
+            '@type': 'Offer',
+            price: event.price || 0,
+            priceCurrency: 'RWF',
+            availability: 'https://schema.org/InStock',
+            url: `https://rum-ay-website.vercel.app${canonicalPath}`,
+          },
+        }}
+      />
+      <div className="min-h-screen bg-gray-50">
       {/* Header Section */}
       <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -376,7 +450,8 @@ const EventDetail = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 }
 

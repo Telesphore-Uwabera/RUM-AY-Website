@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeftIcon, CalendarIcon, UserIcon, HeartIcon, ShareIcon } from '@heroicons/react/24/outline';
 import apiService from '../services/api';
+import SEO from './SEO';
 
 const DevotionDetail = () => {
   const { id } = useParams();
@@ -107,8 +108,53 @@ const DevotionDetail = () => {
     );
   }
 
+  const description =
+    devotion.shortDescription ||
+    devotion.content?.substring(0, 160) ||
+    'Read this Adventist Youth Rwanda devotion for encouragement and spiritual growth.';
+  const heroImage =
+    devotion.images && devotion.images.length > 0
+      ? devotion.images[0].url
+      : 'https://rum-ay-website.vercel.app/20221227_175934.jpg';
+  const canonicalPath = `/devotions/${devotion.slug || devotion._id}`;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
+    <>
+      <SEO
+        title={devotion.title}
+        description={description}
+        url={canonicalPath}
+        type="article"
+        image={heroImage}
+        keywords={[
+          devotion.title,
+          devotion.category,
+          devotion.targetAudience,
+          'Adventist Youth devotion',
+          'Rwanda Union Mission devotion',
+        ].filter(Boolean)}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: devotion.title,
+          image: heroImage,
+          datePublished: devotion.date || devotion.createdAt,
+          dateModified: devotion.updatedAt || devotion.createdAt,
+          description,
+          author: devotion.author
+            ? {
+                '@type': 'Person',
+                name: devotion.author.name || devotion.author,
+              }
+            : {
+                '@type': 'Organization',
+                name: 'Adventist Youth Rwanda Union Mission',
+              },
+          articleSection: devotion.category || 'Devotions',
+          mainEntityOfPage: `https://rum-ay-website.vercel.app${canonicalPath}`,
+        }}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back Button */}
         <button
@@ -346,7 +392,8 @@ const DevotionDetail = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

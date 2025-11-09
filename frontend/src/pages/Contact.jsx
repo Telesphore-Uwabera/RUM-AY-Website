@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import apiService from '../services/api'
+import SEO from '../components/SEO'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -49,7 +50,35 @@ const Contact = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <>
+      <SEO
+        title="Contact Adventist Youth Rwanda"
+        description="Reach Adventist Youth Rwanda Union Mission for ministry inquiries, youth programs, and event information. Contact us by phone, email, or via the online form."
+        url="/contact"
+        type="website"
+        keywords={[
+          'Contact Adventist Youth Rwanda',
+          'AY Rwanda contact',
+          'Rwanda Union Mission youth ministry contact',
+          'Christian youth inquiries Rwanda',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          url: 'https://rum-ay-website.vercel.app/contact',
+          description:
+            'Get in touch with Adventist Youth Rwanda Union Mission for youth ministry information, events, and support.',
+          contactPoint: {
+            '@type': 'ContactPoint',
+            telephone: '+250788123456',
+            contactType: 'Customer Service',
+            email: 'info@ayrwandaunion.org',
+            areaServed: 'RW',
+            availableLanguage: ['English', 'French', 'Kinyarwanda'],
+          },
+        }}
+      />
+      <div className="min-h-screen bg-gray-50 py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -215,7 +244,8 @@ const Contact = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 }
 

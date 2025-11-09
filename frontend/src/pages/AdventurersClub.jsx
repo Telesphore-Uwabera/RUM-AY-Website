@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import adventurersImage from '../assets/adventurers.png';
+import SEO from '../components/SEO';
 
 const AdventurersClub = () => {
   const navigate = useNavigate();
@@ -10,7 +11,37 @@ const AdventurersClub = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <>
+      <SEO
+        title="Adventurers Club Rwanda"
+        description="Join the Adventurers Club in Rwanda Union Mission—fun, faith-filled experiences for children aged 4–9 to grow spiritually, socially, and physically."
+        url="/clubs/adventurers"
+        keywords={[
+          'Adventurers Club Rwanda',
+          'Adventist Adventurers Rwanda',
+          'Children ministry Rwanda',
+          'Seventh-day Adventist Adventurers',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'EducationalOrganization',
+          name: 'Adventist Youth Rwanda Adventurers Club',
+          url: 'https://rum-ay-website.vercel.app/clubs/adventurers',
+          description:
+            'Adventurers Club provides faith-based activities for children aged 4–9 within Adventist Youth Rwanda Union Mission.',
+          areaServed: 'RW',
+          parentOrganization: {
+            '@type': 'Organization',
+            name: 'Adventist Youth Rwanda Union Mission',
+          },
+          audience: {
+            '@type': 'PeopleAudience',
+            suggestedMinAge: 4,
+            suggestedMaxAge: 9,
+          },
+        }}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
         <div className="text-center mb-12 sm:mb-16 lg:mb-20 animate-fade-in">
@@ -210,7 +241,8 @@ const AdventurersClub = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

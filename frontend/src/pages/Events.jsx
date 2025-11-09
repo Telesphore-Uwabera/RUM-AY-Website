@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import EventCard from '../components/EventCard'
 import apiService from '../services/api'
+import SEO from '../components/SEO'
 
 const Events = () => {
   const [currentPage, setCurrentPage] = useState(0)
@@ -145,8 +146,52 @@ const Events = () => {
     setCurrentPage((prev) => (prev - 1 + eventPages.length) % eventPages.length)
   }
 
+  const structuredEvents = events
+    .filter((event) => event && event._id)
+    .slice(0, 10)
+    .map((event) => ({
+    '@type': 'Event',
+    name: event.title,
+    startDate: event.startDate,
+    endDate: event.endDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: event.location?.name || 'Rwanda Union Mission',
+      address: event.location?.address || event.location?.city || 'Rwanda',
+    },
+    image:
+      event.images && event.images.length > 0
+        ? event.images[0].url
+        : 'https://rum-ay-website.vercel.app/Bible.webp',
+    description: event.description,
+    url: `https://rum-ay-website.vercel.app/events/${event._id}`,
+  }))
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <>
+      <SEO
+        title="Upcoming Youth Events in Rwanda"
+        description="Explore Adventist Youth Rwanda events: conferences, trainings, outreach programs, and spiritual retreats happening across the Rwanda Union Mission."
+        url="/events"
+        keywords={[
+          'Adventist Youth events Rwanda',
+          'RUM AY conferences',
+          'Christian youth events Kigali',
+          'Rwanda Union Mission youth calendar',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Adventist Youth Rwanda Events',
+          description:
+            'Discover upcoming Adventist Youth Rwanda Union Mission events including trainings, community service, and worship experiences.',
+          url: 'https://rum-ay-website.vercel.app/events',
+          hasPart: structuredEvents,
+        }}
+      />
+      <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="text-center mb-12">
@@ -291,7 +336,8 @@ const Events = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 }
 

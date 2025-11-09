@@ -11,6 +11,7 @@ import {
   NewspaperIcon
 } from '@heroicons/react/24/outline'
 import apiService from '../services/api'
+import SEO from '../components/SEO'
 
 const NewsDetail = () => {
   const { id } = useParams()
@@ -148,8 +149,55 @@ const NewsDetail = () => {
     )
   }
 
+  const pageDescription =
+    newsItem.shortContent ||
+    (newsItem.content ? newsItem.content.substring(0, 160) : 'Read the latest Adventist Youth Rwanda news update.')
+
+  const featuredImage =
+    newsItem.images && newsItem.images.length > 0
+      ? newsItem.images[0].url
+      : 'https://rum-ay-website.vercel.app/Bible.webp'
+
+  const canonicalPath = `/news/${newsItem.slug || newsItem._id}`
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <>
+      <SEO
+        title={newsItem.title}
+        description={pageDescription}
+        url={canonicalPath}
+        type="article"
+        image={featuredImage}
+        keywords={[
+          newsItem.category,
+          `${newsItem.title} Adventist Youth Rwanda`,
+          'RUM AY news article',
+          'Seventh-day Adventist youth Rwanda news',
+        ].filter(Boolean)}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'NewsArticle',
+          headline: newsItem.title,
+          datePublished: newsItem.publishDate,
+          dateModified: newsItem.updatedAt || newsItem.publishDate,
+          description: pageDescription,
+          image: featuredImage,
+          author: {
+            '@type': 'Person',
+            name: newsItem.author?.name || 'Adventist Youth Rwanda',
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Adventist Youth Rwanda Union Mission',
+            logo: {
+              '@type': 'ImageObject',
+              url: 'https://rum-ay-website.vercel.app/Bible.webp',
+            },
+          },
+          mainEntityOfPage: `https://rum-ay-website.vercel.app${canonicalPath}`,
+        }}
+      />
+      <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white shadow-sm">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -325,6 +373,7 @@ const NewsDetail = () => {
         </article>
       </div>
     </div>
+  </>
   )
 }
 

@@ -10,6 +10,7 @@ import {
   ShareIcon
 } from '@heroicons/react/24/outline'
 import apiService from '../services/api'
+import SEO from '../components/SEO'
 
 const News = () => {
   const [newsItems, setNewsItems] = useState([])
@@ -67,8 +68,54 @@ const News = () => {
     return matchesSearch && matchesCategory && matchesPriority
   })
 
+  const structuredNews = filteredNews
+    .filter((item) => item && item._id)
+    .slice(0, 10)
+    .map((item) => ({
+    '@type': 'NewsArticle',
+    headline: item.title,
+    datePublished: item.publishDate,
+    dateModified: item.updatedAt || item.publishDate,
+    author: {
+      '@type': 'Person',
+      name: item.author?.name || 'Adventist Youth Rwanda',
+    },
+    image:
+      item.images && item.images.length > 0
+        ? item.images[0].url
+        : 'https://rum-ay-website.vercel.app/Bible.webp',
+    description: item.shortContent || item.content?.substring(0, 160),
+    mainEntityOfPage: `https://rum-ay-website.vercel.app/news/${item._id}`,
+  }))
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <>
+      <SEO
+        title="Adventist Youth Rwanda News"
+        description="Catch up on Adventist Youth Rwanda news stories, ministry updates, leadership messages, and testimonies from across the Rwanda Union Mission."
+        url="/news"
+        type="article"
+        keywords={[
+          'Adventist Youth Rwanda news',
+          'RUM AY updates',
+          'Seventh-day Adventist news Rwanda',
+          'Youth ministry stories Rwanda',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'NewsMediaOrganization',
+          name: 'Adventist Youth Rwanda Newsroom',
+          url: 'https://rum-ay-website.vercel.app/news',
+          description:
+            'Latest news and ministry updates from Adventist Youth Rwanda Union Mission.',
+          publisher: {
+            '@type': 'Organization',
+            name: 'Adventist Youth Rwanda Union Mission',
+          },
+          hasPart: structuredNews,
+        }}
+      />
+      <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -398,6 +445,8 @@ const News = () => {
         )}
       </div>
 
+      </div>
+
       <style jsx>{`
         @keyframes fadeIn {
           from { opacity: 0; transform: translateY(-10px); }
@@ -407,7 +456,7 @@ const News = () => {
           animation: fadeIn 0.3s ease-out;
         }
       `}</style>
-    </div>
+    </>
   )
 }
 

@@ -1,8 +1,47 @@
 import React from 'react'
+import SEO from '../components/SEO'
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16">
+    <>
+      <SEO
+        title="About Adventist Youth Rwanda"
+        description="Learn about the mission, vision, and leadership behind Adventist Youth Rwanda Union Mission. Discover our history and commitment to empowering young people."
+        url="/about"
+        type="article"
+        keywords={[
+          'About Adventist Youth Rwanda',
+          'AY Rwanda mission and vision',
+          'Rwanda Union Mission youth leadership',
+          'Seventh-day Adventist youth history Rwanda',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: 'About Adventist Youth Rwanda',
+          description:
+            'Adventist Youth Rwanda Union Mission empowers young people through spiritual growth, leadership training, and community service.',
+          url: 'https://rum-ay-website.vercel.app/about',
+          breadcrumb: {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://rum-ay-website.vercel.app/',
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'About',
+                item: 'https://rum-ay-website.vercel.app/about',
+              },
+            ],
+          },
+        }}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section - Bouncy and Energetic */}
         <div className="text-center mb-16">
@@ -260,7 +299,8 @@ const About = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 }
 
