@@ -1,6 +1,6 @@
 // src/App.jsx
 import React from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 
 // Shared components
 import Header from './components/Header'
@@ -46,12 +46,7 @@ function PageLayout({ children, showRightContent = false }) {
         <main className="flex-1">
           {children}
         </main>
-        {/* Show RightContent only on home page */}
-        {showRightContent && (
-          <div className="lg:w-64">
-            <RightContent />
-          </div>
-        )}
+        {/* RightContent is now fixed positioned, so we don't need it in the flex layout */}
       </div>
     </div>
   )
@@ -101,9 +96,14 @@ function Home() {
 }
 
 function App() {
+  const location = useLocation()
+  const isHomePage = location.pathname === '/'
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
+      {/* RightContent is fixed and appears in front of navigation - only on home page */}
+      {isHomePage && <RightContent />}
       <main className="min-h-[500px] pt-16 sm:pt-20 md:pt-24">
         <Routes>
           <Route path="/" element={<PageLayout showRightContent={true}><Home /></PageLayout>} />

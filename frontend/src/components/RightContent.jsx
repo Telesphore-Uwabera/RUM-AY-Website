@@ -52,7 +52,7 @@ const RightContent = () => {
   }
 
   return (
-    <div className="w-full md:w-64 bg-white p-6 shadow-xl rounded-lg">
+    <div className="fixed top-0 right-8 sm:right-10 md:right-12 lg:right-16 xl:right-20 w-64 h-screen overflow-y-auto bg-white shadow-2xl z-[60] pt-20 px-6 pb-6" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
       {/* Verse of the Day Box */}
       <div className="mb-8 bg-blue-900 p-4 rounded-lg text-white">
         <div className="flex items-center mb-2">
@@ -114,7 +114,7 @@ const RightContent = () => {
 
       {/* Announcement Detail Modal */}
       {showAnnouncementModal && selectedAnnouncement && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[70] p-4">
           <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
               {/* Modal Header */}
@@ -160,6 +160,11 @@ const RightContent = () => {
           </div>
         </div>
       )}
+      <style>{`
+        div[style*="scrollbarWidth"]::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
     </div>
   )
 }
