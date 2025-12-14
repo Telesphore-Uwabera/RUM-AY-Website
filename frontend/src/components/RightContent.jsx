@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { BookOpenIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 
@@ -55,7 +56,7 @@ const RightContent = () => {
       {/* Verse of the Day Box */}
       <div className="mb-8 bg-blue-900 p-4 rounded-lg text-white">
         <div className="flex items-center mb-2">
-          <span className="text-blue-200 mr-2">📖</span>
+          <BookOpenIcon className="w-5 h-5 text-blue-200 mr-2" />
           <h3 className="font-semibold text-white">Youth Verse of the Day</h3>
         </div>
         {loading ? (

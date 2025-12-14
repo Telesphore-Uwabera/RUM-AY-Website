@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { BookOpenIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
 
 const YouthDevotions = () => {
@@ -130,8 +131,8 @@ const YouthDevotions = () => {
                   </p>
                   {devotion.scripture && devotion.scripture.reference && (
                     <div className="mb-3">
-                      <p className="text-green-600 text-xs font-medium">
-                        📖 {devotion.scripture.reference}
+                      <p className="text-green-600 text-xs font-medium flex items-center">
+                        <BookOpenIcon className="w-3 h-3 mr-1" /> {devotion.scripture.reference}
                       </p>
                     </div>
                   )}

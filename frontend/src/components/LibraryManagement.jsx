@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { BookOpenIcon, ExclamationTriangleIcon, EyeIcon } from '@heroicons/react/24/solid';
+import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 import apiService from '../services/api';
 import BookReader from './BookReader';
 
@@ -184,7 +186,7 @@ const LibraryManagement = () => {
         {filteredBooks.length === 0 && !loading && (
           <div className="text-center py-16">
             <div className="bg-white rounded-2xl shadow-lg p-12 border border-blue-200">
-              <div className="text-6xl mb-4">📚</div>
+              <BookOpenIcon className="w-16 h-16 mx-auto mb-4 text-blue-500" />
               <h3 className="text-2xl font-bold text-blue-800 mb-4">No Books Available</h3>
               <p className="text-blue-600 text-lg">
                 We don't have any books in our library at the moment. Check back soon for spiritual resources!
@@ -197,7 +199,7 @@ const LibraryManagement = () => {
         {error && (
           <div className="text-center py-16">
             <div className="bg-white rounded-2xl shadow-lg p-12 border border-red-200">
-              <div className="text-6xl mb-4">⚠️</div>
+              <ExclamationTriangleIcon className="w-16 h-16 mx-auto mb-4 text-yellow-500" />
               <h3 className="text-2xl font-bold text-red-800 mb-4">Error Loading Books</h3>
               <p className="text-red-600 text-lg mb-4">{error}</p>
               <button
@@ -297,7 +299,7 @@ const BookCard = ({ book, onReadOnline }) => {
         ) : null}
         <div className="w-full h-48 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center" style={{display: 'none'}}>
           <div className="text-center">
-            <div className="text-4xl mb-2">📖</div>
+            <BookOpenIcon className="w-10 h-10 mb-2 text-blue-500" />
             <p className="text-gray-500 text-sm">No Cover</p>
           </div>
         </div>
@@ -335,7 +337,7 @@ const BookCard = ({ book, onReadOnline }) => {
 
         {/* Stats */}
         <div className="flex justify-center text-xs text-gray-500 mb-4">
-          <span>👁️ {book.views || 0} views</span>
+          <span className="flex items-center"><EyeIcon className="w-4 h-4 mr-1" /> {book.views || 0} views</span>
         </div>
 
         {/* Download Button */}

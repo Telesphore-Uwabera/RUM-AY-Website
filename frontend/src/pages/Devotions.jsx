@@ -7,7 +7,8 @@ import {
   ShareIcon,
   EyeIcon,
   CalendarIcon,
-  UserIcon
+  UserIcon,
+  BookOpenIcon
 } from '@heroicons/react/24/outline';
 import apiService from '../services/api';
 import SEO from '../components/SEO';
@@ -324,8 +325,8 @@ const Devotions = () => {
 
                   {devotion.scripture && devotion.scripture.reference && (
                     <div className="mb-4 p-3 bg-purple-50 rounded-lg">
-                      <p className="text-purple-700 text-sm font-medium">
-                        📖 {devotion.scripture.reference}
+                      <p className="text-purple-700 text-sm font-medium flex items-center">
+                        <BookOpenIcon className="w-4 h-4 mr-1" /> {devotion.scripture.reference}
                       </p>
                     </div>
                   )}

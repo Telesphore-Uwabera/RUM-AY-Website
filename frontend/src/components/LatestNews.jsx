@@ -53,20 +53,8 @@ const LatestNews = () => {
   }
 
   const getCategoryIcon = (category) => {
-    switch (category) {
-      case 'Events':
-        return '🎉'
-      case 'Ministry':
-        return '⛪'
-      case 'Community':
-        return '🤝'
-      case 'Youth':
-        return '👥'
-      case 'Leadership':
-        return '👑'
-      default:
-        return '📰'
-    }
+    // Return empty string - icons will be handled by component
+    return ''
   }
 
   return (
@@ -92,7 +80,7 @@ const LatestNews = () => {
                   {/* Category and Priority */}
                   <div className="flex items-center justify-between mb-3 sm:mb-4">
                     <div className="flex items-center space-x-2">
-                      <span className="text-lg sm:text-2xl">{getCategoryIcon(newsItem.category)}</span>
+                      <span className="text-lg sm:text-2xl"></span>
                       <span className="text-xs sm:text-sm font-medium text-blue-600 bg-blue-100 px-2 sm:px-3 py-1 rounded-full">
                         {newsItem.category}
                       </span>
@@ -187,7 +175,7 @@ const LatestNews = () => {
         ) : (
           <div className="text-center py-16">
             <div className="bg-white rounded-2xl shadow-lg p-12 border border-blue-200">
-              <div className="text-6xl mb-4">📰</div>
+              <NewspaperIcon className="w-16 h-16 mx-auto mb-4 text-blue-500" />
               <h3 className="text-2xl font-bold text-blue-800 mb-4">No News Available</h3>
               <p className="text-blue-600 text-lg">
                 We don't have any news at the moment. Check back soon for updates!

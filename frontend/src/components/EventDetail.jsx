@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { CalendarIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
 import { getEventStatus, getEventStatusColor } from '../utils/eventUtils'
 import SEO from './SEO'
@@ -64,7 +65,7 @@ const EventDetail = () => {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-6xl mb-4">📅</div>
+          <CalendarIcon className="w-16 h-16 mx-auto mb-4 text-orange-500" />
           <h2 className="text-2xl font-bold text-orange-800 mb-4">Event Not Found</h2>
           <p className="text-orange-600 mb-6">The event you're looking for doesn't exist or has been removed.</p>
           <Link 

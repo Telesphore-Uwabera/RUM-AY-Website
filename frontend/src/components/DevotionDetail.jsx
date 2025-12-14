@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeftIcon, CalendarIcon, UserIcon, HeartIcon, ShareIcon } from '@heroicons/react/24/outline';
+import { ArrowLeftIcon, CalendarIcon, UserIcon, HeartIcon, ShareIcon, BookOpenIcon, AdjustmentsHorizontalIcon, EyeIcon } from '@heroicons/react/24/outline';
 import apiService from '../services/api';
 import SEO from './SEO';
 
@@ -203,7 +203,7 @@ const DevotionDetail = () => {
             {devotion.scripture && devotion.scripture.reference && (
               <div className="mb-8 p-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border-l-4 border-purple-500">
                 <h3 className="text-lg font-semibold text-purple-800 mb-3 flex items-center">
-                  <span className="mr-2">📖</span>
+                  <BookOpenIcon className="w-5 h-5 mr-2" />
                   Scripture Reading
                 </h3>
                 <p className="text-purple-700 font-medium mb-3">{devotion.scripture.reference}</p>
@@ -279,7 +279,7 @@ const DevotionDetail = () => {
             {devotion.actionSteps && devotion.actionSteps.length > 0 && (
               <div className="mt-8 p-6 bg-orange-50 rounded-xl">
                 <h3 className="text-lg font-semibold text-orange-800 mb-4 flex items-center">
-                  <span className="mr-2">🎯</span>
+                  <AdjustmentsHorizontalIcon className="w-5 h-5 mr-2" />
                   Action Steps
                 </h3>
                 <ul className="space-y-2">
@@ -342,7 +342,7 @@ const DevotionDetail = () => {
                 </div>
                 <div className="text-sm text-gray-500">
                   {devotion.views > 0 && (
-                    <span className="mr-4">👁️ {devotion.views} views</span>
+                    <span className="mr-4 flex items-center"><EyeIcon className="w-4 h-4 mr-1" /> {devotion.views} views</span>
                   )}
                   Published on {new Date(devotion.date || devotion.createdAt).toLocaleDateString()}
                 </div>

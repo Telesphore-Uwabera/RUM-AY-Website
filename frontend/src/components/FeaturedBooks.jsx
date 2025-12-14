@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { BookOpenIcon, StarIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
 
 const FeaturedBooks = ({ searchTerm, activeCategory }) => {
@@ -53,7 +54,7 @@ const FeaturedBooks = ({ searchTerm, activeCategory }) => {
   if (error) {
     return (
       <div className="text-center py-12">
-        <div className="text-6xl mb-4">📚</div>
+        <BookOpenIcon className="w-16 h-16 mx-auto mb-4 text-blue-500" />
         <h3 className="text-xl font-semibold text-gray-700 mb-2">Unable to load books</h3>
         <p className="text-gray-500">{error}</p>
       </div>
@@ -78,7 +79,7 @@ const FeaturedBooks = ({ searchTerm, activeCategory }) => {
           className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 transform hover:scale-105 transition-all duration-300 hover:shadow-xl"
         >
           <div className="p-6">
-            <div className="text-4xl mb-4 text-center">📖</div>
+            <BookOpenIcon className="w-10 h-10 mx-auto mb-4 text-blue-500" />
             <h3 className="text-xl font-bold text-blue-900 mb-2 line-clamp-2">{book.title}</h3>
             <p className="text-gray-600 mb-3 font-medium">{book.author}</p>
             <p className="text-gray-600 mb-4 leading-relaxed text-sm line-clamp-3">
@@ -88,10 +89,10 @@ const FeaturedBooks = ({ searchTerm, activeCategory }) => {
             {/* Book Meta Info */}
             <div className="flex items-center justify-between mb-4 text-sm text-gray-500">
               <div className="flex items-center">
-                <span className="text-yellow-500 mr-1">⭐</span>
+                <StarIcon className="w-4 h-4 text-yellow-500 mr-1" />
                 <span>{book.rating || '4.5'}</span>
               </div>
-              <span>📖 {book.readTime || '2 hours'}</span>
+              <span className="flex items-center"><BookOpenIcon className="w-4 h-4 mr-1" /> {book.readTime || '2 hours'}</span>
             </div>
             
             <div className="flex items-center justify-between">

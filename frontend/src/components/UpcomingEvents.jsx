@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { CalendarIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
 import { getEventStatus, getEventStatusColor } from '../utils/eventUtils'
 
@@ -178,7 +179,7 @@ const UpcomingEvents = () => {
         ) : (
           <div className="text-center py-16">
             <div className="bg-white rounded-2xl shadow-lg p-12 border border-orange-200">
-              <div className="text-6xl mb-4">📅</div>
+              <CalendarIcon className="w-16 h-16 mx-auto mb-4 text-orange-500" />
               <h3 className="text-2xl font-bold text-orange-800 mb-4">No Upcoming Events</h3>
               <p className="text-orange-600 text-lg">
                 We don't have any upcoming events at the moment. Check back soon for exciting new activities!

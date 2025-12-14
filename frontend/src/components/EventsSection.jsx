@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { CalendarIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
 
 const EventsSection = () => {
@@ -60,7 +61,7 @@ const EventsSection = () => {
             {events.map((event) => (
               <div key={event._id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
                 <div className="p-6">
-                  <div className="text-4xl mb-4 text-center">📅</div>
+                  <CalendarIcon className="w-10 h-10 mx-auto mb-4 text-blue-500" />
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{event.title}</h3>
                   <div className="text-blue-900 font-semibold mb-2">
                     {new Date(event.startDate).toLocaleDateString()}

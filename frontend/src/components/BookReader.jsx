@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { BookOpenIcon, EyeIcon } from '@heroicons/react/24/solid';
+import { DocumentIcon, ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 import apiService from '../services/api';
 
 const BookReader = ({ bookId, onClose }) => {
@@ -200,7 +202,7 @@ const BookReader = ({ bookId, onClose }) => {
           {book.fileFormat === 'pdf' ? (
             <div className="flex-1 bg-gray-100 flex items-center justify-center">
               <div className="text-center p-8">
-                <div className="text-6xl mb-4">📄</div>
+                <DocumentIcon className="w-16 h-16 mx-auto mb-4 text-gray-500" />
                 <h3 className="text-xl font-semibold text-gray-700 mb-2">PDF Document</h3>
                 <p className="text-gray-600 mb-6">Choose how you'd like to access this PDF:</p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -208,13 +210,13 @@ const BookReader = ({ bookId, onClose }) => {
                     onClick={handleDownload}
                     className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center"
                   >
-                    💾 Download PDF
+                    <ArrowDownTrayIcon className="w-4 h-4 mr-2" /> Download PDF
                   </button>
                   <button
                     onClick={handleReadOnline}
                     className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center"
                   >
-                    📖 Read Online
+                    <span className="flex items-center"><BookOpenIcon className="w-4 h-4 mr-1" /> Read Online</span>
                   </button>
                 </div>
               </div>
@@ -223,7 +225,7 @@ const BookReader = ({ bookId, onClose }) => {
             /* Other file formats */
             <div className="flex-1 bg-gray-100 flex items-center justify-center">
               <div className="text-center p-8">
-                <div className="text-6xl mb-4">📄</div>
+                <DocumentIcon className="w-16 h-16 mx-auto mb-4 text-gray-500" />
                 <h3 className="text-xl font-semibold text-gray-700 mb-2">
                   {book.fileFormat?.toUpperCase()} Document
                 </h3>
@@ -233,13 +235,13 @@ const BookReader = ({ bookId, onClose }) => {
                     onClick={handleDownload}
                     className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-semibold flex items-center justify-center"
                   >
-                    💾 Download {book.fileFormat?.toUpperCase()}
+                    <ArrowDownTrayIcon className="w-4 h-4 mr-2" /> Download {book.fileFormat?.toUpperCase()}
                   </button>
                   <button
                     onClick={handleReadOnline}
                     className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center"
                   >
-                    📖 Read Online
+                    <span className="flex items-center"><BookOpenIcon className="w-4 h-4 mr-1" /> Read Online</span>
                   </button>
                 </div>
               </div>
@@ -251,9 +253,9 @@ const BookReader = ({ bookId, onClose }) => {
         <div className="p-4 bg-gray-50 border-t border-gray-200">
         <div className="flex items-center justify-between text-sm text-gray-600">
           <div className="flex items-center space-x-4">
-            <span>👁️ {book.views || 0} views</span>
-            <span>📄 {book.fileFormat?.toUpperCase()}</span>
-            {book.fileSizeMB && <span>💾 {book.fileSizeMB} MB</span>}
+            <span className="flex items-center"><EyeIcon className="w-4 h-4 mr-1" /> {book.views || 0} views</span>
+            <span className="flex items-center"><DocumentIcon className="w-4 h-4 mr-1" /> {book.fileFormat?.toUpperCase()}</span>
+            {book.fileSizeMB && <span className="flex items-center"><ArrowDownTrayIcon className="w-4 h-4 mr-1" /> {book.fileSizeMB} MB</span>}
           </div>
           <div className="flex items-center space-x-2">
             <span>Category: {book.category}</span>

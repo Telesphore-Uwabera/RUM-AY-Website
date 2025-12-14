@@ -2,6 +2,20 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import pcmImage from '../assets/PCM.jpg';
 import SEO from '../components/SEO';
+import {
+  BuildingOfficeIcon,
+  AdjustmentsHorizontalIcon,
+  UserGroupIcon,
+  BookOpenIcon,
+  PaintBrushIcon,
+  BoltIcon,
+  SparklesIcon,
+  EyeIcon,
+  RocketLaunchIcon,
+  TrophyIcon,
+  GlobeAltIcon,
+  FireIcon
+} from '@heroicons/react/24/solid';
 
 const PCM = () => {
   const navigate = useNavigate();
@@ -83,7 +97,7 @@ const PCM = () => {
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
                 <div className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">🏫</span>
+                  <BuildingOfficeIcon className="w-6 h-6 text-white" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">About PCM</h2>
               </div>
@@ -114,7 +128,7 @@ const PCM = () => {
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
                 <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">🎯</span>
+                  <AdjustmentsHorizontalIcon className="w-6 h-6 text-white" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Core Ministry Areas</h2>
               </div>
@@ -123,7 +137,7 @@ const PCM = () => {
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-emerald-600 text-lg">🤝</span>
+                        <UserGroupIcon className="w-5 h-5 text-emerald-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Relationship Building</h4>
@@ -132,7 +146,7 @@ const PCM = () => {
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 bg-cyan-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-cyan-600 text-lg">📚</span>
+                        <BookOpenIcon className="w-5 h-5 text-cyan-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Bible Study Groups</h4>
@@ -141,7 +155,7 @@ const PCM = () => {
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-blue-600 text-lg">🎨</span>
+                        <PaintBrushIcon className="w-5 h-5 text-blue-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Creative Outreach</h4>
@@ -152,7 +166,7 @@ const PCM = () => {
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-purple-600 text-lg">🏃</span>
+                        <BoltIcon className="w-5 h-5 text-purple-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Campus Events</h4>
@@ -161,7 +175,7 @@ const PCM = () => {
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-green-600 text-lg">🌱</span>
+                        <SparklesIcon className="w-5 h-5 text-green-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Spiritual Growth</h4>
@@ -170,7 +184,7 @@ const PCM = () => {
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-yellow-600 text-lg">👥</span>
+                        <UserGroupIcon className="w-5 h-5 text-yellow-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Community Support</h4>
@@ -188,14 +202,14 @@ const PCM = () => {
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">💎</span>
+                  <SparklesIcon className="w-6 h-6 text-white" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Our Vision & Mission</h2>
               </div>
               <div className="space-y-8">
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-emerald-50 rounded-3xl border border-blue-200">
                   <div className="w-24 h-24 bg-gradient-to-br from-blue-400 to-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">👁️</span>
+                    <EyeIcon className="w-12 h-12 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -204,7 +218,7 @@ const PCM = () => {
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-emerald-50 to-cyan-50 rounded-3xl border border-emerald-200">
                   <div className="w-24 h-24 bg-gradient-to-br from-emerald-400 to-cyan-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">🎯</span>
+                    <AdjustmentsHorizontalIcon className="w-12 h-12 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Mission</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -213,7 +227,7 @@ const PCM = () => {
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-3xl border border-cyan-200">
                   <div className="w-24 h-24 bg-gradient-to-br from-cyan-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">💪</span>
+                    <FireIcon className="w-12 h-12 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Values</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -230,7 +244,7 @@ const PCM = () => {
           <div className="text-center mb-12">
             <div className="flex items-center justify-center mb-8">
               <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-6">
-                <span className="text-4xl">🚀</span>
+                <RocketLaunchIcon className="w-8 h-8 text-white" />
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
                 Ministry Excellence Program
@@ -244,7 +258,7 @@ const PCM = () => {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl border border-purple-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
               <div className="w-20 h-20 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">🏆</span>
+                <TrophyIcon className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Innovation Awards</h3>
               <p className="text-gray-700 leading-relaxed">
@@ -254,7 +268,7 @@ const PCM = () => {
             
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-teal-50 rounded-3xl border border-blue-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
               <div className="w-20 h-20 bg-gradient-to-br from-blue-400 to-teal-400 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">🌍</span>
+                <GlobeAltIcon className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Global Impact</h3>
               <p className="text-gray-700 leading-relaxed">
@@ -264,7 +278,7 @@ const PCM = () => {
             
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-green-50 to-blue-50 rounded-3xl border border-green-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
               <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">💪</span>
+                <FireIcon className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Ministry Excellence</h3>
               <p className="text-gray-700 leading-relaxed">

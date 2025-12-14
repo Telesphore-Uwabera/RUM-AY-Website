@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { MapPinIcon, PhoneIcon, EnvelopeIcon, GlobeAltIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
 
 const Footer = () => {
@@ -70,10 +71,10 @@ const Footer = () => {
           <div className="space-y-4 sm:space-y-6">
             <h3 className="text-ayGold text-lg sm:text-xl md:text-2xl font-bold">Contact Us</h3>
             <div className="space-y-3 sm:space-y-4 text-sm sm:text-base md:text-lg text-blue-100">
-              <p className="font-semibold">📍 KN 15 Ave, Kigali, Rwanda</p>
-              <p className="font-semibold">📞 +250 788 123 456</p>
-              <p className="font-semibold">✉️ info@ayrwandaunion.org</p>
-              <p className="font-semibold">🌐 www.ayrwandaunion.org</p>
+              <p className="font-semibold flex items-center"><MapPinIcon className="w-4 h-4 mr-2" /> KN 15 Ave, Kigali, Rwanda</p>
+              <p className="font-semibold flex items-center"><PhoneIcon className="w-4 h-4 mr-2" /> +250 788 123 456</p>
+              <p className="font-semibold flex items-center"><EnvelopeIcon className="w-4 h-4 mr-2" /> info@ayrwandaunion.org</p>
+              <p className="font-semibold flex items-center"><GlobeAltIcon className="w-4 h-4 mr-2" /> www.ayrwandaunion.org</p>
             </div>
           </div>
 
