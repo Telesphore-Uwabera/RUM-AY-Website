@@ -1,7 +1,22 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import pathfindersImage from '../assets/Pathfinders.jpg';
+import pathfindersImage from '../assets/Pathfinder-Club.png';
 import SEO from '../components/SEO';
+import { 
+  HomeIcon, 
+  MusicalNoteIcon, 
+  BookOpenIcon, 
+  UserIcon, 
+  SparklesIcon, 
+  UserGroupIcon, 
+  BoltIcon, 
+  WrenchScrewdriverIcon, 
+  AdjustmentsHorizontalIcon, 
+  GlobeAltIcon, 
+  RocketLaunchIcon, 
+  TrophyIcon, 
+  FireIcon
+} from '@heroicons/react/24/solid';
 
 const PathfindersClub = () => {
   const navigate = useNavigate();
@@ -49,7 +64,15 @@ const PathfindersClub = () => {
             <img 
               src={pathfindersImage} 
               alt="Pathfinders Club" 
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain bg-transparent"
+              style={{
+                filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))'
+              }}
+              onError={(e) => {
+                console.error('Failed to load Pathfinders Club image:', pathfindersImage);
+                e.target.style.display = 'none';
+              }}
+              onLoad={() => console.log('Successfully loaded Pathfinders Club image')}
             />
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-blue-600 to-teal-600 mb-4 sm:mb-6 animate-slide-up">
@@ -82,8 +105,8 @@ const PathfindersClub = () => {
             {/* About Section */}
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">🏕️</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                  <HomeIcon className="w-6 h-6 text-green-600" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
@@ -113,8 +136,8 @@ const PathfindersClub = () => {
             {/* Activities Section */}
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">🎯</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                  <AdjustmentsHorizontalIcon className="w-6 h-6 text-blue-600" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">What We Do</h2>
               </div>
@@ -122,8 +145,8 @@ const PathfindersClub = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-green-600 text-lg">🏕️</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <HomeIcon className="w-5 h-5 text-green-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Camping & Outdoor</h4>
@@ -131,8 +154,8 @@ const PathfindersClub = () => {
                       </div>
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-blue-600 text-lg">🎵</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <MusicalNoteIcon className="w-5 h-5 text-blue-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Music & Worship</h4>
@@ -140,8 +163,8 @@ const PathfindersClub = () => {
                       </div>
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-yellow-600 text-lg">📖</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <BookOpenIcon className="w-5 h-5 text-yellow-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Bible Study</h4>
@@ -151,8 +174,8 @@ const PathfindersClub = () => {
                   </div>
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-purple-600 text-lg">🏃</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <UserIcon className="w-5 h-5 text-purple-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Sports & Games</h4>
@@ -160,8 +183,8 @@ const PathfindersClub = () => {
                       </div>
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-red-600 text-lg">🌱</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <SparklesIcon className="w-5 h-5 text-red-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Nature & Science</h4>
@@ -169,8 +192,8 @@ const PathfindersClub = () => {
                       </div>
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-indigo-600 text-lg">👥</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <UserGroupIcon className="w-5 h-5 text-indigo-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Leadership Training</h4>
@@ -187,15 +210,15 @@ const PathfindersClub = () => {
           <div className="space-y-16 animate-slide-in-right">
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-teal-500 to-green-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">⚡</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                  <BoltIcon className="w-6 h-6 text-teal-600" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Skills Development</h2>
               </div>
               <div className="space-y-8">
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-teal-50 to-green-50 rounded-3xl border border-teal-200">
-                  <div className="w-24 h-24 bg-gradient-to-br from-teal-400 to-green-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">🔧</span>
+                  <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                    <WrenchScrewdriverIcon className="w-12 h-12 text-teal-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Practical Skills</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -203,8 +226,8 @@ const PathfindersClub = () => {
                   </p>
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-green-50 to-blue-50 rounded-3xl border border-green-200">
-                  <div className="w-24 h-24 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">🎯</span>
+                  <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                    <AdjustmentsHorizontalIcon className="w-12 h-12 text-green-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Leadership Skills</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -212,8 +235,8 @@ const PathfindersClub = () => {
                   </p>
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-teal-50 rounded-3xl border border-blue-200">
-                  <div className="w-24 h-24 bg-gradient-to-br from-blue-400 to-teal-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">🌍</span>
+                  <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                    <GlobeAltIcon className="w-12 h-12 text-blue-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Environmental Awareness</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -229,8 +252,8 @@ const PathfindersClub = () => {
         <div className="mb-20 animate-fade-in-up">
           <div className="text-center mb-12">
             <div className="flex items-center justify-center mb-8">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-6">
-                <span className="text-4xl">🚀</span>
+              <div className="w-16 h-16 rounded-full flex items-center justify-center mr-6">
+                <RocketLaunchIcon className="w-8 h-8 text-purple-600" />
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
                 Advanced Skills Development
@@ -243,8 +266,8 @@ const PathfindersClub = () => {
           
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl border border-purple-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-              <div className="w-20 h-20 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">🏆</span>
+              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <TrophyIcon className="w-10 h-10 text-purple-600" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Achievement Awards</h3>
               <p className="text-gray-700 leading-relaxed">
@@ -253,8 +276,8 @@ const PathfindersClub = () => {
             </div>
             
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-teal-50 rounded-3xl border border-blue-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-400 to-teal-400 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">🌍</span>
+              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <GlobeAltIcon className="w-10 h-10 text-blue-600" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Global Connections</h3>
               <p className="text-gray-700 leading-relaxed">
@@ -263,8 +286,8 @@ const PathfindersClub = () => {
             </div>
             
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-green-50 to-blue-50 rounded-3xl border border-green-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-              <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">💪</span>
+              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <FireIcon className="w-10 h-10 text-green-600" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Character Building</h3>
               <p className="text-gray-700 leading-relaxed">

@@ -1,7 +1,19 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import adventurersImage from '../assets/adventurers.png';
+import adventurersImage from '../assets/Adventurer-Club.png';
 import SEO from '../components/SEO';
+import { 
+  StarIcon, 
+  PaintBrushIcon, 
+  MusicalNoteIcon, 
+  BookOpenIcon, 
+  UserIcon, 
+  SparklesIcon, 
+  UserGroupIcon, 
+  HeartIcon, 
+  HomeIcon,
+  RocketLaunchIcon
+} from '@heroicons/react/24/solid';
 
 const AdventurersClub = () => {
   const navigate = useNavigate();
@@ -49,7 +61,15 @@ const AdventurersClub = () => {
             <img 
               src={adventurersImage} 
               alt="Adventurers Club" 
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain bg-transparent"
+              style={{
+                filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))'
+              }}
+              onError={(e) => {
+                console.error('Failed to load Adventurers Club image:', adventurersImage);
+                e.target.style.display = 'none';
+              }}
+              onLoad={() => console.log('Successfully loaded Adventurers Club image')}
             />
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-4 sm:mb-6 animate-slide-up">
@@ -82,8 +102,8 @@ const AdventurersClub = () => {
             {/* About Section */}
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">🌟</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                  <StarIcon className="w-6 h-6 text-blue-600" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
@@ -113,8 +133,8 @@ const AdventurersClub = () => {
             {/* Activities Section */}
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">🎨</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                  <PaintBrushIcon className="w-6 h-6 text-green-600" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">What We Do</h2>
               </div>
@@ -122,8 +142,8 @@ const AdventurersClub = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-blue-600 text-lg">🎨</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <PaintBrushIcon className="w-5 h-5 text-blue-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Creative Arts & Crafts</h4>
@@ -131,8 +151,8 @@ const AdventurersClub = () => {
                       </div>
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-green-600 text-lg">🎵</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <MusicalNoteIcon className="w-5 h-5 text-green-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Music & Singing</h4>
@@ -140,8 +160,8 @@ const AdventurersClub = () => {
                       </div>
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-yellow-600 text-lg">📖</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <BookOpenIcon className="w-5 h-5 text-yellow-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Bible Stories</h4>
@@ -151,8 +171,8 @@ const AdventurersClub = () => {
                   </div>
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-purple-600 text-lg">🏃</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <UserIcon className="w-5 h-5 text-purple-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Games & Activities</h4>
@@ -160,8 +180,8 @@ const AdventurersClub = () => {
                       </div>
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-red-600 text-lg">🌱</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <SparklesIcon className="w-5 h-5 text-red-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Nature & Health</h4>
@@ -169,8 +189,8 @@ const AdventurersClub = () => {
                       </div>
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-indigo-600 text-lg">👥</span>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <UserGroupIcon className="w-5 h-5 text-indigo-600" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Friendship Building</h4>
@@ -187,15 +207,15 @@ const AdventurersClub = () => {
           <div className="space-y-16 animate-slide-in-right">
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center mr-4">
-                  <span className="text-2xl">💎</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                  <SparklesIcon className="w-6 h-6 text-pink-600" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Our Core Values</h2>
               </div>
               <div className="space-y-8">
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-pink-50 to-red-50 rounded-3xl border border-pink-200">
-                  <div className="w-24 h-24 bg-gradient-to-br from-pink-400 to-red-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">❤️</span>
+                  <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                    <HeartIcon className="w-12 h-12 text-pink-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Faith in Christ</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -203,8 +223,8 @@ const AdventurersClub = () => {
                   </p>
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl border border-blue-200">
-                  <div className="w-24 h-24 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">⭐</span>
+                  <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                    <StarIcon className="w-12 h-12 text-blue-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Character Development</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -212,8 +232,8 @@ const AdventurersClub = () => {
                   </p>
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-green-50 to-blue-50 rounded-3xl border border-green-200">
-                  <div className="w-24 h-24 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
-                    <span className="text-5xl">🏠</span>
+                  <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                    <HomeIcon className="w-12 h-12 text-green-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Family Values</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">

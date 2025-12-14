@@ -10,7 +10,7 @@ const Sidebar = () => {
           <img 
             src={ayLogo} 
             alt="Adventist Youth Logo" 
-            className="w-full h-full object-contain shadow-lg" 
+            className="w-full h-full object-contain" 
           />
         </div>
       </div>

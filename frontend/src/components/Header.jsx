@@ -47,7 +47,7 @@ const Header = () => {
               <img
                 src={youthLogo}
                 alt="Adventist Youth Logo"
-                className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 xl:w-36 xl:h-36 object-contain shadow-lg transition-transform duration-300 group-hover:scale-105"
+                className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 xl:w-36 xl:h-36 object-contain transition-transform duration-300 group-hover:scale-105"
               />
               <div className="text-left">
                 <span className="text-sm sm:text-base md:text-lg lg:text-xl font-bold text-blue-900 leading-tight">Adventist Youth</span>
