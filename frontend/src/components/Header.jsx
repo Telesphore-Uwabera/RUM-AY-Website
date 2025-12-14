@@ -59,46 +59,41 @@ const Header = () => {
       name: "Adventurers",
       path: "/clubs/adventurers",
       color: "text-blue-600",
-      gradient: "from-blue-500 to-blue-600",
-      icon: "⭐"
+      gradient: "from-blue-500 to-blue-600"
     },
     {
       name: "Pathfinders", 
       path: "/clubs/pathfinders",
       color: "text-green-600",
-      gradient: "from-green-500 to-green-600",
-      icon: "🗺️"
+      gradient: "from-green-500 to-green-600"
     },
     {
       name: "Ambassadors",
       path: "/clubs/ambassadors", 
       color: "text-red-600",
-      gradient: "from-red-500 to-red-600",
-      icon: "🎖️"
+      gradient: "from-red-500 to-red-600"
     },
     {
       name: "Master Guide",
       path: "/clubs/master-guide",
       color: "text-purple-600",
-      gradient: "from-purple-500 to-purple-600",
-      icon: "👑"
+      gradient: "from-purple-500 to-purple-600"
     },
     {
       name: "PCM",
       path: "/pcm",
       color: "text-emerald-600",
-      gradient: "from-emerald-500 to-emerald-600",
-      icon: "📚"
+      gradient: "from-emerald-500 to-emerald-600"
     }
   ]
 
   const navItems = [
-    { name: "Home", path: "/", icon: "🏠" },
-    { name: "About", path: "/about", icon: "ℹ️" },
-    { name: "Events", path: "/events", icon: "📅" },
-    { name: "News", path: "/news", icon: "📰" },
-    { name: "Library", path: "/library", icon: "📖" },
-    { name: "Contact Us", path: "/contact", icon: "✉️" }
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+    { name: "Events", path: "/events" },
+    { name: "News", path: "/news" },
+    { name: "Library", path: "/library" },
+    { name: "Contact Us", path: "/contact" }
   ]
 
   return (
@@ -191,8 +186,7 @@ const Header = () => {
                   }`}></div>
                   
                   {/* Content */}
-                  <span className="relative flex items-center space-x-1.5">
-                    <span className="text-xs">{item.icon}</span>
+                  <span className="relative">
                     <span>{item.name}</span>
                   </span>
                   
@@ -234,8 +228,7 @@ const Header = () => {
                   (isActive('/clubs') || location.pathname.includes('/clubs/') || location.pathname.includes('/pcm')) ? 'hidden' : ''
                 }`}></div>
                 
-                <span className="relative flex items-center space-x-1.5">
-                  <span>🏛️</span>
+                <span className="relative">
                   <span>Clubs</span>
                 </span>
                 
@@ -283,10 +276,8 @@ const Header = () => {
                       {/* Hover gradient effect */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-50/50 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
                       
-                      <div className="relative flex items-center space-x-4">
-                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${club.gradient} flex items-center justify-center text-xl shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
-                          {club.icon}
-                        </div>
+                      <div className="relative flex items-center space-x-3">
+                        <div className={`w-2 h-2 rounded-full bg-gradient-to-br ${club.gradient} shadow-md transform group-hover:scale-125 transition-all duration-300`}></div>
                         <div className="flex-1">
                           <span className="text-sm font-semibold text-gray-900 group-hover:text-blue-700 transition-colors duration-300">
                             {club.name}
@@ -345,17 +336,13 @@ const Header = () => {
                   animation: isMenuOpen ? `slideInRight 0.4s ease-out ${index * 0.1}s both` : 'none'
                 }}
               >
-                <div className="flex items-center space-x-3">
-                  <span className="text-lg">{item.icon}</span>
-                  <span>{item.name}</span>
-                </div>
+                <span>{item.name}</span>
               </Link>
             ))}
             
             {/* Mobile Clubs Section */}
             <div className="px-4 py-3 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl border border-blue-200 mt-2">
-              <div className="text-xs font-bold text-blue-900 mb-3 flex items-center">
-                <span className="mr-2">🏛️</span>
+              <div className="text-xs font-bold text-blue-900 mb-3">
                 Clubs & PCM
               </div>
               <div className="space-y-2">
@@ -369,10 +356,8 @@ const Header = () => {
                       animation: isMenuOpen ? `slideInLeft 0.4s ease-out ${(navItems.length * 0.1) + (index * 0.1) + 0.2}s both` : 'none'
                     }}
                   >
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${club.gradient} flex items-center justify-center text-sm shadow-md`}>
-                        {club.icon}
-                      </div>
+                    <div className="flex items-center space-x-2">
+                      <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-br ${club.gradient} shadow-sm`}></div>
                       <span className="font-semibold">{club.name}</span>
                     </div>
                   </Link>
