@@ -104,7 +104,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      <main className="min-h-[500px]">
+      <main className="min-h-[500px] pt-16 sm:pt-20 md:pt-24">
         <Routes>
           <Route path="/" element={<PageLayout showRightContent={true}><Home /></PageLayout>} />
           <Route path="/about" element={<PageLayout><About /></PageLayout>} />
