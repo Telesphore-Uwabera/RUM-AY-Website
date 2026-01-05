@@ -8,6 +8,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Sidebar from './components/Sidebar'
 import RightContent from './components/RightContent'
+import BackToTop from './components/BackToTop'
 import SEO from './components/SEO'
 
 // Home layout components
@@ -156,6 +157,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <BackToTop />
     </div>
   )
 }

@@ -395,7 +395,7 @@ const Header = () => {
         <div className={`lg:hidden transition-all duration-500 ease-in-out overflow-hidden ${
           isMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}>
-          <div className="px-3 pt-4 pb-6 space-y-2 bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl mt-3 border border-blue-200/50 max-h-[85vh] overflow-y-auto custom-scrollbar">
+          <div className="px-3 pt-4 pb-6 space-y-2 bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl mt-3 border border-blue-200/50 max-h-[85vh] overflow-y-auto custom-scrollbar w-3/4 lg:w-full">
             {navItems.map((item, index) => (
             <Link
                 key={item.path}
