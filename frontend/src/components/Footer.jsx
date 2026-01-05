@@ -1,7 +1,30 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPinIcon, PhoneIcon, EnvelopeIcon, GlobeAltIcon } from '@heroicons/react/24/solid'
+import { 
+  FacebookIcon, 
+  YoutubeIcon, 
+  InstagramIcon
+} from '@heroicons/react/24/outline'
 import apiService from '../services/api'
+
+// Custom X (formerly Twitter) Icon Component
+const XIcon = ({ className = "w-6 h-6" }) => (
+  <svg 
+    className={className} 
+    fill="none" 
+    stroke="currentColor" 
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+      strokeWidth={2} 
+      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+    />
+  </svg>
+)
 
 const Footer = () => {
   const [dailyVerse, setDailyVerse] = useState(null)
@@ -123,6 +146,46 @@ const Footer = () => {
         </div>
 
         <hr className="border-blue-700 my-5 sm:my-6" />
+        
+        {/* Social Media Links */}
+        <div className="flex justify-center items-center gap-4 sm:gap-6 mb-4">
+          <a 
+            href="https://www.facebook.com" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-blue-100 hover:text-ayGold transition-colors transform hover:scale-110 transition-transform duration-300"
+            aria-label="Facebook"
+          >
+            <FacebookIcon className="w-6 h-6" />
+          </a>
+          <a 
+            href="https://www.youtube.com" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-blue-100 hover:text-ayGold transition-colors transform hover:scale-110 transition-transform duration-300"
+            aria-label="YouTube"
+          >
+            <YoutubeIcon className="w-6 h-6" />
+          </a>
+          <a 
+            href="https://www.instagram.com" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-blue-100 hover:text-ayGold transition-colors transform hover:scale-110 transition-transform duration-300"
+            aria-label="Instagram"
+          >
+            <InstagramIcon className="w-6 h-6" />
+          </a>
+          <a 
+            href="https://x.com" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-blue-100 hover:text-ayGold transition-colors transform hover:scale-110 transition-transform duration-300"
+            aria-label="X (formerly Twitter)"
+          >
+            <XIcon className="w-6 h-6" />
+          </a>
+        </div>
         
         {/* Legal Links */}
         <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 mb-4">
