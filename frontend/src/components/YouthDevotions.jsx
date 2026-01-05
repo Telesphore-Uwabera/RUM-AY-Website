@@ -104,7 +104,7 @@ const YouthDevotions = () => {
             <div key={index} className="space-y-4">
               {/* Main Devotion Card */}
               <div 
-                className="bg-white rounded-2xl shadow-lg overflow-hidden border border-green-200 transform hover:scale-110 transition-all duration-500 hover:shadow-2xl"
+                className="bg-white rounded-2xl shadow-lg overflow-hidden border border-green-200 transform hover:scale-110 transition-all duration-500 hover:shadow-2xl h-full flex flex-col"
               >
                 <div className="relative">
                   <img
@@ -125,8 +125,8 @@ const YouthDevotions = () => {
                   )}
                 </div>
                 
-                <div className="p-4 sm:p-6">
-                  <p className="text-green-700 text-xs sm:text-sm leading-relaxed text-justify mb-3 sm:mb-4">
+                <div className="p-4 sm:p-6 flex flex-col flex-grow">
+                  <p className="text-green-700 text-xs sm:text-sm leading-relaxed text-justify mb-3 sm:mb-4 flex-grow">
                     {getDevotionDescription(devotion)}
                   </p>
                   {devotion.scripture && devotion.scripture.reference && (
@@ -138,7 +138,7 @@ const YouthDevotions = () => {
                   )}
                   <button 
                     onClick={() => handleReadMore(devotion)}
-                    className="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-2 px-4 rounded-lg font-semibold hover:from-green-600 hover:to-emerald-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
+                    className="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-2 px-4 rounded-lg font-semibold hover:from-green-600 hover:to-emerald-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg mt-auto"
                   >
                     {expandedDevotion === devotion._id ? 'Read Less' : 'Read More'}
                   </button>

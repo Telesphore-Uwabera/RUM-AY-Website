@@ -26,11 +26,11 @@ const Sidebar = () => {
     >
       {/* Logo Section - no animations, no background, fits width */}
       <div className="w-full pt-4 sm:pt-6 md:pt-8 lg:pt-10 xl:pt-12 px-0.5 sm:px-1">
-        <img 
-          src={ayLogo} 
-          alt="Adventist Youth Logo" 
+          <img 
+            src={ayLogo} 
+            alt="Adventist Youth Logo" 
           className="w-full h-auto object-contain" 
-        />
+          />
       </div>
     </aside>
   )

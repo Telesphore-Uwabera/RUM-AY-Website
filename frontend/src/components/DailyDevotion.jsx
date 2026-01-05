@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { 
   HeartIcon, 
   ShareIcon, 
-  EyeIcon,
+  EyeIcon, 
   BookOpenIcon, 
   CalendarIcon,
   BookOpenIcon,

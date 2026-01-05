@@ -59,14 +59,18 @@ const DevotionsSection = () => {
           </div>
         ) : devotions.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {devotions.map((devotion) => (
-              <div key={devotion._id} className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300">
+            {devotions.map((devotion, index) => (
+              <div 
+                key={devotion._id} 
+                className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300 h-full flex flex-col hover-lift hover-glow gpu-accelerated scroll-reveal-up"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
                 <BookOpenIcon className="w-10 h-10 mx-auto mb-4 text-blue-500" />
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{devotion.title}</h3>
                 <p className="text-blue-900 font-semibold mb-3">
                   {devotion.createdAt ? new Date(devotion.createdAt).toLocaleDateString() : 'Recent'}
                 </p>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed flex-grow">
                   {devotion.description || devotion.content?.substring(0, 100) + '...' || 'A meaningful devotion to strengthen your faith journey.'}
                 </p>
                 <div className="mt-4">

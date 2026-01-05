@@ -1,6 +1,7 @@
 // src/App.jsx
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
+import { lazyLoadImages } from './utils/performance'
 
 // Shared components
 import Header from './components/Header'
@@ -33,6 +34,11 @@ import AdventurersClub from './pages/AdventurersClub'
 import PathfindersClub from './pages/PathfindersClub'
 import AmbassadorsClub from './pages/AmbassadorsClub'
 import MasterGuideClub from './pages/MasterGuideClub'
+
+// Legal pages
+import TermsAndConditions from './pages/TermsAndConditions'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import CookiesPolicy from './pages/CookiesPolicy'
 
 // Layout wrapper component for ALL pages with sidebar
 function PageLayout({ children, showRightContent = false }) {
@@ -88,6 +94,12 @@ function Home() {
       />
       <Hero />
       <Welcome />
+      
+      {/* RightContent as Cards - Visible on small/medium screens */}
+      <div className="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <RightContent variant="cards" />
+      </div>
+      
       <YouthDevotions />
       <UpcomingEvents />
       <LeaderMessage />
@@ -99,11 +111,24 @@ function App() {
   const location = useLocation()
   const isHomePage = location.pathname === '/'
 
+  // Performance optimizations
+  useEffect(() => {
+    // Lazy load images
+    lazyLoadImages()
+    
+    // Add smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth'
+    
+    return () => {
+      document.documentElement.style.scrollBehavior = 'auto'
+    }
+  }, [])
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      {/* RightContent is fixed and appears in front of navigation - only on home page */}
-      {isHomePage && <RightContent />}
+      {/* RightContent as Sidebar - Fixed and appears in front of navigation - only on home page and large screens */}
+      {isHomePage && <RightContent variant="sidebar" />}
       <main className="min-h-[500px] pt-16 sm:pt-20 md:pt-24">
         <Routes>
           <Route path="/" element={<PageLayout showRightContent={true}><Home /></PageLayout>} />
@@ -116,6 +141,11 @@ function App() {
           <Route path="/news/:id" element={<NewsDetail />} />
           <Route path="/devotions/:id" element={<DevotionDetail />} />
           <Route path="/contact" element={<PageLayout><Contact /></PageLayout>} />
+          
+          {/* Legal Routes */}
+          <Route path="/terms-and-conditions" element={<PageLayout><TermsAndConditions /></PageLayout>} />
+          <Route path="/privacy-policy" element={<PageLayout><PrivacyPolicy /></PageLayout>} />
+          <Route path="/cookies-policy" element={<PageLayout><CookiesPolicy /></PageLayout>} />
           
           {/* Club and PCM Routes */}
           <Route path="/pcm" element={<PageLayout><PCM /></PageLayout>} />

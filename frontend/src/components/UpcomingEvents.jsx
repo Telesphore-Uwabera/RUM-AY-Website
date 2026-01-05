@@ -98,7 +98,7 @@ const UpcomingEvents = () => {
             {displayEvents.map((event, index) => (
             <div 
               key={index} 
-              className="bg-white rounded-2xl shadow-lg overflow-hidden border border-orange-200 transform hover:scale-110 transition-all duration-500 hover:shadow-2xl"
+              className="bg-white rounded-2xl shadow-lg overflow-hidden border border-orange-200 transform hover:scale-110 transition-all duration-500 hover:shadow-2xl h-full flex flex-col"
             >
               <div className="relative">
                 <img
@@ -137,7 +137,7 @@ const UpcomingEvents = () => {
                 </div>
               </div>
               
-              <div className="p-4 sm:p-6">
+              <div className="p-4 sm:p-6 flex flex-col flex-grow">
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-4">
                   {(event.tags || []).map((tag, tagIndex) => (
@@ -151,7 +151,7 @@ const UpcomingEvents = () => {
                 </div>
                 
                 {/* Description */}
-                <p className="text-orange-700 mb-4 text-sm leading-relaxed text-justify">
+                <p className="text-orange-700 mb-4 text-sm leading-relaxed text-justify flex-grow">
                   {event.shortDescription || event.description}
                 </p>
                 
@@ -168,7 +168,7 @@ const UpcomingEvents = () => {
                 {/* View More Button */}
                 <a
                   href={`/events/${event._id || event.id}`}
-                  className="block w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-2 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg text-center"
+                  className="block w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-2 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg text-center mt-auto"
                 >
                   View More
                 </a>

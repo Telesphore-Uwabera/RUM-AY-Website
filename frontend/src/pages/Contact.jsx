@@ -235,7 +235,7 @@ const Contact = () => {
               <h2 className="text-3xl font-bold text-blue-900 mb-6">Talk to Us</h2>
               <div className="bg-white rounded-2xl shadow-lg p-6">
                 <div className="space-y-4 text-lg">
-                  <p className="font-semibold flex items-center"><PhoneIcon className="w-5 h-5 mr-2" /> +250 788 123 456</p>
+                  <p className="font-semibold flex items-center"><PhoneIcon className="w-5 h-5 mr-2" /> +250 788 842 405</p>
                   <p className="font-semibold flex items-center"><EnvelopeIcon className="w-5 h-5 mr-2" /> info@ayrwandaunion.org</p>
                   <p className="font-semibold flex items-center"><GlobeAltIcon className="w-5 h-5 mr-2" /> www.ayrwandaunion.org</p>
                   <p className="text-gray-600">We're available Monday to Friday, 8:00 AM to 5:00 PM (CAT)</p>

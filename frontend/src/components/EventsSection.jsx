@@ -58,9 +58,13 @@ const EventsSection = () => {
           </div>
         ) : events.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {events.map((event) => (
-              <div key={event._id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div className="p-6">
+            {events.map((event, index) => (
+              <div 
+                key={event._id} 
+                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col hover-lift hover-glow gpu-accelerated scroll-reveal-up"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div className="p-6 flex flex-col flex-grow">
                   <CalendarIcon className="w-10 h-10 mx-auto mb-4 text-blue-500" />
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{event.title}</h3>
                   <div className="text-blue-900 font-semibold mb-2">
@@ -69,12 +73,12 @@ const EventsSection = () => {
                   <div className="text-blue-900 font-semibold mb-3">
                     {typeof event.location === 'string' ? event.location : event.location?.name || event.location?.address || 'TBA'}
                   </div>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
+                  <p className="text-gray-600 mb-4 leading-relaxed flex-grow">
                     {event.description || event.shortDescription || 'Join us for this exciting event!'}
                   </p>
                   <Link 
                     to={`/events/${event._id}`}
-                    className="w-full bg-blue-900 text-white py-3 rounded-full font-semibold hover:bg-blue-800 transition-colors block text-center"
+                    className="w-full bg-blue-900 text-white py-3 rounded-full font-semibold hover:bg-blue-800 transition-all duration-300 block text-center mt-auto hover-scale transform hover:shadow-lg"
                   >
                     View More
                   </Link>

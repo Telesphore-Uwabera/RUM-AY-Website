@@ -5,6 +5,8 @@ import Announcements from '../components/Announcements'
 import YouthDevotions from '../components/YouthDevotions'
 import UpcomingEvents from '../components/UpcomingEvents'
 import LeaderMessage from '../components/LeaderMessage'
+import StatsSection from '../components/StatsSection'
+import TestimonialsSection from '../components/TestimonialsSection'
 import { useFadeIn } from '../hooks/useFadeIn'
 
 const Home = () => {
@@ -136,6 +138,12 @@ const Home = () => {
           </div>
         </div>
       </div>
+
+      {/* Stats Section */}
+      <StatsSection />
+
+      {/* Testimonials Section */}
+      <TestimonialsSection />
     </div>
   )
 }

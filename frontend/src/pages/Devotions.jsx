@@ -291,7 +291,7 @@ const Devotions = () => {
             {devotions.map((devotion) => (
               <div
                 key={devotion._id}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full flex flex-col"
               >
                 {/* Image */}
                 <div className="relative h-48">
@@ -318,8 +318,8 @@ const Devotions = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-6">
-                  <p className="text-gray-600 mb-4 line-clamp-3">
+                <div className="p-6 flex flex-col flex-grow">
+                  <p className="text-gray-600 mb-4 line-clamp-3 flex-grow">
                     {getDevotionExcerpt(devotion)}
                   </p>
 
@@ -332,7 +332,7 @@ const Devotions = () => {
                   )}
 
                   {/* Actions */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between mt-auto">
                     <div className="flex items-center space-x-4">
                       <button
                         onClick={() => handleLike(devotion._id)}

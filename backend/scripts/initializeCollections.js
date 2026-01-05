@@ -50,7 +50,7 @@ const initializeCollections = async () => {
           name: 'Sarah Mukamana',
           position: 'Club Director',
           email: 'sarah@ayrwanda.org',
-          phone: '+250 788 123 456',
+          phone: '+250 788 842 405',
           bio: 'Experienced youth leader with 10+ years in children ministry.',
           isMain: true
         }],

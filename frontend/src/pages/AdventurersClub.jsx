@@ -62,7 +62,7 @@ const AdventurersClub = () => {
               src={adventurersImage} 
               alt="Adventurers Club" 
               className="w-full h-full object-contain bg-transparent"
-              style={{
+              style={{ 
                 filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))'
               }}
               onError={(e) => {

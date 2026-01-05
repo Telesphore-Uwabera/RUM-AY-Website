@@ -4,14 +4,18 @@ import { getEventStatus, getEventStatusColor } from '../utils/eventUtils'
 
 const EventCard = ({ event }) => {
   return (
-    <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
+    <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200 h-full flex flex-col hover-lift hover-glow transition-all duration-300 gpu-accelerated group">
       <div className="relative">
         {event.images?.[0]?.url || event.image ? (
-          <img
-            src={event.images?.[0]?.url || event.image}
-            alt={event.title}
-            className="w-full h-48 object-cover"
-          />
+          <div className="relative overflow-hidden">
+            <img
+              src={event.images?.[0]?.url || event.image}
+              alt={event.title}
+              className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
         ) : (
           <div className="w-full h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
             <div className="text-center">
@@ -47,7 +51,7 @@ const EventCard = ({ event }) => {
         </div>
       </div>
       
-      <div className="p-6">
+      <div className="p-6 flex flex-col flex-grow">
         {/* Tags */}
         <div className="flex flex-wrap gap-2 mb-4">
           {event.tags.map((tag, tagIndex) => (
@@ -61,7 +65,7 @@ const EventCard = ({ event }) => {
         </div>
         
         {/* Description */}
-        <p className="text-gray-600 mb-4 text-sm leading-relaxed">
+        <p className="text-gray-600 mb-4 text-sm leading-relaxed flex-grow">
           {event.description}
         </p>
         
@@ -81,7 +85,7 @@ const EventCard = ({ event }) => {
         {/* View More Button */}
         <Link 
           to={`/events/${event.id}`}
-          className={`block w-full ${event.buttonColor} text-white py-2 px-4 rounded-lg font-semibold hover:opacity-90 transition-opacity text-center`}
+          className={`block w-full ${event.buttonColor} text-white py-2 px-4 rounded-lg font-semibold hover:opacity-90 transition-all duration-300 text-center mt-auto hover-scale transform hover:shadow-lg`}
         >
           View More
         </Link>

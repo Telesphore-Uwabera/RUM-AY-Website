@@ -1,7 +1,65 @@
-import React from 'react'
+import React, { useState } from 'react'
 import SEO from '../components/SEO'
+import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline'
 
 const About = () => {
+  const [openFAQ, setOpenFAQ] = useState(null)
+
+  const toggleFAQ = (index) => {
+    setOpenFAQ(openFAQ === index ? null : index)
+  }
+
+  const faqs = [
+    {
+      question: "What is Adventist Youth Rwanda?",
+      answer: "Adventist Youth Rwanda is the official youth ministry of the Rwanda Union Mission of the Seventh-day Adventist Church. We are dedicated to empowering young people through spiritual growth, leadership development, community service, and meaningful fellowship. Our mission is to help young people develop a personal relationship with Jesus Christ and become active participants in the mission of the church."
+    },
+    {
+      question: "Who can join Adventist Youth?",
+      answer: "Adventist Youth is open to all young people, typically between the ages of 13 and 30, who are interested in growing spiritually, developing leadership skills, and serving their communities. You don't need to be a member of the Seventh-day Adventist Church to participate in many of our activities. We welcome everyone who shares our values and mission."
+    },
+    {
+      question: "What activities does Adventist Youth organize?",
+      answer: "We organize a wide variety of activities including weekly youth meetings, Bible study groups, community service projects, leadership training workshops, youth camps and retreats, evangelistic programs, music and arts programs, sports activities, and social events. We also participate in regional and international youth conferences and mission trips."
+    },
+    {
+      question: "How can I get involved?",
+      answer: "You can get involved by attending local youth meetings at your church, joining one of our clubs (Adventurers, Pathfinders, Ambassadors, or Master Guide), volunteering for community service projects, participating in leadership training programs, or contacting your local youth leader. You can also reach out to us through our contact page or visit our events page to see upcoming activities."
+    },
+    {
+      question: "What are the different clubs available?",
+      answer: "We have four main clubs: Adventurers Club (for ages 6-9), Pathfinders Club (for ages 10-15), Ambassadors Club (for ages 16-21), and Master Guide Club (for ages 22+). Each club has age-appropriate activities, curriculum, and leadership opportunities designed to help young people grow spiritually, develop life skills, and serve their communities."
+    },
+    {
+      question: "Do I need to pay to join or participate?",
+      answer: "Most of our regular activities and meetings are free to attend. However, some special events, camps, conferences, or trips may have registration fees to cover costs such as accommodation, meals, and materials. We strive to keep costs affordable and offer scholarships or financial assistance when possible. Contact your local youth leader for specific information about costs."
+    },
+    {
+      question: "What is the difference between Adventist Youth and the clubs?",
+      answer: "Adventist Youth is the overall youth ministry organization that coordinates activities, programs, and resources for young people. The clubs (Adventurers, Pathfinders, Ambassadors, Master Guide) are structured programs within Adventist Youth that provide age-specific curriculum, activities, and leadership development. You can participate in both general Adventist Youth activities and specific club programs."
+    },
+    {
+      question: "How can parents get involved?",
+      answer: "Parents are encouraged to support their children's participation in Adventist Youth activities. Parents can volunteer as club leaders, activity coordinators, drivers for events, or help with planning and organizing activities. We also organize parent orientation sessions and family events. Contact your local youth leader to learn about volunteer opportunities."
+    },
+    {
+      question: "What resources are available for youth leaders?",
+      answer: "We provide various resources for youth leaders including training workshops, curriculum materials, leadership development programs, online resources, and networking opportunities with other leaders. We also organize regular leader meetings and conferences to share best practices and provide ongoing support."
+    },
+    {
+      question: "How can I stay updated on events and activities?",
+      answer: "You can stay updated by visiting our website regularly, checking our events page, following us on social media, subscribing to our newsletter, or contacting your local youth leader. Our website features upcoming events, announcements, daily devotions, and news updates. You can also sign up for email notifications about special events."
+    },
+    {
+      question: "Can I volunteer for community service projects?",
+      answer: "Absolutely! Community service is a core part of our mission. We regularly organize service projects including health screenings, environmental cleanups, visiting the elderly, supporting orphanages, educational programs, and disaster relief efforts. Contact your local youth leader or visit our events page to see upcoming service opportunities."
+    },
+    {
+      question: "What is the mission of Adventist Youth Rwanda?",
+      answer: "Our mission is to empower young people to grow in Christ, serve their communities, and prepare for eternity. We are driven by the love of Christ and committed to helping young people develop a personal relationship with Jesus, grow in their faith, develop leadership skills, and make a positive impact in their communities and the world."
+    }
+  ]
+
   return (
     <>
       <SEO
@@ -273,6 +331,46 @@ const About = () => {
                 Supporting the administrative functions and ensuring effective coordination of youth programs across the union.
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* FAQ Section */}
+        <div className="mb-20">
+          <h2 className="text-3xl font-bold text-gray-800 mb-12 text-center animate-bounce">Frequently Asked Questions</h2>
+          <div className="max-w-4xl mx-auto space-y-4">
+            {faqs.map((faq, index) => (
+              <div 
+                key={index}
+                className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden transform hover:scale-[1.02] transition-all duration-300"
+              >
+                <button
+                  onClick={() => toggleFAQ(index)}
+                  className="w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                >
+                  <h3 className="text-lg sm:text-xl font-bold text-blue-900 pr-4">
+                    {faq.question}
+                  </h3>
+                  <div className="flex-shrink-0">
+                    {openFAQ === index ? (
+                      <ChevronUpIcon className="w-6 h-6 text-blue-600 transform transition-transform duration-300" />
+                    ) : (
+                      <ChevronDownIcon className="w-6 h-6 text-blue-600 transform transition-transform duration-300" />
+                    )}
+                  </div>
+                </button>
+                <div
+                  className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                    openFAQ === index ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+                  }`}
+                >
+                  <div className="px-6 pb-5">
+                    <p className="text-gray-700 leading-relaxed text-base sm:text-lg">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
