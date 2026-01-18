@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpenIcon, EyeIcon } from '@heroicons/react/24/solid';
+import { BookOpenIcon, EyeIcon, XCircleIcon } from '@heroicons/react/24/solid';
 import { DocumentIcon, ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 import apiService from '../services/api';
 
@@ -156,7 +156,9 @@ const BookReader = ({ bookId, onClose }) => {
     return (
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
         <div className="bg-white rounded-lg p-8 text-center max-w-md">
-          <div className="text-6xl mb-4">❌</div>
+          <div className="flex justify-center mb-4">
+            <XCircleIcon className="w-16 h-16 text-red-500" />
+          </div>
           <h3 className="text-xl font-bold text-red-600 mb-4">Error</h3>
           <p className="text-gray-600 mb-6">{error || 'Book not found'}</p>
           <button

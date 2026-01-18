@@ -42,7 +42,7 @@ const Hero = () => {
     setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length)
       setIsTransitioning(false)
-    }, 300)
+    }, 1200) // 4x slower (0.25x speed) - was 300ms, now 1200ms
   }
 
   const prevSlide = () => {
@@ -50,7 +50,7 @@ const Hero = () => {
     setTimeout(() => {
       setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
       setIsTransitioning(false)
-    }, 300)
+    }, 1200) // 4x slower (0.25x speed)
   }
 
   const goToSlide = (index) => {
@@ -59,28 +59,29 @@ const Hero = () => {
       setTimeout(() => {
         setCurrentSlide(index)
         setIsTransitioning(false)
-      }, 300)
+      }, 1200) // 4x slower (0.25x speed)
     }
   }
 
   return (
     <div className="bg-white rounded-lg shadow-xl overflow-hidden relative group">
       <div className="relative h-64 sm:h-80 md:h-96 lg:h-[500px] overflow-hidden">
-        {/* Image with enhanced transitions */}
+        {/* Image with enhanced slow fade transitions (0.25x speed = 4x duration) */}
         <div className="relative w-full h-full">
           {slides.map((slide, index) => (
             <img
               key={index}
               src={imageErrors.has(slide.image) ? '/Bible.webp' : slide.image}
               alt={slide.title}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-in-out gpu-accelerated ${
+              className={`absolute inset-0 w-full h-full object-cover gpu-accelerated ${
                 index === currentSlide
                   ? 'opacity-100 scale-100'
-                  : 'opacity-0 scale-110'
+                  : 'opacity-0 scale-105'
               }`}
               style={{
-                transform: index === currentSlide ? 'scale(1)' : 'scale(1.1)',
-                filter: index === currentSlide ? 'brightness(1)' : 'brightness(0.8)'
+                transition: 'opacity 2.8s ease-in-out, transform 3s ease-in-out, filter 2s ease-in-out',
+                transform: index === currentSlide ? 'scale(1)' : 'scale(1.05)',
+                filter: index === currentSlide ? 'brightness(1)' : 'brightness(0.7)'
               }}
               onError={(e) => {
                 const currentImage = slide.image;
@@ -95,15 +96,20 @@ const Hero = () => {
         {/* Gradient Overlay with animation */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 transition-opacity duration-500"></div>
         
-        {/* Animated Content */}
+        {/* Animated Content with slow fade */}
         <div className="absolute bottom-0 left-0 p-6 sm:p-8 md:p-12 text-white w-full">
-          <div className={`transform transition-all duration-700 ease-out ${
-            isTransitioning ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'
-          }`}>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-3 text-yellow-400 drop-shadow-lg animate-fade-in">
+          <div 
+            className={`transform ${
+              isTransitioning ? 'opacity-0 translate-y-6' : 'opacity-100 translate-y-0'
+            }`}
+            style={{
+              transition: 'opacity 1.5s ease-out, transform 1.8s ease-out'
+            }}
+          >
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-3 text-yellow-400 drop-shadow-lg">
               {slides[currentSlide].title}
             </h1>
-            <p className="text-base sm:text-lg md:text-xl lg:text-2xl max-w-3xl leading-relaxed drop-shadow-md animate-fade-in-delay">
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl max-w-3xl leading-relaxed drop-shadow-md">
               {slides[currentSlide].subtitle}
             </p>
           </div>

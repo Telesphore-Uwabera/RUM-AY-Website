@@ -89,9 +89,7 @@ const Header = () => {
 
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Events", path: "/events" },
-    { name: "Library", path: "/library" }
+    { name: "About", path: "/about" }
   ]
 
   return (
@@ -292,12 +290,88 @@ const Header = () => {
               </div>
             </div>
 
+            {/* Events Link */}
+            <Link
+              to="/events"
+              className="relative group"
+              style={{
+                animation: `fadeInDown 0.6s ease-out ${(navItems.length + 1) * 0.1}s both`
+              }}
+            >
+              <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
+                isActive('/events')
+                  ? 'text-white scale-105' 
+                  : 'text-blue-900 hover:text-blue-700 scale-100'
+              }`}>
+                {/* Active state background */}
+                {isActive('/events') && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 rounded-xl shadow-lg shadow-blue-500/50 animate-pulse-slow"></div>
+                )}
+                
+                {/* Hover effect background */}
+                <div className={`absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                  isActive('/events') ? 'hidden' : ''
+                }`}></div>
+                
+                {/* Content */}
+                <span className="relative">
+                  <span>Events</span>
+                </span>
+                
+                {/* Animated underline */}
+                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500 ${
+                  isActive('/events') ? 'w-3/4' : 'w-0 group-hover:w-3/4'
+                }`}></div>
+                
+                {/* Ripple effect on click */}
+                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-300 transition-opacity duration-200"></div>
+              </div>
+            </Link>
+
+            {/* Library Link */}
+            <Link
+              to="/library"
+              className="relative group"
+              style={{
+                animation: `fadeInDown 0.6s ease-out ${(navItems.length + 2) * 0.1}s both`
+              }}
+            >
+              <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
+                isActive('/library')
+                  ? 'text-white scale-105' 
+                  : 'text-blue-900 hover:text-blue-700 scale-100'
+              }`}>
+                {/* Active state background */}
+                {isActive('/library') && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 rounded-xl shadow-lg shadow-blue-500/50 animate-pulse-slow"></div>
+                )}
+                
+                {/* Hover effect background */}
+                <div className={`absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                  isActive('/library') ? 'hidden' : ''
+                }`}></div>
+                
+                {/* Content */}
+                <span className="relative">
+                  <span>Library</span>
+                </span>
+                
+                {/* Animated underline */}
+                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500 ${
+                  isActive('/library') ? 'w-3/4' : 'w-0 group-hover:w-3/4'
+                }`}></div>
+                
+                {/* Ripple effect on click */}
+                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-300 transition-opacity duration-200"></div>
+              </div>
+            </Link>
+
             {/* News Link */}
             <Link
               to="/news"
               className="relative group"
               style={{
-                animation: `fadeInDown 0.6s ease-out ${(navItems.length + 1) * 0.1}s both`
+                animation: `fadeInDown 0.6s ease-out ${(navItems.length + 3) * 0.1}s both`
               }}
             >
               <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
@@ -335,7 +409,7 @@ const Header = () => {
               to="/contact"
               className="relative group"
               style={{
-                animation: `fadeInDown 0.6s ease-out ${(navItems.length + 1) * 0.1}s both`
+                animation: `fadeInDown 0.6s ease-out ${(navItems.length + 4) * 0.1}s both`
               }}
             >
               <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
@@ -440,6 +514,38 @@ const Header = () => {
               </div>
             </div>
 
+            {/* Mobile Events Link */}
+            <Link
+              to="/events"
+              className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 transform ${
+                isActive('/events') 
+                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-105' 
+                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-700 hover:scale-102 hover:shadow-md'
+              }`}
+              onClick={() => setIsMenuOpen(false)}
+              style={{
+                animation: isMenuOpen ? `slideInRight 0.4s ease-out ${(navItems.length * 0.1) + (clubs.length * 0.1) + 0.3}s both` : 'none'
+              }}
+            >
+              <span>Events</span>
+            </Link>
+
+            {/* Mobile Library Link */}
+            <Link
+              to="/library"
+              className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 transform ${
+                isActive('/library') 
+                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-105' 
+                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-700 hover:scale-102 hover:shadow-md'
+              }`}
+              onClick={() => setIsMenuOpen(false)}
+              style={{
+                animation: isMenuOpen ? `slideInRight 0.4s ease-out ${(navItems.length * 0.1) + (clubs.length * 0.1) + 0.4}s both` : 'none'
+              }}
+            >
+              <span>Library</span>
+            </Link>
+
             {/* Mobile News Link */}
             <Link
               to="/news"
@@ -450,7 +556,7 @@ const Header = () => {
               }`}
               onClick={() => setIsMenuOpen(false)}
               style={{
-                animation: isMenuOpen ? `slideInRight 0.4s ease-out ${(navItems.length * 0.1) + (clubs.length * 0.1) + 0.3}s both` : 'none'
+                animation: isMenuOpen ? `slideInRight 0.4s ease-out ${(navItems.length * 0.1) + (clubs.length * 0.1) + 0.5}s both` : 'none'
               }}
             >
               <span>News</span>
@@ -466,7 +572,7 @@ const Header = () => {
               }`}
               onClick={() => setIsMenuOpen(false)}
               style={{
-                animation: isMenuOpen ? `slideInRight 0.4s ease-out ${(navItems.length * 0.1) + (clubs.length * 0.1) + 0.4}s both` : 'none'
+                animation: isMenuOpen ? `slideInRight 0.4s ease-out ${(navItems.length * 0.1) + (clubs.length * 0.1) + 0.6}s both` : 'none'
               }}
             >
               <span>Contact Us</span>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import SEO from '../components/SEO'
-import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline'
+import PageHero from '../components/PageHero'
+import { ChevronDownIcon, ChevronUpIcon, InformationCircleIcon } from '@heroicons/react/24/outline'
 
 const About = () => {
   const [openFAQ, setOpenFAQ] = useState(null)
@@ -99,17 +100,16 @@ const About = () => {
           },
         }}
       />
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Hero Section - Bouncy and Energetic */}
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6 animate-bounce">
-            About Adventist Youth
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-pulse">
-            Empowering young people to grow in Christ, serve their communities, and prepare for eternity.
-          </p>
-        </div>
+        {/* Hero Section */}
+        <PageHero 
+          title="About Adventist Youth"
+          subtitle="Empowering young people to grow in Christ, serve their communities, and prepare for eternity."
+          backgroundImage="/20221227_175624.jpg"
+          icon={InformationCircleIcon}
+          gradient="from-blue-900 via-indigo-800 to-purple-900"
+        />
 
         {/* Mission Statement - Fun Bounce Effect */}
         <div className="text-center mb-20">

@@ -1,6 +1,8 @@
 import React from 'react'
 import ClubCard from '../components/ClubCard'
 import SEO from '../components/SEO'
+import PageHero from '../components/PageHero'
+import { UserGroupIcon } from '@heroicons/react/24/outline'
 
 const Clubs = () => {
   const clubs = [
@@ -76,11 +78,14 @@ const Clubs = () => {
       />
       <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-black text-ayBlue mb-4">Explore AY Clubs</h1>
-          <p className="text-xl text-gray-600">Choose your club and grow in faith, service, and leadership</p>
-        </div>
+        {/* Hero Section */}
+        <PageHero 
+          title="Explore AY Clubs"
+          subtitle="Choose your club and grow in faith, service, and leadership"
+          backgroundImage="/20221227_175624.jpg"
+          icon={UserGroupIcon}
+          gradient="from-red-900 via-rose-800 to-pink-900"
+        />
 
         {/* Clubs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react'
 import EventCard from '../components/EventCard'
 import apiService from '../services/api'
 import SEO from '../components/SEO'
+import PageHero from '../components/PageHero'
+import { CalendarDaysIcon } from '@heroicons/react/24/outline'
 
 const Events = () => {
   const [currentPage, setCurrentPage] = useState(0)
@@ -193,13 +195,14 @@ const Events = () => {
       />
       <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-blue-900 mb-4">News & Events</h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Stay updated with upcoming events and announcements from the AY movement across Rwanda.
-          </p>
-        </div>
+        {/* Hero Section */}
+        <PageHero 
+          title="News & Events"
+          subtitle="Stay updated with upcoming events and announcements from the AY movement across Rwanda."
+          backgroundImage="/20221230_123722.jpg"
+          icon={CalendarDaysIcon}
+          gradient="from-green-900 via-teal-800 to-blue-900"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Events Section - Left Side */}

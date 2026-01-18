@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
-import { PhoneIcon, EnvelopeIcon, GlobeAltIcon, MapPinIcon } from '@heroicons/react/24/solid'
+import { PhoneIcon, EnvelopeIcon, GlobeAltIcon, MapPinIcon, ChatBubbleLeftRightIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
 import SEO from '../components/SEO'
+import PageHero from '../components/PageHero'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -79,15 +80,16 @@ const Contact = () => {
           },
         }}
       />
-      <div className="min-h-screen bg-gray-50 py-16">
+      <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-black text-blue-900 mb-4">Contact Us</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Get in touch with us. We'd love to hear from you and answer any questions you may have.
-          </p>
-        </div>
+        {/* Hero Section */}
+        <PageHero 
+          title="Contact Us"
+          subtitle="Get in touch with us. We'd love to hear from you and answer any questions you may have."
+          backgroundImage="/DSC_0649.JPG"
+          icon={ChatBubbleLeftRightIcon}
+          gradient="from-teal-900 via-cyan-800 to-blue-900"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Contact Form */}

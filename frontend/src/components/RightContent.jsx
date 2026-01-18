@@ -162,13 +162,13 @@ const RightContent = ({ variant = 'sidebar' }) => {
     )
   }
 
-  // Sidebar variant for desktop (xl and above only)
+  // Sidebar variant for desktop (lg and above)
   return (
     <>
       {/* Toggle Button - Moved down below the logo, with white background and blue icon */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className={`hidden xl:flex fixed top-48 z-[61] items-center justify-center w-10 h-12 bg-white text-blue-600 rounded-l-xl shadow-lg hover:bg-gray-50 hover:shadow-xl transition-all duration-300 border border-r-0 border-gray-200 ${
+        className={`hidden lg:flex fixed top-48 z-[61] items-center justify-center w-10 h-12 bg-white text-blue-600 rounded-l-xl shadow-lg hover:bg-gray-50 hover:shadow-xl transition-all duration-300 border border-r-0 border-gray-200 ${
           isCollapsed ? 'right-0' : 'right-[260px]'
         }`}
         aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
@@ -180,9 +180,9 @@ const RightContent = ({ variant = 'sidebar' }) => {
         )}
       </button>
 
-      {/* Sidebar Panel - Only visible on xl screens and above */}
+      {/* Sidebar Panel - Only visible on lg screens and above */}
       <div 
-        className={`hidden xl:block fixed top-20 right-0 w-[260px] h-[calc(100vh-5rem)] overflow-y-auto bg-white/95 backdrop-blur-sm shadow-2xl z-[60] rounded-tl-2xl border-l border-gray-200 transition-transform duration-300 ease-in-out ${
+        className={`hidden lg:block fixed top-20 right-0 w-[260px] h-[calc(100vh-5rem)] overflow-y-auto bg-white/95 backdrop-blur-sm shadow-2xl z-[60] rounded-tl-2xl border-l border-gray-200 transition-transform duration-300 ease-in-out ${
           isCollapsed ? 'translate-x-full' : 'translate-x-0'
         }`} 
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}

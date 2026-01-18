@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeftIcon, CalendarIcon, UserIcon, HeartIcon, ShareIcon, BookOpenIcon, AdjustmentsHorizontalIcon, EyeIcon } from '@heroicons/react/24/outline';
+import { ArrowLeftIcon, CalendarIcon, UserIcon, HeartIcon, ShareIcon, BookOpenIcon, AdjustmentsHorizontalIcon, EyeIcon, HandRaisedIcon } from '@heroicons/react/24/outline';
 import apiService from '../services/api';
 import SEO from './SEO';
 
@@ -243,7 +243,7 @@ const DevotionDetail = () => {
             {devotion.prayerPoints && devotion.prayerPoints.length > 0 && (
               <div className="mt-8 p-6 bg-blue-50 rounded-xl">
                 <h3 className="text-lg font-semibold text-blue-800 mb-4 flex items-center">
-                  <span className="mr-2">🙏</span>
+                  <HandRaisedIcon className="w-5 h-5 mr-2 text-blue-600" />
                   Prayer Points
                 </h3>
                 <ul className="space-y-2">

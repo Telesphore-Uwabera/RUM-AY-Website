@@ -11,6 +11,7 @@ import {
 } from '@heroicons/react/24/outline'
 import apiService from '../services/api'
 import SEO from '../components/SEO'
+import PageHero from '../components/PageHero'
 
 const News = () => {
   const [newsItems, setNewsItems] = useState([])
@@ -116,21 +117,15 @@ const News = () => {
         }}
       />
       <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center">
-            <div className="inline-flex items-center space-x-3 mb-4">
-              <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-                <NewspaperIcon className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-3xl font-bold text-gray-900">Latest News</h1>
-            </div>
-            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-              Stay updated with the latest happenings in our Adventist Youth community
-            </p>
-          </div>
-        </div>
+      {/* Hero Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <PageHero 
+          title="Latest News"
+          subtitle="Stay updated with the latest happenings in our Adventist Youth community"
+          backgroundImage="/20221227_175934.jpg"
+          icon={NewspaperIcon}
+          gradient="from-purple-900 via-indigo-800 to-blue-900"
+        />
       </div>
 
       {/* Filters and Search */}
