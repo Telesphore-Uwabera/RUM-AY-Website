@@ -41,6 +41,9 @@ import TermsAndConditions from './pages/TermsAndConditions'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import CookiesPolicy from './pages/CookiesPolicy'
 
+// Admin panel
+import Admin from './pages/Admin'
+
 // Layout wrapper component for ALL pages with sidebar
 function PageLayout({ children, showRightContent = false }) {
   return (
@@ -124,6 +127,11 @@ function App() {
       document.documentElement.style.scrollBehavior = 'auto'
     }
   }, [])
+
+  // Admin route should not have Header/Footer/Sidebar
+  if (location.pathname.startsWith('/admin')) {
+    return <Admin />
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
