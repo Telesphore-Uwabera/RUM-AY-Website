@@ -49,8 +49,8 @@ function PageLayout({ children, showRightContent = false }) {
       <Sidebar />
       
       {/* Main content area - positioned on the left side with responsive right margin for sidebar */}
-      <div className="flex flex-col lg:flex-row gap-6 p-4 pr-8 sm:pr-10 md:pr-12 lg:pr-16 xl:pr-40">
-        <main className="flex-1">
+      <div className="flex flex-col lg:flex-row gap-6 p-4 pr-8 sm:pr-10 md:pr-12 lg:pr-[280px] xl:pr-[300px]">
+        <main className="flex-1 transition-all duration-300">
           {children}
         </main>
         {/* RightContent is now fixed positioned, so we don't need it in the flex layout */}
