@@ -162,27 +162,27 @@ const RightContent = ({ variant = 'sidebar' }) => {
     )
   }
 
-  // Sidebar variant for desktop (lg and above)
+  // Sidebar variant for desktop (xl and above only)
   return (
     <>
-      {/* Toggle Button - Always visible when sidebar is collapsed */}
+      {/* Toggle Button - Moved down below the logo, with white background and blue icon */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className={`hidden lg:flex fixed top-24 z-[61] items-center justify-center w-8 h-16 bg-gradient-to-b from-blue-600 to-blue-800 text-white rounded-l-lg shadow-lg hover:from-blue-700 hover:to-blue-900 transition-all duration-300 ${
+        className={`hidden xl:flex fixed top-48 z-[61] items-center justify-center w-10 h-12 bg-white text-blue-600 rounded-l-xl shadow-lg hover:bg-gray-50 hover:shadow-xl transition-all duration-300 border border-r-0 border-gray-200 ${
           isCollapsed ? 'right-0' : 'right-[260px]'
         }`}
         aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
       >
         {isCollapsed ? (
-          <ChevronLeftIcon className="w-5 h-5" />
+          <ChevronLeftIcon className="w-6 h-6 text-blue-600 font-bold stroke-2" />
         ) : (
-          <ChevronRightIcon className="w-5 h-5" />
+          <ChevronRightIcon className="w-6 h-6 text-blue-600 font-bold stroke-2" />
         )}
       </button>
 
-      {/* Sidebar Panel */}
+      {/* Sidebar Panel - Only visible on xl screens and above */}
       <div 
-        className={`hidden lg:block fixed top-20 right-0 w-[260px] h-[calc(100vh-5rem)] overflow-y-auto bg-white/95 backdrop-blur-sm shadow-2xl z-[60] rounded-tl-2xl border-l border-gray-200 transition-transform duration-300 ease-in-out ${
+        className={`hidden xl:block fixed top-20 right-0 w-[260px] h-[calc(100vh-5rem)] overflow-y-auto bg-white/95 backdrop-blur-sm shadow-2xl z-[60] rounded-tl-2xl border-l border-gray-200 transition-transform duration-300 ease-in-out ${
           isCollapsed ? 'translate-x-full' : 'translate-x-0'
         }`} 
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}

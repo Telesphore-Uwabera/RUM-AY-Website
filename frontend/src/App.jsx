@@ -49,7 +49,7 @@ function PageLayout({ children, showRightContent = false }) {
       <Sidebar />
       
       {/* Main content area - positioned on the left side with responsive right margin for sidebar */}
-      <div className="flex flex-col lg:flex-row gap-6 p-4 pr-8 sm:pr-10 md:pr-12 lg:pr-[280px] xl:pr-[300px]">
+      <div className="flex flex-col lg:flex-row gap-6 p-4 pr-8 sm:pr-10 md:pr-12 lg:pr-16 xl:pr-[300px]">
         <main className="flex-1 transition-all duration-300">
           {children}
         </main>
@@ -96,8 +96,8 @@ function Home() {
       <Hero />
       <Welcome />
       
-      {/* RightContent as Cards - Visible on small/medium screens */}
-      <div className="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* RightContent as Cards - Visible on small/medium/large screens (hidden on xl where sidebar is shown) */}
+      <div className="xl:hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <RightContent variant="cards" />
       </div>
       
@@ -128,7 +128,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      {/* RightContent as Sidebar - Fixed and appears in front of navigation - only on home page and large screens */}
+      {/* RightContent as Sidebar - Fixed and appears in front of navigation - only on home page and xl screens */}
       {isHomePage && <RightContent variant="sidebar" />}
       <main className="min-h-[500px] pt-16 sm:pt-20 md:pt-24">
         <Routes>

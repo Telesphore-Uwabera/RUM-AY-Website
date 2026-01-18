@@ -369,24 +369,25 @@ const Header = () => {
             </Link>
           </nav>
 
-          {/* Mobile menu button with enhanced animation */}
-          <div className="lg:hidden">
+          {/* Mobile menu button with enhanced animation and MENU text */}
+          <div className="lg:hidden mr-16 sm:mr-20 md:mr-24">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="relative p-2.5 rounded-xl text-blue-900 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-110 active:scale-95"
+              className="relative flex items-center space-x-2 px-3 py-2 rounded-xl text-blue-900 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-105 active:scale-95 border border-blue-200"
               aria-label="Toggle mobile menu"
             >
-              <div className="w-6 h-6 flex flex-col justify-center space-y-1.5 relative">
+              <div className="w-5 h-5 flex flex-col justify-center space-y-1 relative">
                 <span className={`h-0.5 w-full bg-gradient-to-r from-blue-600 to-blue-800 rounded-full transform transition-all duration-500 origin-center ${
-                  isMenuOpen ? 'rotate-45 translate-y-2' : 'translate-y-0'
+                  isMenuOpen ? 'rotate-45 translate-y-1.5' : 'translate-y-0'
                 }`}></span>
                 <span className={`h-0.5 w-full bg-gradient-to-r from-blue-600 to-blue-800 rounded-full transform transition-all duration-300 ${
                   isMenuOpen ? 'opacity-0 scale-0' : 'opacity-100 scale-100'
                 }`}></span>
                 <span className={`h-0.5 w-full bg-gradient-to-r from-blue-600 to-blue-800 rounded-full transform transition-all duration-500 origin-center ${
-                  isMenuOpen ? '-rotate-45 -translate-y-2' : 'translate-y-0'
+                  isMenuOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-0'
                 }`}></span>
               </div>
+              <span className="text-xs sm:text-sm font-bold text-blue-800 uppercase tracking-wider">Menu</span>
             </button>
           </div>
         </div>
