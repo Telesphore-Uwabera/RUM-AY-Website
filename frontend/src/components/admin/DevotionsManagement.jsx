@@ -169,7 +169,7 @@ const DevotionsManagement = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
       </div>
     );
   }
@@ -185,7 +185,7 @@ const DevotionsManagement = () => {
           </div>
           <button
             onClick={() => setShowForm(true)}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2"
+            className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors flex items-center space-x-2"
           >
             <PlusIcon className="h-5 w-5" />
             <span>Add Devotion</span>
@@ -210,7 +210,7 @@ const DevotionsManagement = () => {
                   value={formData.title}
                   onChange={(e) => setFormData({...formData, title: e.target.value})}
                   disabled={uploading}
-                  className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900 ${
                     uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                   }`}
                   required
@@ -225,7 +225,7 @@ const DevotionsManagement = () => {
                   type="text"
                   value={formData.theme}
                   onChange={(e) => setFormData({...formData, theme: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   required
                 />
               </div>
@@ -238,7 +238,7 @@ const DevotionsManagement = () => {
                   type="text"
                   value={formData.author.name}
                   onChange={(e) => setFormData({...formData, author: {...formData.author, name: e.target.value}})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   required
                 />
               </div>
@@ -251,7 +251,7 @@ const DevotionsManagement = () => {
                   type="text"
                   value={formData.author.title}
                   onChange={(e) => setFormData({...formData, author: {...formData.author, title: e.target.value}})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                 />
               </div>
 
@@ -263,7 +263,7 @@ const DevotionsManagement = () => {
                   type="text"
                   value={formData.scripture.reference}
                   onChange={(e) => setFormData({...formData, scripture: {...formData.scripture, reference: e.target.value}})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="e.g., John 3:16"
                   required
                 />
@@ -276,7 +276,7 @@ const DevotionsManagement = () => {
                 <textarea
                   value={formData.scripture.text}
                   onChange={(e) => setFormData({...formData, scripture: {...formData.scripture, text: e.target.value}})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   rows="3"
                   placeholder="Enter the scripture text..."
                   required
@@ -290,7 +290,7 @@ const DevotionsManagement = () => {
                 <select
                   value={formData.category}
                   onChange={(e) => setFormData({...formData, category: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                 >
                   <option value="Daily">Daily</option>
                   <option value="Weekly">Weekly</option>
@@ -308,7 +308,7 @@ const DevotionsManagement = () => {
                 <select
                   value={formData.targetAudience}
                   onChange={(e) => setFormData({...formData, targetAudience: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                 >
                   <option value="All">All</option>
                   <option value="Adventurers">Adventurers</option>
@@ -329,7 +329,7 @@ const DevotionsManagement = () => {
                   type="date"
                   value={formData.date}
                   onChange={(e) => setFormData({...formData, date: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   required
                 />
               </div>
@@ -342,7 +342,7 @@ const DevotionsManagement = () => {
                   value={formData.content}
                   onChange={(e) => setFormData({...formData, content: e.target.value})}
                   rows={8}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   required
                 />
               </div>
@@ -356,7 +356,7 @@ const DevotionsManagement = () => {
                       type="file"
                       accept="image/*"
                       onChange={handleImageChange}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                     />
                     <p className="text-xs text-gray-500 mt-1">Select an image for the devotion</p>
                   </div>
@@ -395,7 +395,7 @@ const DevotionsManagement = () => {
                   type="text"
                   value={formData.tags}
                   onChange={(e) => setFormData({...formData, tags: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="faith, prayer, youth, etc."
                 />
               </div>
@@ -407,7 +407,7 @@ const DevotionsManagement = () => {
                     id="featured"
                     checked={formData.featured}
                     onChange={(e) => setFormData({...formData, featured: e.target.checked})}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded"
                   />
                   <label htmlFor="featured" className="ml-2 block text-sm text-gray-900">
                     Featured Devotion
@@ -453,7 +453,7 @@ const DevotionsManagement = () => {
                   className={`px-4 py-2 rounded-md transition-colors flex items-center ${
                     uploading 
                       ? 'bg-gray-400 text-gray-200 cursor-not-allowed' 
-                      : 'bg-blue-600 text-white hover:bg-blue-700'
+                      : 'bg-blue-900 text-white hover:bg-blue-900'
                   }`}
                 >
                   {uploading ? (
@@ -559,7 +559,7 @@ const DevotionsManagement = () => {
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <button
                         onClick={() => handleEdit(devotion)}
-                        className="text-blue-600 hover:text-blue-900 mr-3"
+                        className="text-blue-900 hover:text-blue-900 mr-3"
                       >
                         <PencilIcon className="h-4 w-4" />
                       </button>

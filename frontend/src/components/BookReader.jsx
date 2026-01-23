@@ -145,7 +145,7 @@ const BookReader = ({ bookId, onClose }) => {
     return (
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
         <div className="bg-white rounded-lg p-8 text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto mb-4"></div>
           <p className="text-gray-600">Loading book...</p>
         </div>
       </div>
@@ -216,7 +216,7 @@ const BookReader = ({ bookId, onClose }) => {
                   </button>
                   <button
                     onClick={handleReadOnline}
-                    className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center"
+                    className="bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-900 font-semibold flex items-center justify-center"
                   >
                     <span className="flex items-center"><BookOpenIcon className="w-4 h-4 mr-1" /> Read Online</span>
                   </button>
@@ -241,7 +241,7 @@ const BookReader = ({ bookId, onClose }) => {
                   </button>
                   <button
                     onClick={handleReadOnline}
-                    className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center"
+                    className="bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-900 font-semibold flex items-center justify-center"
                   >
                     <span className="flex items-center"><BookOpenIcon className="w-4 h-4 mr-1" /> Read Online</span>
                   </button>

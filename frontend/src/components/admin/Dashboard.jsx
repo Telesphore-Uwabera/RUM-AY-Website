@@ -41,9 +41,9 @@ const Dashboard = ({ onNavigate }) => {
           change: '+12%',
           changeType: 'increase',
           icon: UsersIcon,
-          color: 'bg-blue-500',
+          color: 'bg-blue-900',
           bgColor: 'bg-blue-50',
-          gradient: 'from-blue-500 to-blue-600'
+          gradient: 'from-blue-900 to-blue-900'
         },
         {
           title: 'Total Events',
@@ -88,9 +88,9 @@ const Dashboard = ({ onNavigate }) => {
           change: '0%',
           changeType: 'neutral',
           icon: UsersIcon,
-          color: 'bg-blue-500',
+          color: 'bg-blue-900',
           bgColor: 'bg-blue-50',
-          gradient: 'from-blue-500 to-blue-600'
+          gradient: 'from-blue-900 to-blue-900'
         },
         {
           title: 'Total Events',
@@ -189,7 +189,7 @@ const Dashboard = ({ onNavigate }) => {
   const getDotColorClass = (color) => {
     switch (color) {
       case 'blue':
-        return 'bg-blue-500';
+        return 'bg-blue-900';
       case 'green':
         return 'bg-green-500';
       case 'purple':
@@ -208,7 +208,7 @@ const Dashboard = ({ onNavigate }) => {
   };
 
   const quickActions = [
-    { label: 'Create Event', action: 'events', color: 'bg-blue-600', icon: CalendarIcon },
+    { label: 'Create Event', action: 'events', color: 'bg-blue-900', icon: CalendarIcon },
     { label: 'Add User', action: 'users', color: 'bg-green-600', icon: UsersIcon },
     { label: 'Upload Book', action: 'library', color: 'bg-purple-600', icon: BookOpenIcon },
     { label: 'View Reports', action: 'analytics', color: 'bg-orange-600', icon: UserGroupIcon }
@@ -236,7 +236,7 @@ const Dashboard = ({ onNavigate }) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
       </div>
     );
   }
@@ -247,7 +247,7 @@ const Dashboard = ({ onNavigate }) => {
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-3">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-900 to-indigo-600 bg-clip-text text-transparent mb-3">
               Dashboard
             </h1>
             <p className="text-lg text-gray-600 max-w-2xl">
@@ -256,7 +256,7 @@ const Dashboard = ({ onNavigate }) => {
           </div>
           <div className="text-right">
             <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
-              <p className="text-sm text-blue-600 font-medium">Last updated</p>
+              <p className="text-sm text-blue-900 font-medium">Last updated</p>
               <p className="text-lg font-bold text-blue-800">Just now</p>
             </div>
           </div>
@@ -320,7 +320,7 @@ const Dashboard = ({ onNavigate }) => {
                   <h2 className="text-xl font-bold text-gray-900 mb-2">Recent Activities</h2>
                   <p className="text-gray-600">Latest updates from your ministry</p>
                 </div>
-                <div className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                <div className="bg-blue-100 text-blue-900 px-3 py-1 rounded-full text-sm font-medium">
                   Live Updates
                 </div>
               </div>
@@ -328,7 +328,7 @@ const Dashboard = ({ onNavigate }) => {
             <div className="px-8 py-6">
               {recentLoading ? (
                 <div className="text-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-900 mx-auto"></div>
                 </div>
               ) : recentActivities.length === 0 ? (
                 <div className="text-center py-8">
@@ -359,7 +359,7 @@ const Dashboard = ({ onNavigate }) => {
                     setShowAllActivities(true);
                     fetchAllActivities();
                   }}
-                  className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                  className="text-sm text-blue-900 hover:text-blue-900 font-medium"
                 >
                   View all activities →
                 </button>
@@ -465,7 +465,7 @@ const Dashboard = ({ onNavigate }) => {
 
               {allActivitiesLoading ? (
                 <div className="text-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-900 mx-auto"></div>
                   <p className="text-gray-500 mt-2">Loading activities...</p>
                 </div>
               ) : allActivities.length === 0 ? (

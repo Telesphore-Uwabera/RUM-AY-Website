@@ -17,7 +17,7 @@ import {
 
 const AdminSidebar = ({ activeTab, onTabChange, isOpen, user, onLogout, onClearToken }) => {
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: HomeIcon, color: 'text-blue-600', bgColor: 'bg-blue-50', borderColor: 'border-blue-200' },
+    { id: 'dashboard', label: 'Dashboard', icon: HomeIcon, color: 'text-blue-900', bgColor: 'bg-blue-50', borderColor: 'border-blue-200' },
     { id: 'users', label: 'Users', icon: UsersIcon, color: 'text-green-600', bgColor: 'bg-green-50', borderColor: 'border-green-200' },
     { id: 'events', label: 'Events', icon: CalendarIcon, color: 'text-purple-600', bgColor: 'bg-purple-50', borderColor: 'border-purple-200' },
     { id: 'library', label: 'Library', icon: BookOpenIcon, color: 'text-teal-600', bgColor: 'bg-teal-50', borderColor: 'border-teal-200' },
@@ -43,7 +43,7 @@ const AdminSidebar = ({ activeTab, onTabChange, isOpen, user, onLogout, onClearT
         {isOpen && (
           <div className="mb-8 p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100">
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-900 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
                 <span className="text-white text-lg font-bold">AY</span>
               </div>
               <div>
@@ -152,9 +152,9 @@ const AdminSidebar = ({ activeTab, onTabChange, isOpen, user, onLogout, onClearT
             <div className="space-y-2">
               <button 
                 onClick={() => onTabChange('users')}
-                className="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-700 transition-all duration-200 group hover:scale-105"
+                className="w-full flex items-center space-x-3 px-3 py-3 rounded-lg text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-900 transition-all duration-200 group hover:scale-105"
               >
-                <div className="w-2 h-2 bg-blue-500 rounded-full group-hover:scale-125 transition-transform"></div>
+                <div className="w-2 h-2 bg-blue-900 rounded-full group-hover:scale-125 transition-transform"></div>
                 <span className="font-medium">Add User</span>
               </button>
               <button 
@@ -223,7 +223,7 @@ const AdminSidebar = ({ activeTab, onTabChange, isOpen, user, onLogout, onClearT
       {/* Collapsed indicator */}
       {!isOpen && (
         <div className="absolute bottom-4 left-0 right-0 text-center">
-          <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full mx-auto flex items-center justify-center shadow-lg">
+          <div className="w-8 h-8 bg-gradient-to-br from-blue-900 to-indigo-600 rounded-full mx-auto flex items-center justify-center shadow-lg">
             <span className="text-white text-xs font-bold">AY</span>
           </div>
         </div>

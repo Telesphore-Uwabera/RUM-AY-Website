@@ -15,8 +15,8 @@ const NotFound = () => {
         <div className="max-w-2xl mx-auto text-center">
           <div className="mb-8 animate-bounce-in">
             <div className="relative inline-block">
-              <ExclamationTriangleIcon className="w-32 h-32 text-blue-600 mx-auto animate-pulse" />
-              <div className="absolute inset-0 bg-blue-600 rounded-full opacity-20 animate-ping"></div>
+              <ExclamationTriangleIcon className="w-32 h-32 text-blue-900 mx-auto animate-pulse" />
+              <div className="absolute inset-0 bg-blue-900 rounded-full opacity-20 animate-ping"></div>
             </div>
           </div>
           
@@ -35,7 +35,7 @@ const NotFound = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-delay">
             <Link
               to="/"
-              className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-full hover:from-blue-700 hover:to-indigo-700 transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl hover-lift"
+              className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-900 to-indigo-600 text-white font-semibold rounded-full hover:from-blue-900 hover:to-indigo-700 transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl hover-lift"
             >
               <HomeIcon className="w-5 h-5 mr-2" />
               Go Back Home
@@ -43,17 +43,17 @@ const NotFound = () => {
             
             <button
               onClick={() => window.history.back()}
-              className="inline-flex items-center px-8 py-4 border-2 border-blue-600 text-blue-600 font-semibold rounded-full hover:bg-blue-600 hover:text-white transform hover:scale-110 transition-all duration-300"
+              className="inline-flex items-center px-8 py-4 border-2 border-blue-900 text-blue-900 font-semibold rounded-full hover:bg-blue-900 hover:text-white transform hover:scale-110 transition-all duration-300"
             >
               Go Back
             </button>
           </div>
           
           <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-md mx-auto animate-fade-in-delay">
-            <Link to="/" className="text-blue-600 hover:text-blue-800 font-medium transition-colors">Home</Link>
-            <Link to="/events" className="text-blue-600 hover:text-blue-800 font-medium transition-colors">Events</Link>
-            <Link to="/news" className="text-blue-600 hover:text-blue-800 font-medium transition-colors">News</Link>
-            <Link to="/contact" className="text-blue-600 hover:text-blue-800 font-medium transition-colors">Contact</Link>
+            <Link to="/" className="text-blue-900 hover:text-blue-800 font-medium transition-colors">Home</Link>
+            <Link to="/events" className="text-blue-900 hover:text-blue-800 font-medium transition-colors">Events</Link>
+            <Link to="/news" className="text-blue-900 hover:text-blue-800 font-medium transition-colors">News</Link>
+            <Link to="/contact" className="text-blue-900 hover:text-blue-800 font-medium transition-colors">Contact</Link>
           </div>
         </div>
       </div>

@@ -165,7 +165,7 @@ const MasterGuideClub = () => {
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4 animate-slide-in-right p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <UserIcon className="w-5 h-5 text-blue-600" />
+                        <UserIcon className="w-5 h-5 text-blue-900" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Youth Ministry</h4>
@@ -242,10 +242,10 @@ const MasterGuideClub = () => {
         <div className="mb-20 animate-fade-in-up">
           <div className="text-center mb-12">
             <div className="flex items-center justify-center mb-8">
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full flex items-center justify-center mr-6">
+              <div className="w-16 h-16 bg-gradient-to-r from-blue-900 to-teal-500 rounded-full flex items-center justify-center mr-6">
                 <RocketLaunchIcon className="w-8 h-8 text-white" />
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-900 to-teal-600">
                 Master Guide Excellence Program
               </h2>
             </div>
@@ -256,7 +256,7 @@ const MasterGuideClub = () => {
           
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-teal-50 rounded-3xl border border-blue-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-400 to-teal-400 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-800 to-teal-400 rounded-full flex items-center justify-center mx-auto mb-6">
                 <TrophyIcon className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Master Guide Certification</h3>
@@ -276,7 +276,7 @@ const MasterGuideClub = () => {
             </div>
             
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-green-50 to-blue-50 rounded-3xl border border-green-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-              <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-blue-800 rounded-full flex items-center justify-center mx-auto mb-6">
                 <FireIcon className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Character Excellence</h3>

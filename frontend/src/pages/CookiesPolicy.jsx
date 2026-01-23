@@ -125,8 +125,8 @@ const CookiesPolicy = () => {
                 You can opt out of certain third-party cookies by visiting:
               </p>
               <ul className="list-disc pl-6 space-y-2 mt-2">
-                <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Google Analytics Opt-out</a></li>
-                <li>Network Advertising Initiative: <a href="http://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">NAI Opt-out</a></li>
+                <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-blue-900 hover:underline">Google Analytics Opt-out</a></li>
+                <li>Network Advertising Initiative: <a href="http://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" className="text-blue-900 hover:underline">NAI Opt-out</a></li>
               </ul>
             </section>
 

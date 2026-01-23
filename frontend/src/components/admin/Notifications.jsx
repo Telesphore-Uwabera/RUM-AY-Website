@@ -100,7 +100,7 @@ const Notifications = () => {
       case 'error':
         return <XCircleIcon className="h-5 w-5 text-red-500" />;
       default:
-        return <InformationCircleIcon className="h-5 w-5 text-blue-500" />;
+        return <InformationCircleIcon className="h-5 w-5 text-blue-900" />;
     }
   };
 
@@ -113,7 +113,7 @@ const Notifications = () => {
       case 'error':
         return 'border-l-red-500 bg-red-50';
       default:
-        return 'border-l-blue-500 bg-blue-50';
+        return 'border-l-blue-900 bg-blue-50';
     }
   };
 
@@ -141,7 +141,7 @@ const Notifications = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-900"></div>
       </div>
     );
   }
@@ -156,7 +156,7 @@ const Notifications = () => {
         <p className="text-gray-500 mb-4">{error}</p>
         <button
           onClick={fetchNotifications}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900"
         >
           Try Again
         </button>
@@ -177,7 +177,7 @@ const Notifications = () => {
         {unreadCount > 0 && (
           <button
             onClick={markAllAsRead}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+            className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 flex items-center space-x-2"
           >
             <CheckIcon className="h-4 w-4" />
             <span>Mark All Read</span>
@@ -192,7 +192,7 @@ const Notifications = () => {
             onClick={() => setFilter('all')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               filter === 'all'
-                ? 'bg-blue-100 text-blue-700 border border-blue-200'
+                ? 'bg-blue-100 text-blue-900 border border-blue-200'
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
@@ -202,7 +202,7 @@ const Notifications = () => {
             onClick={() => setFilter('unread')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               filter === 'unread'
-                ? 'bg-blue-100 text-blue-700 border border-blue-200'
+                ? 'bg-blue-100 text-blue-900 border border-blue-200'
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
@@ -212,7 +212,7 @@ const Notifications = () => {
             onClick={() => setFilter('read')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               filter === 'read'
-                ? 'bg-blue-100 text-blue-700 border border-blue-200'
+                ? 'bg-blue-100 text-blue-900 border border-blue-200'
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
           >
@@ -240,7 +240,7 @@ const Notifications = () => {
                         {notification.title}
                       </h3>
                       {!notification.isRead && (
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <div className="w-2 h-2 bg-blue-900 rounded-full"></div>
                       )}
                     </div>
                     <p className="mt-1 text-sm text-gray-600">
@@ -258,7 +258,7 @@ const Notifications = () => {
                   {!notification.isRead && (
                     <button
                       onClick={() => markAsRead(notification._id)}
-                      className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
+                      className="p-1 text-gray-400 hover:text-blue-900 transition-colors"
                       title="Mark as read"
                     >
                       <CheckIcon className="h-4 w-4" />

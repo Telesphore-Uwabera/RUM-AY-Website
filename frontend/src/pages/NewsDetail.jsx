@@ -119,7 +119,7 @@ const NewsDetail = () => {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
           <p className="text-gray-600 mt-4">Loading article...</p>
         </div>
       </div>
@@ -139,7 +139,7 @@ const NewsDetail = () => {
           <p className="text-gray-500 mb-4">{error}</p>
           <button
             onClick={() => navigate('/news')}
-            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-blue-900 transition-colors"
           >
             <ArrowLeftIcon className="w-4 h-4 mr-2" />
             Back to News
@@ -203,14 +203,14 @@ const NewsDetail = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <button
             onClick={() => navigate('/news')}
-            className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium mb-4"
+            className="inline-flex items-center text-blue-900 hover:text-blue-900 font-medium mb-4"
           >
             <ArrowLeftIcon className="w-4 h-4 mr-2" />
             Back to News
           </button>
           
           <div className="flex items-center space-x-4 mb-4">
-            <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 bg-blue-900 rounded-full flex items-center justify-center">
               <NewspaperIcon className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -236,14 +236,14 @@ const NewsDetail = () => {
               
               {/* Category and Priority Badges */}
               <div className="absolute top-4 left-4 flex space-x-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-blue-600 text-white">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-blue-900 text-white">
                   {newsItem.category}
                 </span>
                 {newsItem.priority && (
                   <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
                     newsItem.priority === 'Breaking' ? 'bg-red-500 text-white' :
                     newsItem.priority === 'High' ? 'bg-orange-500 text-white' :
-                    newsItem.priority === 'Medium' ? 'bg-blue-500 text-white' :
+                    newsItem.priority === 'Medium' ? 'bg-blue-900 text-white' :
                     'bg-gray-500 text-white'
                   }`}>
                     {newsItem.priority}
@@ -277,7 +277,7 @@ const NewsDetail = () => {
 
             {/* Short Content */}
             {newsItem.shortContent && (
-              <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+              <div className="bg-blue-50 border-l-4 border-blue-800 p-4 mb-6">
                 <p className="text-blue-800 font-medium">{newsItem.shortContent}</p>
               </div>
             )}
@@ -312,7 +312,7 @@ const NewsDetail = () => {
                 <h3 className="text-lg font-semibold text-gray-900 mb-3">About the Author</h3>
                 <div className="flex items-start space-x-4">
                   <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                    <UserIcon className="w-6 h-6 text-blue-600" />
+                    <UserIcon className="w-6 h-6 text-blue-900" />
                   </div>
                   <div>
                     <p className="font-medium text-gray-900">{newsItem.author.name || 'Unknown Author'}</p>

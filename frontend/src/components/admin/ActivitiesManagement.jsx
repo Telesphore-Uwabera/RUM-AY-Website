@@ -162,7 +162,7 @@ const ActivitiesManagement = () => {
 
   const getActivityColor = (color) => {
     const colorMap = {
-      blue: 'bg-blue-500',
+      blue: 'bg-blue-900',
       green: 'bg-green-500',
       purple: 'bg-purple-500',
       indigo: 'bg-indigo-500',
@@ -199,7 +199,7 @@ const ActivitiesManagement = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-900"></div>
       </div>
     );
   }
@@ -214,7 +214,7 @@ const ActivitiesManagement = () => {
         <p className="text-gray-500 mb-4">{error}</p>
         <button
           onClick={fetchActivities}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900"
         >
           Try Again
         </button>
@@ -233,7 +233,7 @@ const ActivitiesManagement = () => {
         <div className="flex space-x-2">
           <button
             onClick={fetchActivities}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+            className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 flex items-center space-x-2"
           >
             <ChartBarIcon className="h-4 w-4" />
             <span>Refresh</span>
@@ -255,7 +255,7 @@ const ActivitiesManagement = () => {
               setSelectedType('all');
               await fetchActivities();
             }}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+            className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 flex items-center space-x-2"
           >
             <ChartBarIcon className="h-4 w-4" />
             <span>Today's Activities</span>
@@ -295,7 +295,7 @@ const ActivitiesManagement = () => {
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
             >
               {activityTypes.map(type => (
                 <option key={type.value} value={type.value}>
@@ -314,7 +314,7 @@ const ActivitiesManagement = () => {
             <select
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
             >
               {dateRanges.map(range => (
                 <option key={range.value} value={range.value}>
@@ -335,14 +335,14 @@ const ActivitiesManagement = () => {
                   type="date"
                   value={customStartDate}
                   onChange={(e) => setCustomStartDate(e.target.value)}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="Start Date"
                 />
                 <input
                   type="date"
                   value={customEndDate}
                   onChange={(e) => setCustomEndDate(e.target.value)}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="End Date"
                 />
               </div>
@@ -356,7 +356,7 @@ const ActivitiesManagement = () => {
         <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
           <div className="flex items-center">
             <div className="p-2 bg-blue-100 rounded-lg">
-              <ChartBarIcon className="h-6 w-6 text-blue-600" />
+              <ChartBarIcon className="h-6 w-6 text-blue-900" />
             </div>
             <div className="ml-3">
               <p className="text-sm font-medium text-gray-600">Total Activities</p>

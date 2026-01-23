@@ -36,7 +36,7 @@ const Announcements = () => {
       case 'medium':
         return 'from-yellow-500 to-orange-500'
       case 'low':
-        return 'from-green-500 to-blue-500'
+        return 'from-green-500 to-blue-900'
       default:
         return 'from-gray-500 to-gray-600'
     }

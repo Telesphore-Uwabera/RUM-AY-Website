@@ -72,7 +72,7 @@ const AdventurersClub = () => {
               onLoad={() => console.log('Successfully loaded Adventurers Club image')}
             />
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mb-4 sm:mb-6 animate-slide-up">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-900 via-purple-600 to-pink-600 mb-4 sm:mb-6 animate-slide-up">
             Adventurers Club
           </h1>
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4 text-justify">
@@ -81,7 +81,7 @@ const AdventurersClub = () => {
           </p>
           <div className="mt-8 flex justify-center space-x-4">
             <span className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">
-              <span className="w-2 h-2 bg-blue-600 rounded-full mr-2"></span>
+              <span className="w-2 h-2 bg-blue-900 rounded-full mr-2"></span>
               Ages 4-9
             </span>
             <span className="inline-flex items-center px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold">
@@ -103,7 +103,7 @@ const AdventurersClub = () => {
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center mr-4">
-                  <StarIcon className="w-6 h-6 text-blue-600" />
+                  <StarIcon className="w-6 h-6 text-blue-900" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">About Our Club</h2>
               </div>
@@ -112,7 +112,7 @@ const AdventurersClub = () => {
               </p>
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl border border-blue-100">
-                  <h3 className="text-xl font-bold text-blue-700 mb-3">Age Group</h3>
+                  <h3 className="text-xl font-bold text-blue-900 mb-3">Age Group</h3>
                   <p className="text-gray-700 font-medium">4-9 years old</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border border-purple-100">
@@ -124,7 +124,7 @@ const AdventurersClub = () => {
                   <p className="text-gray-700 font-medium">Faith, character, family values</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl border border-blue-100">
-                  <h3 className="text-xl font-bold text-blue-700 mb-3">Activities</h3>
+                  <h3 className="text-xl font-bold text-blue-900 mb-3">Activities</h3>
                   <p className="text-gray-700 font-medium">Fun, interactive learning</p>
                 </div>
               </div>
@@ -143,7 +143,7 @@ const AdventurersClub = () => {
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <PaintBrushIcon className="w-5 h-5 text-blue-600" />
+                        <PaintBrushIcon className="w-5 h-5 text-blue-900" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Creative Arts & Crafts</h4>
@@ -224,7 +224,7 @@ const AdventurersClub = () => {
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl border border-blue-200">
                   <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
-                    <StarIcon className="w-12 h-12 text-blue-600" />
+                    <StarIcon className="w-12 h-12 text-blue-900" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Character Development</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -246,7 +246,7 @@ const AdventurersClub = () => {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
+        <div className="text-center bg-gradient-to-r from-blue-900 via-purple-600 to-pink-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Start Your Child's Adventure Today!</h2>
           <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed text-justify">
             Give your child the gift of faith, friendship, and fun in a safe, nurturing environment where they can discover, learn, and grow.
@@ -254,7 +254,7 @@ const AdventurersClub = () => {
           <div className="flex justify-center">
             <button 
               onClick={handleContactLeaders}
-              className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
+              className="border-3 border-white text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-blue-900 transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
             >
               Contact Leaders
             </button>

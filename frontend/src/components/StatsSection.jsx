@@ -16,7 +16,7 @@ const StatsSection = () => {
       icon: UserGroupIcon, 
       value: 5000, 
       label: 'Active Members',
-      color: 'text-blue-600',
+      color: 'text-blue-900',
       bgColor: 'bg-blue-100'
     },
     { 

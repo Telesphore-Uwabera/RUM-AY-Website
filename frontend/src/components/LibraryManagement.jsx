@@ -78,7 +78,7 @@ const LibraryManagement = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
       </div>
     );
   }
@@ -103,7 +103,7 @@ const LibraryManagement = () => {
                 placeholder="Search by title, author, or description..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               />
             </div>
 
@@ -113,7 +113,7 @@ const LibraryManagement = () => {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               >
                 <option value="">All Categories</option>
                 <option value="Spiritual">Spiritual</option>
@@ -131,7 +131,7 @@ const LibraryManagement = () => {
               <select
                 value={selectedLanguage}
                 onChange={(e) => setSelectedLanguage(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               >
                 <option value="">All Languages</option>
                 <option value="English">English</option>
@@ -164,7 +164,7 @@ const LibraryManagement = () => {
           <p className="text-gray-600">
             Showing {filteredBooks.length} of {books.length} books
             {(searchTerm || selectedCategory || selectedLanguage) && (
-              <span className="text-blue-600 ml-2">
+              <span className="text-blue-900 ml-2">
                 (filtered)
               </span>
             )}
@@ -186,9 +186,9 @@ const LibraryManagement = () => {
         {filteredBooks.length === 0 && !loading && (
           <div className="text-center py-16">
             <div className="bg-white rounded-2xl shadow-lg p-12 border border-blue-200">
-              <BookOpenIcon className="w-16 h-16 mx-auto mb-4 text-blue-500" />
+              <BookOpenIcon className="w-16 h-16 mx-auto mb-4 text-blue-900" />
               <h3 className="text-2xl font-bold text-blue-800 mb-4">No Books Available</h3>
-              <p className="text-blue-600 text-lg">
+              <p className="text-blue-900 text-lg">
                 We don't have any books in our library at the moment. Check back soon for spiritual resources!
               </p>
             </div>
@@ -299,7 +299,7 @@ const BookCard = ({ book, onReadOnline }) => {
         ) : null}
         <div className="w-full h-48 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center" style={{display: 'none'}}>
           <div className="text-center">
-            <BookOpenIcon className="w-10 h-10 mb-2 text-blue-500" />
+            <BookOpenIcon className="w-10 h-10 mb-2 text-blue-900" />
             <p className="text-gray-500 text-sm">No Cover</p>
           </div>
         </div>

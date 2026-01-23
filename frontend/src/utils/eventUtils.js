@@ -70,6 +70,6 @@ export const getEventStatus = (event) => {
 export const getEventStatusColor = (event) => {
   if (isEventPast(event)) return 'bg-gray-500';
   if (isEventOngoing(event)) return 'bg-green-500';
-  if (isEventUpcoming(event)) return 'bg-blue-500';
+  if (isEventUpcoming(event)) return 'bg-blue-900';
   return 'bg-gray-500';
 };

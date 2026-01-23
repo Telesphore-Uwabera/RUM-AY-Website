@@ -63,7 +63,7 @@ const Home = () => {
                 <div className="bg-white rounded-2xl shadow-lg p-6 border border-blue-100">
                   <h3 className="text-xl font-bold text-blue-900 mb-4">Quick Actions</h3>
                   <div className="space-y-3">
-                    <a href="/events" className="block w-full bg-blue-600 text-white py-3 px-4 rounded-lg text-center font-semibold hover:bg-blue-700 transition-colors">
+                    <a href="/events" className="block w-full bg-blue-900 text-white py-3 px-4 rounded-lg text-center font-semibold hover:bg-blue-900 transition-colors">
                       View Events
                     </a>
                     <a href="/library" className="block w-full bg-green-600 text-white py-3 px-4 rounded-lg text-center font-semibold hover:bg-green-700 transition-colors">

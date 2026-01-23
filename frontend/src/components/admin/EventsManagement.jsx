@@ -369,7 +369,7 @@ const EventsManagement = () => {
         <p className="text-gray-500 mb-4">{error}</p>
         <button
           onClick={fetchEvents}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900"
         >
           Try Again
         </button>
@@ -387,7 +387,7 @@ const EventsManagement = () => {
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2"
+          className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors flex items-center space-x-2"
         >
           <PlusIcon className="h-5 w-5" />
           <span>Create Event</span>
@@ -405,7 +405,7 @@ const EventsManagement = () => {
                 placeholder="Search events..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               />
             </div>
           </div>
@@ -414,7 +414,7 @@ const EventsManagement = () => {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
             >
               <option value="all">All Status</option>
               <option value="upcoming">Upcoming</option>
@@ -431,7 +431,7 @@ const EventsManagement = () => {
         {filteredEvents.map((event) => (
           <div key={event.id} className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
             {/* Event Image */}
-            <div className="h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center overflow-hidden">
+            <div className="h-48 bg-gradient-to-br from-blue-800 to-purple-500 flex items-center justify-center overflow-hidden">
               {event.images && event.images.length > 0 ? (
                 <img 
                   src={event.images[0].url || event.images[0]} 
@@ -479,7 +479,7 @@ const EventsManagement = () => {
               <div className="flex space-x-2">
                 <button
                   onClick={() => handleEditEvent(event)}
-                  className="flex-1 bg-blue-600 text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1"
+                  className="flex-1 bg-blue-900 text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-blue-900 transition-colors flex items-center justify-center space-x-1"
                 >
                   <PencilIcon className="h-4 w-4" />
                   <span>Edit</span>
@@ -518,7 +518,7 @@ const EventsManagement = () => {
                   type="text"
                   value={newEvent.title}
                   onChange={(e) => setNewEvent({...newEvent, title: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="Enter event title"
                   required
                 />
@@ -530,7 +530,7 @@ const EventsManagement = () => {
                   value={newEvent.description}
                   onChange={(e) => setNewEvent({...newEvent, description: e.target.value})}
                   rows="3"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="Enter event description"
                   required
                 />
@@ -541,7 +541,7 @@ const EventsManagement = () => {
                 <select
                   value={newEvent.eventType}
                   onChange={(e) => setNewEvent({...newEvent, eventType: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   required
                 >
                   <option value="Camp">Camp</option>
@@ -562,7 +562,7 @@ const EventsManagement = () => {
                     type="date"
                     value={newEvent.startDate}
                     onChange={(e) => setNewEvent({...newEvent, startDate: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     required
                   />
                 </div>
@@ -572,7 +572,7 @@ const EventsManagement = () => {
                     type="date"
                     value={newEvent.endDate}
                     onChange={(e) => setNewEvent({...newEvent, endDate: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -584,7 +584,7 @@ const EventsManagement = () => {
                     type="time"
                     value={newEvent.startTime}
                     onChange={(e) => setNewEvent({...newEvent, startTime: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     required
                   />
                 </div>
@@ -594,7 +594,7 @@ const EventsManagement = () => {
                     type="time"
                     value={newEvent.endTime}
                     onChange={(e) => setNewEvent({...newEvent, endTime: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -609,7 +609,7 @@ const EventsManagement = () => {
                       type="text"
                       value={newEvent.location.name}
                       onChange={(e) => setNewEvent({...newEvent, location: {...newEvent.location, name: e.target.value}})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="e.g., Kigali Convention Centre"
                       required
                     />
@@ -620,7 +620,7 @@ const EventsManagement = () => {
                       type="text"
                       value={newEvent.location.address}
                       onChange={(e) => setNewEvent({...newEvent, location: {...newEvent.location, address: e.target.value}})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="Enter full address"
                       required
                     />
@@ -631,7 +631,7 @@ const EventsManagement = () => {
                       type="text"
                       value={newEvent.location.city}
                       onChange={(e) => setNewEvent({...newEvent, location: {...newEvent.location, city: e.target.value}})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="e.g., Kigali"
                       required
                     />
@@ -649,7 +649,7 @@ const EventsManagement = () => {
                       type="text"
                       value={newEvent.organizer.name}
                       onChange={(e) => setNewEvent({...newEvent, organizer: {...newEvent.organizer, name: e.target.value}})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="Enter organizer name"
                       required
                     />
@@ -660,7 +660,7 @@ const EventsManagement = () => {
                       type="email"
                       value={newEvent.organizer.email}
                       onChange={(e) => setNewEvent({...newEvent, organizer: {...newEvent.organizer, email: e.target.value}})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="Enter organizer email"
                       required
                     />
@@ -671,7 +671,7 @@ const EventsManagement = () => {
                       type="tel"
                       value={newEvent.organizer.phone}
                       onChange={(e) => setNewEvent({...newEvent, organizer: {...newEvent.organizer, phone: e.target.value}})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="Enter organizer phone"
                     />
                   </div>
@@ -686,7 +686,7 @@ const EventsManagement = () => {
                     type="number"
                     value={newEvent.capacity}
                     onChange={(e) => setNewEvent({...newEvent, capacity: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     placeholder="Enter max participants"
                   />
                 </div>
@@ -695,7 +695,7 @@ const EventsManagement = () => {
                   <select
                     value={newEvent.targetAudience}
                     onChange={(e) => setNewEvent({...newEvent, targetAudience: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   >
                     <option value="All Youth">All Youth</option>
                     <option value="Adventurers">Adventurers</option>
@@ -718,7 +718,7 @@ const EventsManagement = () => {
                     id="isOnline"
                     checked={newEvent.isOnline}
                     onChange={(e) => setNewEvent({...newEvent, isOnline: e.target.checked})}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded"
                   />
                   <label htmlFor="isOnline" className="text-sm font-medium text-gray-700">
                     This is an online event
@@ -731,7 +731,7 @@ const EventsManagement = () => {
                       type="url"
                       value={newEvent.onlineLink}
                       onChange={(e) => setNewEvent({...newEvent, onlineLink: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="Enter meeting link (Zoom, Teams, etc.)"
                     />
                   </div>
@@ -747,7 +747,7 @@ const EventsManagement = () => {
                       id="isFeatured"
                       checked={newEvent.isFeatured}
                       onChange={(e) => setNewEvent({...newEvent, isFeatured: e.target.checked})}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      className="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded"
                     />
                     <label htmlFor="isFeatured" className="text-sm font-medium text-gray-700">
                       Featured Event
@@ -759,7 +759,7 @@ const EventsManagement = () => {
                     <select
                       value={newEvent.status}
                       onChange={(e) => setNewEvent({...newEvent, status: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     >
                       <option value="Draft">Draft</option>
                       <option value="Published">Published</option>
@@ -779,7 +779,7 @@ const EventsManagement = () => {
                       multiple
                       accept="image/*"
                       onChange={handleImageChange}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     />
                     <p className="text-xs text-gray-500 mt-1">Select multiple images for the event</p>
                   </div>
@@ -815,7 +815,7 @@ const EventsManagement = () => {
                 <select
                   value={newEvent.status || ''}
                   onChange={(e) => setNewEvent({...newEvent, status: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                 >
                   <option value="upcoming">Upcoming</option>
                   <option value="ongoing">Ongoing</option>
@@ -868,7 +868,7 @@ const EventsManagement = () => {
               </button>
               <button
                 onClick={editingEvent ? handleUpdateEvent : handleAddEvent}
-                className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                className="flex-1 bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors"
               >
                 {editingEvent ? 'Update Event' : 'Create Event'}
               </button>

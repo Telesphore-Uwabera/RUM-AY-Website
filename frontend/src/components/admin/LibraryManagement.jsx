@@ -217,7 +217,7 @@ const LibraryManagement = () => {
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2"
+          className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors flex items-center space-x-2"
         >
           <PlusIcon className="h-5 w-5" />
           <span>Add {activeTab === 'books' ? 'Book' : 'Category'}</span>
@@ -232,7 +232,7 @@ const LibraryManagement = () => {
               onClick={() => setActiveTab('books')}
               className={`py-4 px-1 border-b-2 font-medium text-sm ${
                 activeTab === 'books'
-                  ? 'border-blue-500 text-blue-600'
+                  ? 'border-blue-900 text-blue-900'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
@@ -242,7 +242,7 @@ const LibraryManagement = () => {
               onClick={() => setActiveTab('categories')}
               className={`py-4 px-1 border-b-2 font-medium text-sm ${
                 activeTab === 'categories'
-                  ? 'border-blue-500 text-blue-600'
+                  ? 'border-blue-900 text-blue-900'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
@@ -265,7 +265,7 @@ const LibraryManagement = () => {
                         placeholder="Search books..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       />
                     </div>
                   </div>
@@ -273,7 +273,7 @@ const LibraryManagement = () => {
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   >
                     <option value="all">All Categories</option>
                     {categories.map(category => (
@@ -286,7 +286,7 @@ const LibraryManagement = () => {
               {/* Loading State */}
               {loading && (
                 <div className="text-center py-8">
-                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-900"></div>
                   <p className="mt-2 text-gray-600">Loading books...</p>
                 </div>
               )}
@@ -326,7 +326,7 @@ const LibraryManagement = () => {
                     <div className="p-6">
                       <div className="flex items-start justify-between mb-3">
                         <span 
-                          className="inline-flex px-2 py-1 text-xs font-semibold rounded-full text-white bg-blue-600"
+                          className="inline-flex px-2 py-1 text-xs font-semibold rounded-full text-white bg-blue-900"
                         >
                           {book.category}
                         </span>
@@ -370,7 +370,7 @@ const LibraryManagement = () => {
                       <div className="flex space-x-2">
                         <button
                           onClick={() => handleEditBook(book)}
-                          className="flex-1 bg-blue-600 text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1"
+                          className="flex-1 bg-blue-900 text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-blue-900 transition-colors flex items-center justify-center space-x-1"
                         >
                           <PencilIcon className="h-4 w-4" />
                           <span>Edit</span>
@@ -429,7 +429,7 @@ const LibraryManagement = () => {
                       type="text"
                       value={newCategory.name}
                       onChange={(e) => setNewCategory({...newCategory, name: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="Enter category name"
                     />
                   </div>
@@ -439,7 +439,7 @@ const LibraryManagement = () => {
                       type="text"
                       value={newCategory.description}
                       onChange={(e) => setNewCategory({...newCategory, description: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                       placeholder="Enter category description"
                     />
                   </div>
@@ -449,13 +449,13 @@ const LibraryManagement = () => {
                       type="color"
                       value={newCategory.color}
                       onChange={(e) => setNewCategory({...newCategory, color: e.target.value})}
-                      className="w-full h-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full h-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     />
                   </div>
                 </div>
                 <button
                   onClick={handleAddCategory}
-                  className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                  className="mt-4 bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors"
                 >
                   Add Category
                 </button>
@@ -481,7 +481,7 @@ const LibraryManagement = () => {
                   value={newBook.title}
                   onChange={(e) => setNewBook({...newBook, title: e.target.value})}
                   disabled={uploading}
-                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                     uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                   }`}
                   placeholder="Enter book title"
@@ -495,7 +495,7 @@ const LibraryManagement = () => {
                   value={newBook.author}
                   onChange={(e) => setNewBook({...newBook, author: e.target.value})}
                   disabled={uploading}
-                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                     uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                   }`}
                   placeholder="Enter author name"
@@ -526,7 +526,7 @@ const LibraryManagement = () => {
                   rows="3"
                   disabled={uploading}
                   maxLength={150}
-                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                     uploading 
                       ? 'bg-gray-100 cursor-not-allowed border-gray-300' 
                       : newBook.description.length > 150 
@@ -549,7 +549,7 @@ const LibraryManagement = () => {
                     value={newBook.category || ''}
                     onChange={(e) => setNewBook({...newBook, category: e.target.value})}
                     disabled={uploading}
-                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                     }`}
                   >
@@ -565,7 +565,7 @@ const LibraryManagement = () => {
                     value={newBook.language || ''}
                     onChange={(e) => setNewBook({...newBook, language: e.target.value})}
                     disabled={uploading}
-                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                     }`}
                   >
@@ -584,7 +584,7 @@ const LibraryManagement = () => {
                     value={newBook.isbn}
                     onChange={(e) => setNewBook({...newBook, isbn: e.target.value})}
                     disabled={uploading}
-                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                     }`}
                     placeholder="Enter ISBN"
@@ -597,7 +597,7 @@ const LibraryManagement = () => {
                     value={newBook.pages || ''}
                     onChange={(e) => setNewBook({...newBook, pages: e.target.value})}
                     disabled={uploading}
-                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                     }`}
                     placeholder="Enter number of pages"
@@ -615,7 +615,7 @@ const LibraryManagement = () => {
                     accept=".pdf,.epub,.doc,.docx"
                     required
                     disabled={uploading}
-                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                     }`}
                   />
@@ -627,7 +627,7 @@ const LibraryManagement = () => {
                     onChange={(e) => setFiles({...files, coverImage: e.target.files[0]})}
                     accept="image/*"
                     disabled={uploading}
-                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                     }`}
                   />
@@ -641,7 +641,7 @@ const LibraryManagement = () => {
                   value={newBook.tags || ''}
                   onChange={(e) => setNewBook({...newBook, tags: e.target.value})}
                   disabled={uploading}
-                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                  className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                     uploading ? 'bg-gray-100 cursor-not-allowed' : ''
                   }`}
                   placeholder="youth, ministry, spiritual, leadership"
@@ -654,7 +654,7 @@ const LibraryManagement = () => {
                     type="checkbox"
                     checked={newBook.featured}
                     onChange={(e) => setNewBook({...newBook, featured: e.target.checked})}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-gray-300 text-blue-900 focus:ring-blue-900"
                   />
                   <span className="ml-2 text-sm text-gray-700">Featured Book</span>
                 </label>
@@ -663,7 +663,7 @@ const LibraryManagement = () => {
                     type="checkbox"
                     checked={newBook.available}
                     onChange={(e) => setNewBook({...newBook, available: e.target.checked})}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-gray-300 text-blue-900 focus:ring-blue-900"
                   />
                   <span className="ml-2 text-sm text-gray-700">Available</span>
                 </label>
@@ -702,7 +702,7 @@ const LibraryManagement = () => {
                 className={`flex-1 px-4 py-2 rounded-lg transition-colors flex items-center justify-center ${
                   uploading 
                     ? 'bg-gray-400 text-gray-200 cursor-not-allowed' 
-                    : 'bg-blue-600 text-white hover:bg-blue-700'
+                    : 'bg-blue-900 text-white hover:bg-blue-900'
                 }`}
               >
                 {uploading ? (

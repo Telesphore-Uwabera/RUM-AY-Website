@@ -173,7 +173,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <hr className="border-blue-700 my-5 sm:my-6" />
+        <hr className="border-blue-900 my-5 sm:my-6" />
         
         {/* Social Media Links */}
         <div className="flex justify-center items-center gap-4 sm:gap-6 mb-4">
@@ -220,11 +220,11 @@ const Footer = () => {
           <Link to="/terms-and-conditions" className="text-[10px] sm:text-xs text-blue-100 hover:text-ayGold transition-colors">
             Terms and Conditions
           </Link>
-          <span className="text-blue-700">|</span>
+          <span className="text-blue-900">|</span>
           <Link to="/privacy-policy" className="text-[10px] sm:text-xs text-blue-100 hover:text-ayGold transition-colors">
             Privacy Policy
           </Link>
-          <span className="text-blue-700">|</span>
+          <span className="text-blue-900">|</span>
           <Link to="/cookies-policy" className="text-[10px] sm:text-xs text-blue-100 hover:text-ayGold transition-colors">
             Cookies Policy
           </Link>

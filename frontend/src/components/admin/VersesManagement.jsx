@@ -127,7 +127,7 @@ const VersesManagement = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
       </div>
     );
   }
@@ -143,7 +143,7 @@ const VersesManagement = () => {
           </div>
           <button
             onClick={() => setShowForm(true)}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2"
+            className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors flex items-center space-x-2"
           >
             <PlusIcon className="h-5 w-5" />
             <span>Add Verse</span>
@@ -167,7 +167,7 @@ const VersesManagement = () => {
                   type="text"
                   value={formData.reference}
                   onChange={(e) => setFormData({...formData, reference: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="e.g., John 3:16, Psalm 23:1-6"
                   required
                 />
@@ -181,7 +181,7 @@ const VersesManagement = () => {
                   value={formData.text}
                   onChange={(e) => setFormData({...formData, text: e.target.value})}
                   rows={6}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="Enter the full verse text..."
                   required
                 />
@@ -195,7 +195,7 @@ const VersesManagement = () => {
                   <select
                     value={formData.version}
                     onChange={(e) => setFormData({...formData, version: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                     required
                   >
                     <option value="NIV">NIV</option>
@@ -215,7 +215,7 @@ const VersesManagement = () => {
                     type="text"
                     value={formData.book}
                     onChange={(e) => setFormData({...formData, book: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                     placeholder="e.g., John, Psalms, Genesis"
                     required
                   />
@@ -231,7 +231,7 @@ const VersesManagement = () => {
                     type="number"
                     value={formData.chapter}
                     onChange={(e) => setFormData({...formData, chapter: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                     placeholder="e.g., 3"
                     min="1"
                     required
@@ -246,7 +246,7 @@ const VersesManagement = () => {
                     type="text"
                     value={formData.verse}
                     onChange={(e) => setFormData({...formData, verse: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                     placeholder="e.g., 16, 1-6, 1-3,5"
                     required
                   />
@@ -261,7 +261,7 @@ const VersesManagement = () => {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({...formData, category: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                     required
                   >
                     <option value="Love">Love</option>
@@ -292,7 +292,7 @@ const VersesManagement = () => {
                     type="text"
                     value={formData.theme}
                     onChange={(e) => setFormData({...formData, theme: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                     placeholder="e.g., God's Love, Salvation, Faith"
                     required
                   />
@@ -307,7 +307,7 @@ const VersesManagement = () => {
                   type="text"
                   value={formData.tags}
                   onChange={(e) => setFormData({...formData, tags: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="love, faith, hope, peace, etc."
                 />
               </div>
@@ -320,7 +320,7 @@ const VersesManagement = () => {
                   value={formData.context}
                   onChange={(e) => setFormData({...formData, context: e.target.value})}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="Historical or biblical context..."
                 />
               </div>
@@ -333,7 +333,7 @@ const VersesManagement = () => {
                   value={formData.commentary}
                   onChange={(e) => setFormData({...formData, commentary: e.target.value})}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="Brief commentary or explanation..."
                 />
               </div>
@@ -346,7 +346,7 @@ const VersesManagement = () => {
                   value={formData.application}
                   onChange={(e) => setFormData({...formData, application: e.target.value})}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="How to apply this verse in daily life..."
                 />
               </div>
@@ -358,7 +358,7 @@ const VersesManagement = () => {
                     id="featured"
                     checked={formData.featured}
                     onChange={(e) => setFormData({...formData, featured: e.target.checked})}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded"
                   />
                   <label htmlFor="featured" className="ml-2 block text-sm text-gray-900">
                     Featured Verse
@@ -370,7 +370,7 @@ const VersesManagement = () => {
                     id="isActive"
                     checked={formData.isActive}
                     onChange={(e) => setFormData({...formData, isActive: e.target.checked})}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded"
                   />
                   <label htmlFor="isActive" className="ml-2 block text-sm text-gray-900">
                     Active
@@ -407,7 +407,7 @@ const VersesManagement = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-900 transition-colors"
                 >
                   {editingVerse ? 'Update' : 'Create'}
                 </button>
@@ -483,7 +483,7 @@ const VersesManagement = () => {
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <button
                         onClick={() => handleEdit(verse)}
-                        className="text-blue-600 hover:text-blue-900 mr-3"
+                        className="text-blue-900 hover:text-blue-900 mr-3"
                       >
                         <PencilIcon className="h-4 w-4" />
                       </button>

@@ -127,13 +127,13 @@ const Admin = () => {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex items-center justify-center p-4" style={{background: 'linear-gradient(135deg, #f8fafc 0%, #e0e7ff 50%, #c7d2fe 100%)'}}>
         <div className="text-center">
-          <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl animate-pulse">
+          <div className="w-16 h-16 bg-gradient-to-br from-blue-900 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl animate-pulse">
             <span className="text-white text-2xl font-bold">AY</span>
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Validating Credentials</h2>
           <p className="text-gray-600 mb-8">Please wait while we verify your access...</p>
           <div className="flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-900"></div>
           </div>
         </div>
       </div>
@@ -146,10 +146,10 @@ const Admin = () => {
         <div className="w-full max-w-sm">
           {/* Logo Section */}
           <div className="text-center mb-6">
-                          <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-xl" style={{background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)', borderRadius: '16px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)'}}>
+                          <div className="w-20 h-20 bg-gradient-to-br from-blue-900 to-indigo-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-xl" style={{background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)', borderRadius: '16px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)'}}>
               <span className="text-white text-2xl font-bold">AY</span>
             </div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2" style={{fontSize: '28px', fontWeight: 'bold', background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '8px'}}>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-900 to-indigo-600 bg-clip-text text-transparent mb-2" style={{fontSize: '28px', fontWeight: 'bold', background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '8px'}}>
               Admin Panel
             </h1>
             <p className="text-gray-600 text-base font-medium" style={{color: '#4b5563', fontSize: '16px', fontWeight: '500'}}>Adventist Youth Rwanda</p>
@@ -180,7 +180,7 @@ const Admin = () => {
                         type="email"
                         name="email"
                         required
-                        className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 text-gray-900 placeholder-gray-500"
+                        className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-900/20 focus:border-blue-900 transition-all duration-200 text-gray-900 placeholder-gray-500"
                         placeholder="Enter email address"
                         style={{width: '100%', padding: '12px', border: '2px solid #e5e7eb', borderRadius: '12px', fontSize: '16px', transition: 'all 0.2s ease', outline: 'none'}}
                       />
@@ -194,7 +194,7 @@ const Admin = () => {
                         type="password"
                         name="password"
                         required
-                        className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 text-gray-900 placeholder-gray-500"
+                        className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-900/20 focus:border-blue-900 transition-all duration-200 text-gray-900 placeholder-gray-500"
                         placeholder="Enter password"
                         style={{width: '100%', padding: '12px', border: '2px solid #e5e7eb', borderRadius: '12px', fontSize: '16px', transition: 'all 0.2s ease', outline: 'none'}}
                       />
@@ -202,7 +202,7 @@ const Admin = () => {
                   
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-4 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 focus:ring-4 focus:ring-blue-500/20 text-lg shadow-lg hover:shadow-xl"
+                    className="w-full bg-gradient-to-r from-blue-900 to-indigo-600 hover:from-blue-900 hover:to-indigo-700 text-white font-bold py-4 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 focus:ring-4 focus:ring-blue-900/20 text-lg shadow-lg hover:shadow-xl"
                     style={{background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)', color: 'white', fontWeight: 'bold', padding: '12px 20px', borderRadius: '12px', fontSize: '16px', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)', transition: 'all 0.2s ease', cursor: 'pointer'}}
                   >
                     Sign In
@@ -212,7 +212,7 @@ const Admin = () => {
                     <button
                       type="button"
                       onClick={() => setShowForgotPassword(true)}
-                      className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                      className="text-sm text-blue-900 hover:text-blue-900 font-medium"
                     >
                       Forgot your password?
                     </button>
@@ -255,7 +255,7 @@ const Admin = () => {
                       value={forgotPasswordEmail}
                       onChange={(e) => setForgotPasswordEmail(e.target.value)}
                       required
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 text-gray-900 placeholder-gray-500"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-900/20 focus:border-blue-900 transition-all duration-200 text-gray-900 placeholder-gray-500"
                       placeholder="Enter your email address"
                     />
                   </div>
@@ -284,7 +284,7 @@ const Admin = () => {
                     </button>
                     <button
                       type="submit"
-                      className="flex-1 bg-blue-600 text-white px-4 py-3 rounded-xl hover:bg-blue-700 transition-colors"
+                      className="flex-1 bg-blue-900 text-white px-4 py-3 rounded-xl hover:bg-blue-900 transition-colors"
                     >
                       Send Reset Link
                     </button>

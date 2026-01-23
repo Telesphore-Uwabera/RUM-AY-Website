@@ -343,7 +343,7 @@ const Devotions = () => {
                       </button>
                       <button
                         onClick={() => handleShare(devotion._id)}
-                        className="flex items-center text-gray-500 hover:text-blue-500 transition-colors"
+                        className="flex items-center text-gray-500 hover:text-blue-900 transition-colors"
                       >
                         <ShareIcon className="h-5 w-5 mr-1" />
                         <span className="text-sm">{devotion.shares || 0}</span>

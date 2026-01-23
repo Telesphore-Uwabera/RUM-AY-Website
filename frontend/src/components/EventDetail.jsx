@@ -350,7 +350,7 @@ const EventDetail = () => {
                     <span className="font-semibold text-gray-700">Organized by:</span>
                     <p className="text-gray-600">{event.organizer.name}</p>
                     {event.organizer.email && (
-                      <p className="text-sm text-blue-600">{event.organizer.email}</p>
+                      <p className="text-sm text-blue-900">{event.organizer.email}</p>
                     )}
                     {event.organizer.phone && (
                       <p className="text-sm text-gray-500">{event.organizer.phone}</p>
@@ -365,7 +365,7 @@ const EventDetail = () => {
                       href={event.onlineLink} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:text-blue-800 text-sm break-all"
+                      className="text-blue-900 hover:text-blue-800 text-sm break-all"
                     >
                       Join Online
                     </a>
@@ -425,7 +425,7 @@ const EventDetail = () => {
                       alert('Event link copied to clipboard!')
                     }
                   }}
-                  className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors flex items-center"
+                  className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors flex items-center"
                 >
                   <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z" />

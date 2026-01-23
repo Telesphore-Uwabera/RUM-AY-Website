@@ -50,7 +50,7 @@ const DevotionsSection = () => {
 
         {loading ? (
           <div className="text-center py-8">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
             <p className="text-gray-600 mt-4">Loading devotions...</p>
           </div>
         ) : error ? (
@@ -65,7 +65,7 @@ const DevotionsSection = () => {
                 className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300 h-full flex flex-col hover-lift hover-glow gpu-accelerated scroll-reveal-up"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <BookOpenIcon className="w-10 h-10 mx-auto mb-4 text-blue-500" />
+                <BookOpenIcon className="w-10 h-10 mx-auto mb-4 text-blue-900" />
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{devotion.title}</h3>
                 <p className="text-blue-900 font-semibold mb-3">
                   {devotion.createdAt ? new Date(devotion.createdAt).toLocaleDateString() : 'Recent'}

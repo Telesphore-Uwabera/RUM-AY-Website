@@ -52,7 +52,7 @@ const TestimonialsSection = () => {
     <section className="py-20 bg-white relative overflow-hidden">
       {/* Decorative Background */}
       <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl"></div>
+        <div className="absolute top-0 left-0 w-96 h-96 bg-blue-900 rounded-full filter blur-3xl"></div>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl"></div>
       </div>
 
@@ -86,9 +86,9 @@ const TestimonialsSection = () => {
 
               {/* Author */}
               <div className="flex items-center">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-purple-400 p-1 mr-4">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-800 to-purple-400 p-1 mr-4">
                   <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
-                    <span className="text-2xl font-bold text-blue-600">
+                    <span className="text-2xl font-bold text-blue-900">
                       {testimonials[currentIndex].name.charAt(0)}
                     </span>
                   </div>
@@ -123,7 +123,7 @@ const TestimonialsSection = () => {
                   onClick={() => goToTestimonial(index)}
                   className={`w-3 h-3 rounded-full transition-all ${
                     currentIndex === index
-                      ? 'bg-blue-600 w-8'
+                      ? 'bg-blue-900 w-8'
                       : 'bg-gray-300 hover:bg-gray-400'
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}

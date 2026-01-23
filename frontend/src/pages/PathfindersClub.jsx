@@ -75,7 +75,7 @@ const PathfindersClub = () => {
               onLoad={() => console.log('Successfully loaded Pathfinders Club image')}
             />
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-blue-600 to-teal-600 mb-4 sm:mb-6 animate-slide-up">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-blue-900 to-teal-600 mb-4 sm:mb-6 animate-slide-up">
             Pathfinders Club
           </h1>
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4 text-justify">
@@ -88,7 +88,7 @@ const PathfindersClub = () => {
               Ages 10-15
             </span>
             <span className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">
-              <span className="w-2 h-2 bg-blue-600 rounded-full mr-2"></span>
+              <span className="w-2 h-2 bg-blue-900 rounded-full mr-2"></span>
               Weekly Meetings
             </span>
             <span className="inline-flex items-center px-4 py-2 bg-teal-100 text-teal-800 rounded-full text-sm font-semibold">
@@ -119,7 +119,7 @@ const PathfindersClub = () => {
                   <p className="text-gray-700 font-medium">10-15 years old</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-blue-50 to-teal-50 rounded-2xl border border-blue-100">
-                  <h3 className="text-xl font-bold text-blue-700 mb-3">Meeting Frequency</h3>
+                  <h3 className="text-xl font-bold text-blue-900 mb-3">Meeting Frequency</h3>
                   <p className="text-gray-700 font-medium">Weekly meetings</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-teal-50 to-green-50 rounded-2xl border border-teal-100">
@@ -137,7 +137,7 @@ const PathfindersClub = () => {
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center mr-4">
-                  <AdjustmentsHorizontalIcon className="w-6 h-6 text-blue-600" />
+                  <AdjustmentsHorizontalIcon className="w-6 h-6 text-blue-900" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">What We Do</h2>
               </div>
@@ -155,7 +155,7 @@ const PathfindersClub = () => {
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <MusicalNoteIcon className="w-5 h-5 text-blue-600" />
+                        <MusicalNoteIcon className="w-5 h-5 text-blue-900" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Music & Worship</h4>
@@ -236,7 +236,7 @@ const PathfindersClub = () => {
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-teal-50 rounded-3xl border border-blue-200">
                   <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
-                    <GlobeAltIcon className="w-12 h-12 text-blue-600" />
+                    <GlobeAltIcon className="w-12 h-12 text-blue-900" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Environmental Awareness</h3>
                   <p className="text-gray-700 leading-relaxed text-lg">
@@ -277,7 +277,7 @@ const PathfindersClub = () => {
             
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-teal-50 rounded-3xl border border-blue-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
               <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <GlobeAltIcon className="w-10 h-10 text-blue-600" />
+                <GlobeAltIcon className="w-10 h-10 text-blue-900" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Global Connections</h3>
               <p className="text-gray-700 leading-relaxed">
@@ -298,7 +298,7 @@ const PathfindersClub = () => {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center bg-gradient-to-r from-green-600 via-blue-600 to-teal-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
+        <div className="text-center bg-gradient-to-r from-green-600 via-blue-900 to-teal-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Begin Your Pathfinding Journey!</h2>
           <p className="text-xl text-green-100 mb-8 max-w-3xl mx-auto leading-relaxed text-justify">
             Join a community of adventurous youth who are discovering their potential, building lasting friendships, and growing in faith through exciting outdoor experiences.

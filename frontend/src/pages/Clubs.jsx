@@ -9,12 +9,12 @@ const Clubs = () => {
     {
       name: "Adventurers",
       slug: "adventurers",
-      color: "text-blue-600",
-      borderColor: "border-blue-600",
+      color: "text-blue-900",
+      borderColor: "border-blue-900",
       image: "/20221227_175624.webp",
       description: "A club for children aged 4–9 that builds faith, character, and family values. Through fun activities, they learn about Jesus and healthy living.",
       members: "Over 2,000 Members",
-      buttonColor: "bg-blue-700"
+      buttonColor: "bg-blue-900"
     },
     {
       name: "Pathfinders",

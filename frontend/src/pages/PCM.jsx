@@ -67,7 +67,7 @@ const PCM = () => {
               className="w-full h-full object-contain"
             />
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-600 mb-4 sm:mb-6 animate-slide-up">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-900 mb-4 sm:mb-6 animate-slide-up">
             Public Campus Ministry
           </h1>
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed animate-fade-in-delay font-medium px-4 text-justify">
@@ -84,7 +84,7 @@ const PCM = () => {
               Campus & Workplace
             </span>
             <span className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">
-              <span className="w-2 h-2 bg-blue-600 rounded-full mr-2"></span>
+              <span className="w-2 h-2 bg-blue-900 rounded-full mr-2"></span>
               Gospel Outreach
             </span>
           </div>
@@ -114,7 +114,7 @@ const PCM = () => {
                   <p className="text-gray-700 font-medium">Public campuses & workplaces</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-blue-50 to-emerald-50 rounded-2xl border border-blue-100">
-                  <h3 className="text-xl font-bold text-blue-700 mb-3">Focus Areas</h3>
+                  <h3 className="text-xl font-bold text-blue-900 mb-3">Focus Areas</h3>
                   <p className="text-gray-700 font-medium">Outreach, relationships, evangelism</p>
                 </div>
                 <div className="animate-slide-in-up-delay p-6 bg-gradient-to-br from-emerald-50 to-cyan-50 rounded-2xl border border-emerald-100">
@@ -127,7 +127,7 @@ const PCM = () => {
             {/* Core Areas Section */}
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-900 rounded-full flex items-center justify-center mr-4">
                   <AdjustmentsHorizontalIcon className="w-6 h-6 text-white" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Core Ministry Areas</h2>
@@ -155,7 +155,7 @@ const PCM = () => {
                     </div>
                     <div className="flex items-start space-x-4 animate-slide-in-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                       <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <PaintBrushIcon className="w-5 h-5 text-blue-600" />
+                        <PaintBrushIcon className="w-5 h-5 text-blue-900" />
                       </div>
                       <div>
                         <h4 className="font-bold text-gray-900 mb-2">Creative Outreach</h4>
@@ -201,14 +201,14 @@ const PCM = () => {
           <div className="space-y-16 animate-slide-in-right">
             <div className="animate-fade-in-up">
               <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full flex items-center justify-center mr-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-900 to-emerald-500 rounded-full flex items-center justify-center mr-4">
                   <SparklesIcon className="w-6 h-6 text-white" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Our Vision & Mission</h2>
               </div>
               <div className="space-y-8">
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-emerald-50 rounded-3xl border border-blue-200">
-                  <div className="w-24 h-24 bg-gradient-to-br from-blue-400 to-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
+                  <div className="w-24 h-24 bg-gradient-to-br from-blue-800 to-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
                     <EyeIcon className="w-12 h-12 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
@@ -226,7 +226,7 @@ const PCM = () => {
                   </p>
                 </div>
                 <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-3xl border border-cyan-200">
-                  <div className="w-24 h-24 bg-gradient-to-br from-cyan-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
+                  <div className="w-24 h-24 bg-gradient-to-br from-cyan-400 to-blue-800 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse shadow-lg">
                     <FireIcon className="w-12 h-12 text-white" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Values</h3>
@@ -267,7 +267,7 @@ const PCM = () => {
             </div>
             
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-blue-50 to-teal-50 rounded-3xl border border-blue-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-400 to-teal-400 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-800 to-teal-400 rounded-full flex items-center justify-center mx-auto mb-6">
                 <GlobeAltIcon className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Global Impact</h3>
@@ -277,7 +277,7 @@ const PCM = () => {
             </div>
             
             <div className="text-center animate-slide-in-up-delay p-8 bg-gradient-to-br from-green-50 to-blue-50 rounded-3xl border border-green-200 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-              <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-blue-800 rounded-full flex items-center justify-center mx-auto mb-6">
                 <FireIcon className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Ministry Excellence</h3>
@@ -289,7 +289,7 @@ const PCM = () => {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-600 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
+        <div className="text-center bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-900 text-white p-12 rounded-3xl shadow-2xl animate-fade-in-up">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">Join Our Campus Ministry!</h2>
           <p className="text-xl text-emerald-100 mb-8 max-w-3xl mx-auto leading-relaxed text-justify">
             Be part of a dynamic ministry that's reaching students and professionals in secular environments with the love of Christ and the hope of the gospel.

@@ -105,7 +105,7 @@ const RightContent = ({ variant = 'sidebar' }) => {
                   </p>
                   <button 
                     onClick={() => handleReadMore(announcement)}
-                    className="text-blue-600 text-sm font-semibold hover:text-blue-800 transition-colors"
+                    className="text-blue-900 text-sm font-semibold hover:text-blue-800 transition-colors"
                   >
                     Read More →
                   </button>
@@ -149,7 +149,7 @@ const RightContent = ({ variant = 'sidebar' }) => {
                 <div className="mt-6 flex justify-end">
                   <button
                     onClick={() => setShowAnnouncementModal(false)}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors"
                   >
                     Close
                   </button>
@@ -168,15 +168,15 @@ const RightContent = ({ variant = 'sidebar' }) => {
       {/* Toggle Button - Moved down below the logo, with white background and blue icon */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className={`hidden lg:flex fixed top-48 z-[61] items-center justify-center w-10 h-12 bg-white text-blue-600 rounded-l-xl shadow-lg hover:bg-gray-50 hover:shadow-xl transition-all duration-300 border border-r-0 border-gray-200 ${
+        className={`hidden lg:flex fixed top-48 z-[61] items-center justify-center w-10 h-12 bg-white text-blue-900 rounded-l-xl shadow-lg hover:bg-gray-50 hover:shadow-xl transition-all duration-300 border border-r-0 border-gray-200 ${
           isCollapsed ? 'right-0' : 'right-[260px]'
         }`}
         aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
       >
         {isCollapsed ? (
-          <ChevronLeftIcon className="w-6 h-6 text-blue-600 font-bold stroke-2" />
+          <ChevronLeftIcon className="w-6 h-6 text-blue-900 font-bold stroke-2" />
         ) : (
-          <ChevronRightIcon className="w-6 h-6 text-blue-600 font-bold stroke-2" />
+          <ChevronRightIcon className="w-6 h-6 text-blue-900 font-bold stroke-2" />
         )}
       </button>
 
@@ -191,7 +191,7 @@ const RightContent = ({ variant = 'sidebar' }) => {
           {/* Verse of the Day Box */}
           <div className="mb-6 bg-gradient-to-br from-blue-800 to-blue-900 p-4 rounded-xl text-white shadow-lg hover:shadow-xl transition-shadow duration-300">
             <div className="flex items-center mb-3">
-              <div className="w-8 h-8 bg-blue-700/50 rounded-lg flex items-center justify-center mr-2">
+              <div className="w-8 h-8 bg-blue-900/50 rounded-lg flex items-center justify-center mr-2">
                 <BookOpenIcon className="w-4 h-4 text-blue-200" />
               </div>
               <h3 className="font-bold text-white text-sm">Youth Verse of the Day</h3>
@@ -202,14 +202,14 @@ const RightContent = ({ variant = 'sidebar' }) => {
               <div className="text-xs text-blue-100">Failed to load verse</div>
             ) : dailyVerse ? (
               <>
-                <blockquote className="text-xs text-blue-100 italic mb-2 leading-relaxed border-l-2 border-blue-400 pl-3">
+                <blockquote className="text-xs text-blue-100 italic mb-2 leading-relaxed border-l-2 border-blue-800 pl-3">
                   "{dailyVerse.text}"
                 </blockquote>
                 <div className="text-xs font-bold text-yellow-300">{dailyVerse.reference}</div>
               </>
             ) : (
               <>
-                <blockquote className="text-xs text-blue-100 italic mb-2 leading-relaxed border-l-2 border-blue-400 pl-3">
+                <blockquote className="text-xs text-blue-100 italic mb-2 leading-relaxed border-l-2 border-blue-800 pl-3">
                   "For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, to give you hope and a future."
                 </blockquote>
                 <div className="text-xs font-bold text-yellow-300">Jeremiah 29:11</div>
@@ -219,9 +219,9 @@ const RightContent = ({ variant = 'sidebar' }) => {
 
           {/* Announcements Header */}
           <div className="flex items-center justify-center mb-4">
-            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-300 to-transparent"></div>
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-800 to-transparent"></div>
             <h2 className="text-sm font-bold text-blue-900 px-3">Announcements</h2>
-            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-300 to-transparent"></div>
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-800 to-transparent"></div>
           </div>
 
           {/* List of Announcements */}
@@ -241,7 +241,7 @@ const RightContent = ({ variant = 'sidebar' }) => {
                     {announcement.title}
                   </h4>
                   <div className="text-[10px] text-gray-400 mb-2 flex items-center">
-                    <span className="inline-block w-1.5 h-1.5 bg-blue-400 rounded-full mr-1.5"></span>
+                    <span className="inline-block w-1.5 h-1.5 bg-blue-800 rounded-full mr-1.5"></span>
                     {new Date(announcement.publishDate).toLocaleDateString()}
                   </div>
                   <p className="text-[11px] text-gray-600 mb-2 leading-relaxed line-clamp-2">
@@ -249,7 +249,7 @@ const RightContent = ({ variant = 'sidebar' }) => {
                   </p>
                   <button 
                     onClick={() => handleReadMore(announcement)}
-                    className="text-blue-600 text-[11px] font-semibold hover:text-blue-800 transition-colors flex items-center group-hover:translate-x-1 transition-transform duration-300"
+                    className="text-blue-900 text-[11px] font-semibold hover:text-blue-800 transition-colors flex items-center group-hover:translate-x-1 transition-transform duration-300"
                   >
                     Read More
                     <ChevronRightIcon className="w-3 h-3 ml-1" />
@@ -283,7 +283,7 @@ const RightContent = ({ variant = 'sidebar' }) => {
 
               {/* Announcement Date */}
               <div className="text-sm text-gray-500 mb-4 flex items-center">
-                <span className="inline-block w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                <span className="inline-block w-2 h-2 bg-blue-900 rounded-full mr-2"></span>
                 {new Date(selectedAnnouncement.publishDate).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
@@ -303,7 +303,7 @@ const RightContent = ({ variant = 'sidebar' }) => {
               <div className="mt-6 flex justify-end">
                 <button
                   onClick={() => setShowAnnouncementModal(false)}
-                  className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2.5 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-300 shadow-md hover:shadow-lg font-medium"
+                  className="bg-gradient-to-r from-blue-900 to-blue-900 text-white px-6 py-2.5 rounded-xl hover:from-blue-900 hover:to-blue-800 transition-all duration-300 shadow-md hover:shadow-lg font-medium"
                 >
                   Close
                 </button>

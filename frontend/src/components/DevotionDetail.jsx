@@ -243,14 +243,14 @@ const DevotionDetail = () => {
             {devotion.prayerPoints && devotion.prayerPoints.length > 0 && (
               <div className="mt-8 p-6 bg-blue-50 rounded-xl">
                 <h3 className="text-lg font-semibold text-blue-800 mb-4 flex items-center">
-                  <HandRaisedIcon className="w-5 h-5 mr-2 text-blue-600" />
+                  <HandRaisedIcon className="w-5 h-5 mr-2 text-blue-900" />
                   Prayer Points
                 </h3>
                 <ul className="space-y-2">
                   {devotion.prayerPoints.map((point, index) => (
                     <li key={index} className="flex items-start">
-                      <span className="text-blue-600 mr-2">•</span>
-                      <span className="text-blue-700">{point}</span>
+                      <span className="text-blue-900 mr-2">•</span>
+                      <span className="text-blue-900">{point}</span>
                     </li>
                   ))}
                 </ul>

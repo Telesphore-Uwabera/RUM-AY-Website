@@ -18,17 +18,17 @@ const AdminHeader = ({ user, onLogout, onToggleSidebar }) => {
           <div className="flex items-center space-x-6">
             <button
               onClick={onToggleSidebar}
-              className="sm:hidden p-3 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 group"
+              className="sm:hidden p-3 rounded-xl text-gray-600 hover:bg-blue-50 hover:text-blue-900 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 group"
             >
               <Bars3Icon className="h-6 w-6 group-hover:scale-110 transition-transform" />
             </button>
             
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-900 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
                 <span className="text-white text-sm sm:text-lg font-bold">AY</span>
               </div>
               <div className="hidden sm:block">
-                <h1 className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                <h1 className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-blue-900 to-indigo-600 bg-clip-text text-transparent">
                   AY Rwanda Admin
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-600 font-medium">Manage your youth ministry</p>

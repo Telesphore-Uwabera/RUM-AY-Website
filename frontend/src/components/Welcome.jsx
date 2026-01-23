@@ -12,9 +12,9 @@ const Welcome = () => {
         Join our community of faith, friendship, and fun!
       </p>
       <Link to="/about"> 
-        <button className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 sm:px-8 py-2 sm:py-3 rounded-full font-semibold text-base sm:text-lg hover:from-blue-700 hover:to-indigo-700 transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-2xl hover-lift animate-bounce-in relative overflow-hidden group">
+        <button className="bg-gradient-to-r from-blue-900 to-indigo-600 text-white px-6 sm:px-8 py-2 sm:py-3 rounded-full font-semibold text-base sm:text-lg hover:from-blue-900 hover:to-indigo-700 transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-2xl hover-lift animate-bounce-in relative overflow-hidden group">
           <span className="relative z-10">Join Our Mission</span>
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-700 to-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-indigo-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         </button>
       </Link>
     </div>

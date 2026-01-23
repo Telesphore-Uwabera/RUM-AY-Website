@@ -108,12 +108,12 @@ const About = () => {
           subtitle="Empowering young people to grow in Christ, serve their communities, and prepare for eternity."
           backgroundImage="/20221227_175624.webp"
           icon={InformationCircleIcon}
-          gradient="from-blue-900 via-indigo-800 to-purple-900"
+          gradient="from-blue-900 via-blue-900 to-blue-900"
         />
 
         {/* Mission Statement - Fun Bounce Effect */}
         <div className="text-center mb-20">
-          <div className="inline-block bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-12 py-8 rounded-3xl shadow-2xl transform hover:scale-110 hover:rotate-1 transition-all duration-500 animate-pulse">
+          <div className="inline-block bg-gradient-to-r from-blue-900 to-blue-900 text-white px-12 py-8 rounded-3xl shadow-2xl transform hover:scale-110 hover:rotate-1 transition-all duration-500 animate-pulse">
             <h2 className="text-4xl font-bold mb-4">Our Mission</h2>
             <p className="text-2xl italic text-blue-100">
               "For the love of Christ impels us."
@@ -188,17 +188,17 @@ const About = () => {
         <div className="mb-20">
           <div className="grid md:grid-cols-2 gap-12">
             <div className="text-center transform hover:scale-105 transition-all duration-300">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg animate-bounce">
+              <div className="w-20 h-20 bg-gradient-to-br from-blue-900 to-blue-900 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg animate-bounce">
                 <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold text-blue-800 mb-4 hover:text-blue-600 transition-colors duration-300">What We Believe</h3>
-              <p className="text-blue-700 leading-relaxed text-justify hover:text-blue-800 transition-colors duration-300">
+              <h3 className="text-2xl font-bold text-blue-900 mb-4 hover:text-blue-900 transition-colors duration-300">What We Believe</h3>
+              <p className="text-blue-900 leading-relaxed text-justify hover:text-blue-900 transition-colors duration-300">
                 Adventist Youth is committed to helping young people develop a personal relationship with Jesus Christ, 
                 grow in their faith, and become active participants in the mission of the Seventh-day Adventist Church.
               </p>
-              <p className="text-blue-700 leading-relaxed text-justify mt-4 hover:text-blue-800 transition-colors duration-300">
+              <p className="text-blue-900 leading-relaxed text-justify mt-4 hover:text-blue-900 transition-colors duration-300">
                 We believe that every young person has unique gifts and talents that can be used to serve God and 
                 make a positive impact in their communities and the world.
               </p>
@@ -247,20 +247,20 @@ const About = () => {
                 <h3 className="text-2xl font-bold text-blue-900 mb-6">Key Milestones</h3>
                 <div className="space-y-4">
                   <div className="flex items-center space-x-4 group transform hover:scale-105 transition-all duration-300">
-                    <div className="w-4 h-4 bg-blue-600 rounded-full group-hover:bg-blue-800 group-hover:scale-125 transition-all duration-300 animate-pulse"></div>
-                    <span className="text-blue-800 group-hover:text-blue-900 transition-colors duration-300 text-lg">Establishment of youth ministry programs</span>
+                    <div className="w-4 h-4 bg-blue-900 rounded-full group-hover:bg-blue-900 group-hover:scale-125 transition-all duration-300 animate-pulse"></div>
+                    <span className="text-blue-900 group-hover:text-blue-900 transition-colors duration-300 text-lg">Establishment of youth ministry programs</span>
                   </div>
                   <div className="flex items-center space-x-4 group transform hover:scale-105 transition-all duration-300">
-                    <div className="w-4 h-4 bg-blue-600 rounded-full group-hover:bg-blue-800 group-hover:scale-125 transition-all duration-300 animate-pulse" style={{animationDelay: '0.2s'}}></div>
-                    <span className="text-blue-800 group-hover:text-blue-900 transition-colors duration-300 text-lg">Community outreach initiatives</span>
+                    <div className="w-4 h-4 bg-blue-900 rounded-full group-hover:bg-blue-900 group-hover:scale-125 transition-all duration-300 animate-pulse" style={{animationDelay: '0.2s'}}></div>
+                    <span className="text-blue-900 group-hover:text-blue-900 transition-colors duration-300 text-lg">Community outreach initiatives</span>
                   </div>
                   <div className="flex items-center space-x-4 group transform hover:scale-105 transition-all duration-300">
-                    <div className="w-4 h-4 bg-blue-600 rounded-full group-hover:bg-blue-800 group-hover:scale-125 transition-all duration-300 animate-pulse" style={{animationDelay: '0.4s'}}></div>
-                    <span className="text-blue-800 group-hover:text-blue-900 transition-colors duration-300 text-lg">Leadership training workshops</span>
+                    <div className="w-4 h-4 bg-blue-900 rounded-full group-hover:bg-blue-900 group-hover:scale-125 transition-all duration-300 animate-pulse" style={{animationDelay: '0.4s'}}></div>
+                    <span className="text-blue-900 group-hover:text-blue-900 transition-colors duration-300 text-lg">Leadership training workshops</span>
                   </div>
                   <div className="flex items-center space-x-4 group transform hover:scale-105 transition-all duration-300">
-                    <div className="w-4 h-4 bg-blue-600 rounded-full group-hover:bg-blue-800 group-hover:scale-125 transition-all duration-300 animate-pulse" style={{animationDelay: '0.6s'}}></div>
-                    <span className="text-blue-800 group-hover:text-blue-900 transition-colors duration-300 text-lg">International youth conferences</span>
+                    <div className="w-4 h-4 bg-blue-900 rounded-full group-hover:bg-blue-900 group-hover:scale-125 transition-all duration-300 animate-pulse" style={{animationDelay: '0.6s'}}></div>
+                    <span className="text-blue-900 group-hover:text-blue-900 transition-colors duration-300 text-lg">International youth conferences</span>
                   </div>
                 </div>
               </div>
@@ -295,16 +295,16 @@ const About = () => {
             {/* Pastor Hesron Byilingiro - Now in the middle */}
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
               <div className="w-48 h-48 mx-auto mb-6 transform group-hover:scale-110 group-hover:rotate-2 transition-all duration-500">
-                <div className="w-full h-full bg-gradient-to-br from-blue-100 to-indigo-200 rounded-full shadow-xl border-4 border-blue-200 group-hover:border-blue-400 transition-all duration-300 flex items-center justify-center">
-                  <div className="text-6xl text-blue-600 group-hover:text-blue-800 transition-colors duration-300">
+                <div className="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 rounded-full shadow-xl border-4 border-blue-200 group-hover:border-blue-800 transition-all duration-300 flex items-center justify-center">
+                  <div className="text-6xl text-blue-900 group-hover:text-blue-900 transition-colors duration-300">
                     👨‍💼
                   </div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-blue-800 mb-2 group-hover:text-blue-600 transition-colors duration-300">
+              <h3 className="text-xl font-bold text-blue-900 mb-2 group-hover:text-blue-900 transition-colors duration-300">
                 Pastor Hesron Byilingiro
               </h3>
-              <p className="text-blue-600 font-semibold mb-2 group-hover:text-blue-700 transition-colors duration-300">
+              <p className="text-blue-900 font-semibold mb-2 group-hover:text-blue-900 transition-colors duration-300">
                 Rwanda Union Mission President
               </p>
               <p className="text-gray-600 text-sm leading-relaxed group-hover:text-gray-800 transition-colors duration-300">
@@ -345,16 +345,16 @@ const About = () => {
               >
                 <button
                   onClick={() => toggleFAQ(index)}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  className="w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-blue-900 focus:ring-offset-2"
                 >
                   <h3 className="text-lg sm:text-xl font-bold text-blue-900 pr-4">
                     {faq.question}
                   </h3>
                   <div className="flex-shrink-0">
                     {openFAQ === index ? (
-                      <ChevronUpIcon className="w-6 h-6 text-blue-600 transform transition-transform duration-300" />
+                      <ChevronUpIcon className="w-6 h-6 text-blue-900 transform transition-transform duration-300" />
                     ) : (
-                      <ChevronDownIcon className="w-6 h-6 text-blue-600 transform transition-transform duration-300" />
+                      <ChevronDownIcon className="w-6 h-6 text-blue-900 transform transition-transform duration-300" />
                     )}
                   </div>
                 </button>
@@ -384,13 +384,13 @@ const About = () => {
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <a 
               href="/contact" 
-              className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transform hover:scale-110 hover:rotate-1 transition-all duration-300 shadow-lg hover:shadow-xl animate-pulse"
+              className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-900 to-blue-900 text-white font-semibold rounded-xl hover:from-blue-900 hover:to-blue-900 transform hover:scale-110 hover:rotate-1 transition-all duration-300 shadow-lg hover:shadow-xl animate-pulse"
             >
               Get Involved
             </a>
             <a 
               href="/events" 
-              className="inline-flex items-center justify-center px-8 py-4 border-2 border-blue-600 text-blue-600 font-semibold rounded-xl hover:bg-blue-600 hover:text-white transform hover:scale-110 hover:-rotate-1 transition-all duration-300 animate-pulse"
+              className="inline-flex items-center justify-center px-8 py-4 border-2 border-blue-900 text-blue-900 font-semibold rounded-xl hover:bg-blue-900 hover:text-white transform hover:scale-110 hover:-rotate-1 transition-all duration-300 animate-pulse"
             >
               View Events
             </a>

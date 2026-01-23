@@ -188,7 +188,7 @@ const Analytics = ({ onNavigate }) => {
         <select
           value={selectedPeriod}
           onChange={(e) => setSelectedPeriod(e.target.value)}
-          className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
         >
           <option value="week">Last Week</option>
           <option value="month">Last Month</option>
@@ -200,7 +200,7 @@ const Analytics = ({ onNavigate }) => {
       {/* Loading State */}
       {loading && (
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
         </div>
       )}
 
@@ -227,7 +227,7 @@ const Analytics = ({ onNavigate }) => {
                 <p className="text-2xl font-bold text-gray-900">{formatNumber(analyticsData.users.total)}</p>
               </div>
               <div className="p-3 rounded-full bg-blue-50">
-                <UsersIcon className="h-6 w-6 text-blue-600" />
+                <UsersIcon className="h-6 w-6 text-blue-900" />
               </div>
             </div>
             <div className="flex items-center mt-4">
@@ -311,7 +311,7 @@ const Analytics = ({ onNavigate }) => {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-blue-900"></div>
                   <span className="text-sm font-medium text-gray-700">Announcements</span>
                 </div>
                 <div className="flex items-center space-x-3">
@@ -368,7 +368,7 @@ const Analytics = ({ onNavigate }) => {
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-blue-900"></div>
                   <span className="text-sm font-medium text-gray-700">Total Contacts</span>
                 </div>
                 <div className="flex items-center space-x-3">
@@ -386,7 +386,7 @@ const Analytics = ({ onNavigate }) => {
         <h3 className="text-lg font-semibold text-gray-900 mb-4">Performance Metrics</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-2">
+            <div className="text-3xl font-bold text-blue-900 mb-2">
               {analyticsData.events.avgAttendance}%
             </div>
             <p className="text-sm text-gray-600">Average Event Attendance</p>
@@ -417,7 +417,7 @@ const Analytics = ({ onNavigate }) => {
           </div>
           <button
             onClick={() => onNavigate && onNavigate('activities')}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm font-medium flex items-center space-x-2"
+            className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 text-sm font-medium flex items-center space-x-2"
           >
             <ChartBarIcon className="h-4 w-4" />
             <span>View All Activities</span>
@@ -426,7 +426,7 @@ const Analytics = ({ onNavigate }) => {
         
         {activitiesLoading ? (
           <div className="text-center py-8">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-900 mx-auto"></div>
             <p className="text-gray-500 mt-2">Loading activities...</p>
           </div>
         ) : recentActivities.length > 0 ? (
@@ -446,7 +446,7 @@ const Analytics = ({ onNavigate }) => {
 
               const getActivityColor = (color) => {
                 const colorMap = {
-                  'blue': 'bg-blue-500',
+                  'blue': 'bg-blue-900',
                   'green': 'bg-green-500',
                   'purple': 'bg-purple-500',
                   'indigo': 'bg-indigo-500',
@@ -501,7 +501,7 @@ const Analytics = ({ onNavigate }) => {
         <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button className="p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors text-left">
-            <div className="text-blue-600 mb-2">
+            <div className="text-blue-900 mb-2">
               <ChartBarIcon className="h-6 w-6" />
             </div>
             <h4 className="font-medium text-gray-900">Generate Report</h4>

@@ -100,7 +100,7 @@ const Settings = () => {
             type="text"
             value={settings.profile.name}
             onChange={(e) => handleSettingChange('profile', 'name', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
           />
         </div>
         <div>
@@ -111,7 +111,7 @@ const Settings = () => {
             type="email"
             value={settings.profile.email}
             onChange={(e) => handleSettingChange('profile', 'email', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
           />
         </div>
         <div>
@@ -122,7 +122,7 @@ const Settings = () => {
             type="tel"
             value={settings.profile.phone}
             onChange={(e) => handleSettingChange('profile', 'phone', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
           />
         </div>
         <div>
@@ -145,7 +145,7 @@ const Settings = () => {
           value={settings.profile.bio}
           onChange={(e) => handleSettingChange('profile', 'bio', e.target.value)}
           rows={3}
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
         />
       </div>
     </div>
@@ -175,7 +175,7 @@ const Settings = () => {
                 onChange={(e) => handleSettingChange('notifications', key, e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-900"></div>
             </label>
           </div>
         ))}
@@ -193,7 +193,7 @@ const Settings = () => {
           <select
             value={settings.appearance.theme}
             onChange={(e) => handleSettingChange('appearance', 'theme', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
           >
             <option value="light">Light</option>
             <option value="dark">Dark</option>
@@ -207,7 +207,7 @@ const Settings = () => {
           <select
             value={settings.appearance.language}
             onChange={(e) => handleSettingChange('appearance', 'language', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
           >
             <option value="en">English</option>
             <option value="fr">Français</option>
@@ -221,7 +221,7 @@ const Settings = () => {
           <select
             value={settings.appearance.timezone}
             onChange={(e) => handleSettingChange('appearance', 'timezone', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
           >
             <option value="Africa/Kigali">Africa/Kigali</option>
             <option value="UTC">UTC</option>
@@ -234,7 +234,7 @@ const Settings = () => {
           <select
             value={settings.appearance.dateFormat}
             onChange={(e) => handleSettingChange('appearance', 'dateFormat', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
           >
             <option value="DD/MM/YYYY">DD/MM/YYYY</option>
             <option value="MM/DD/YYYY">MM/DD/YYYY</option>
@@ -272,7 +272,7 @@ const Settings = () => {
               onChange={(e) => handleSettingChange('security', 'twoFactorAuth', e.target.checked)}
               className="sr-only peer"
             />
-            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-900"></div>
           </label>
         </div>
         
@@ -285,7 +285,7 @@ const Settings = () => {
               type="number"
               value={settings.security.sessionTimeout}
               onChange={(e) => handleSettingChange('security', 'sessionTimeout', parseInt(e.target.value))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
             />
           </div>
           <div>
@@ -296,7 +296,7 @@ const Settings = () => {
               type="number"
               value={settings.security.passwordExpiry}
               onChange={(e) => handleSettingChange('security', 'passwordExpiry', parseInt(e.target.value))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
             />
           </div>
         </div>
@@ -308,13 +308,13 @@ const Settings = () => {
     <div className="space-y-6">
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <div className="flex">
-          <CircleStackIcon className="h-5 w-5 text-blue-400" />
+          <CircleStackIcon className="h-5 w-5 text-blue-800" />
           <div className="ml-3">
             <h3 className="text-sm font-medium text-blue-800">System Information</h3>
             {systemHealth ? (
-              <p className="text-sm text-blue-700 mt-1">AY Rwanda Admin Panel v2.0</p>
+              <p className="text-sm text-blue-900 mt-1">AY Rwanda Admin Panel v2.0</p>
             ) : (
-              <p className="text-sm text-blue-700 mt-1">Loading status...</p>
+              <p className="text-sm text-blue-900 mt-1">Loading status...</p>
             )}
           </div>
         </div>
@@ -382,7 +382,7 @@ const Settings = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center space-x-3 px-3 py-2 text-sm rounded-lg transition-colors ${
                     activeTab === tab.id
-                      ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700'
+                      ? 'bg-blue-50 text-blue-900 border-r-2 border-blue-900'
                       : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                   }`}
                 >
@@ -411,7 +411,7 @@ const Settings = () => {
                     setSaving(false);
                   }
                 }}
-                className={`px-4 py-2 ${saving ? 'bg-blue-300' : 'bg-blue-600 hover:bg-blue-700'} text-white text-sm rounded-lg transition-colors`}
+                className={`px-4 py-2 ${saving ? 'bg-blue-800' : 'bg-blue-900 hover:bg-blue-900'} text-white text-sm rounded-lg transition-colors`}
               >
                 {saving ? 'Saving...' : 'Save Changes'}
               </button>

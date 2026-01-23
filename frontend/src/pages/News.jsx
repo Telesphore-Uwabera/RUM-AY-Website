@@ -140,7 +140,7 @@ const News = () => {
                 placeholder="Search news..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               />
             </div>
 
@@ -149,7 +149,7 @@ const News = () => {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               >
                 {categories.map(category => (
                   <option key={category} value={category}>{category}</option>
@@ -162,7 +162,7 @@ const News = () => {
               <select
                 value={selectedPriority}
                 onChange={(e) => setSelectedPriority(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               >
                 {priorities.map(priority => (
                   <option key={priority} value={priority}>{priority}</option>
@@ -206,7 +206,7 @@ const News = () => {
         {/* Loading State */}
         {loading && (
           <div className="text-center py-16">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
             <p className="text-gray-600 mt-4">Loading news...</p>
           </div>
         )}
@@ -259,7 +259,7 @@ const News = () => {
                         )}
                         {/* Category Badge Overlay */}
                         <div className="absolute top-2 sm:top-3 left-2 sm:left-3">
-                          <span className="inline-flex items-center px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-lg">
+                          <span className="inline-flex items-center px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-900 text-white shadow-lg">
                             {item.category}
                           </span>
                         </div>
@@ -269,7 +269,7 @@ const News = () => {
                             <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
                               item.priority === 'Breaking' ? 'bg-red-500 text-white' :
                               item.priority === 'High' ? 'bg-orange-500 text-white' :
-                              item.priority === 'Medium' ? 'bg-blue-500 text-white' :
+                              item.priority === 'Medium' ? 'bg-blue-900 text-white' :
                               'bg-gray-500 text-white'
                             }`}>
                               {item.priority}
@@ -284,26 +284,26 @@ const News = () => {
                       {/* Main Content */}
                       <div className="flex-1">
                         {/* Title */}
-                        <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight group-hover:text-blue-600 transition-colors">
+                        <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight group-hover:text-blue-900 transition-colors">
                           {item.title}
                         </h3>
                         
                         {/* Meta Information Row */}
                         <div className="flex items-center space-x-4 mb-3 sm:mb-4 text-xs sm:text-sm text-gray-600">
                           <div className="flex items-center space-x-1">
-                            <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-4 h-4 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                             <span>By {item.author?.name || 'AY Rwanda'}</span>
                           </div>
                           <div className="flex items-center space-x-1">
-                            <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-4 h-4 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <span>{new Date(item.publishDate).toLocaleDateString()}</span>
                           </div>
                           <div className="flex items-center space-x-1">
-                            <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-4 h-4 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                             </svg>
@@ -312,7 +312,7 @@ const News = () => {
                         </div>
                         
                         {/* Highlighted Excerpt */}
-                        <div className="bg-blue-50 border-l-4 border-blue-500 p-3 mb-3 sm:mb-4">
+                        <div className="bg-blue-50 border-l-4 border-blue-900 p-3 mb-3 sm:mb-4">
                           <p className="text-gray-700 text-xs sm:text-sm leading-relaxed italic">
                             "{item.shortContent || item.content?.substring(0, 120) + '...'}"
                           </p>
@@ -343,7 +343,7 @@ const News = () => {
                       <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                         <button 
                           onClick={() => handleReadMore(item)}
-                          className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-all duration-200 group/btn shadow-sm hover:shadow-md"
+                          className="inline-flex items-center bg-blue-900 hover:bg-blue-900 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-all duration-200 group/btn shadow-sm hover:shadow-md"
                         >
                           {expandedNews === item._id ? 'Read Less' : 'Read More'}
                           <svg className="ml-2 w-3 h-3 sm:w-4 sm:h-4 group-hover/btn:translate-x-1 transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
@@ -356,7 +356,7 @@ const News = () => {
                           <button className="p-2 text-gray-400 hover:text-red-500 transition-colors" title="Like">
                             <HeartIcon className="w-4 h-4" />
                           </button>
-                          <button className="p-2 text-gray-400 hover:text-blue-600 transition-colors" title="Share">
+                          <button className="p-2 text-gray-400 hover:text-blue-900 transition-colors" title="Share">
                             <ShareIcon className="w-4 h-4" />
                           </button>
                         </div>
@@ -372,7 +372,7 @@ const News = () => {
                       {/* Full Content */}
                       <div>
                         <h4 className="text-lg font-semibold text-blue-800 mb-3">Full Article</h4>
-                        <div className="text-blue-700 leading-relaxed whitespace-pre-wrap">
+                        <div className="text-blue-900 leading-relaxed whitespace-pre-wrap">
                           {item.content || 'Content not available'}
                         </div>
                       </div>
@@ -381,12 +381,12 @@ const News = () => {
                       {item.author && (
                         <div className="bg-white p-4 rounded-lg border border-blue-200">
                           <h4 className="text-lg font-semibold text-blue-800 mb-2">Author</h4>
-                          <p className="text-blue-700 font-medium">{item.author.name || 'Unknown Author'}</p>
+                          <p className="text-blue-900 font-medium">{item.author.name || 'Unknown Author'}</p>
                           {item.author.title && (
-                            <p className="text-blue-600 text-sm">{item.author.title}</p>
+                            <p className="text-blue-900 text-sm">{item.author.title}</p>
                           )}
                           {item.author.email && (
-                            <p className="text-blue-600 text-sm">{item.author.email}</p>
+                            <p className="text-blue-900 text-sm">{item.author.email}</p>
                           )}
                         </div>
                       )}
@@ -395,7 +395,7 @@ const News = () => {
                       {item.source && (
                         <div className="bg-white p-4 rounded-lg border border-blue-200">
                           <h4 className="text-lg font-semibold text-blue-800 mb-2">Source</h4>
-                          <p className="text-blue-700">{item.source}</p>
+                          <p className="text-blue-900">{item.source}</p>
                         </div>
                       )}
 
@@ -418,16 +418,16 @@ const News = () => {
                         <h4 className="text-lg font-semibold text-blue-800 mb-2">Article Stats</h4>
                         <div className="flex items-center space-x-6">
                           <div className="flex items-center space-x-2">
-                            <EyeIcon className="w-4 h-4 text-blue-600" />
-                            <span className="text-blue-700 text-sm">{item.views || 0} views</span>
+                            <EyeIcon className="w-4 h-4 text-blue-900" />
+                            <span className="text-blue-900 text-sm">{item.views || 0} views</span>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <HeartIcon className="w-4 h-4 text-blue-600" />
-                            <span className="text-blue-700 text-sm">{item.likes || 0} likes</span>
+                            <HeartIcon className="w-4 h-4 text-blue-900" />
+                            <span className="text-blue-900 text-sm">{item.likes || 0} likes</span>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <ShareIcon className="w-4 h-4 text-blue-600" />
-                            <span className="text-blue-700 text-sm">{item.shares || 0} shares</span>
+                            <ShareIcon className="w-4 h-4 text-blue-900" />
+                            <span className="text-blue-900 text-sm">{item.shares || 0} shares</span>
                           </div>
                         </div>
                       </div>

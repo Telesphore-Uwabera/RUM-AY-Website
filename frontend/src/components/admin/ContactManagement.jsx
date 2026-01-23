@@ -173,7 +173,7 @@ const ContactManagement = () => {
         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
           <div className="flex items-center">
             <div className="p-3 rounded-full bg-blue-50">
-              <EnvelopeIcon className="h-6 w-6 text-blue-600" />
+              <EnvelopeIcon className="h-6 w-6 text-blue-900" />
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Total</p>
@@ -197,7 +197,7 @@ const ContactManagement = () => {
         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
           <div className="flex items-center">
             <div className="p-3 rounded-full bg-blue-50">
-              <CheckIcon className="h-6 w-6 text-blue-600" />
+              <CheckIcon className="h-6 w-6 text-blue-900" />
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Read</p>
@@ -230,7 +230,7 @@ const ContactManagement = () => {
                 placeholder="Search contacts..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               />
             </div>
           </div>
@@ -239,7 +239,7 @@ const ContactManagement = () => {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
             >
               <option value="all">All Status</option>
               <option value="new">New</option>
@@ -254,7 +254,7 @@ const ContactManagement = () => {
       <div className="space-y-4">
         {loading && (
           <div className="text-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-900 mx-auto"></div>
           </div>
         )}
         {filteredContacts.map((contact) => (
@@ -288,8 +288,8 @@ const ContactManagement = () => {
                 
                 {contact.adminNotes && (
                   <div className="mb-4 p-3 bg-blue-50 rounded-lg">
-                    <strong className="text-blue-700">Admin Notes:</strong>
-                    <p className="text-blue-600 mt-1">{contact.adminNotes}</p>
+                    <strong className="text-blue-900">Admin Notes:</strong>
+                    <p className="text-blue-900 mt-1">{contact.adminNotes}</p>
                   </div>
                 )}
                 
@@ -313,7 +313,7 @@ const ContactManagement = () => {
                 {contact.status === 'pending' && (
                   <button
                     onClick={() => handleStatusChange(contact.id, 'read')}
-                    className="px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-1"
+                    className="px-3 py-2 bg-blue-900 text-white text-sm rounded-lg hover:bg-blue-900 transition-colors flex items-center space-x-1"
                   >
                     <CheckIcon className="h-4 w-4" />
                     <span>Mark as Read</span>
@@ -333,7 +333,7 @@ const ContactManagement = () => {
                 {contact.status === 'replied' && (
                   <button
                     onClick={() => handleStatusChange(contact.id, 'read')}
-                    className="px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-1"
+                    className="px-3 py-2 bg-blue-900 text-white text-sm rounded-lg hover:bg-blue-900 transition-colors flex items-center space-x-1"
                   >
                     <XMarkIcon className="h-4 w-4" />
                     <span>Mark as Unreplied</span>
@@ -351,7 +351,7 @@ const ContactManagement = () => {
                 </button>
                 <button 
                   onClick={() => handleReply(contact)}
-                  className="px-3 py-2 border border-blue-300 text-blue-700 text-sm rounded-lg hover:bg-blue-50 transition-colors"
+                  className="px-3 py-2 border border-blue-800 text-blue-900 text-sm rounded-lg hover:bg-blue-50 transition-colors"
                 >
                   Reply
                 </button>
@@ -408,7 +408,7 @@ const ContactManagement = () => {
                   value={replyMessage}
                   onChange={(e) => setReplyMessage(e.target.value)}
                   rows={6}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="Type your reply message here..."
                 />
               </div>
@@ -424,7 +424,7 @@ const ContactManagement = () => {
                 <button
                   onClick={handleSendReply}
                   disabled={!replyMessage.trim() || replying}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-blue-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {replying ? 'Sending...' : 'Send Reply'}
                 </button>
@@ -520,7 +520,7 @@ const ContactManagement = () => {
                     setShowDetailsModal(false);
                     handleReply(selectedContactDetails);
                   }}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-blue-900 transition-colors"
                 >
                   Reply
                 </button>

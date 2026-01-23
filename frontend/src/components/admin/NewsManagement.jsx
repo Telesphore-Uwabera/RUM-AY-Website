@@ -295,7 +295,7 @@ const NewsManagement = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
       </div>
     );
   }
@@ -310,7 +310,7 @@ const NewsManagement = () => {
         </div>
         <button
           onClick={() => setShowForm(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+          className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 flex items-center space-x-2"
         >
           <PlusIcon className="h-5 w-5" />
           <span>Add News</span>
@@ -403,7 +403,7 @@ const NewsManagement = () => {
                   <div className="flex items-center space-x-2 ml-4">
                     <button
                       onClick={() => handleEdit(newsItem)}
-                      className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                      className="p-2 text-gray-400 hover:text-blue-900 hover:bg-blue-50 rounded-lg"
                     >
                       <PencilIcon className="h-4 w-4" />
                     </button>
@@ -478,7 +478,7 @@ const NewsManagement = () => {
                     value={newNews.title}
                     onChange={handleInputChange}
                     required
-                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       formErrors.title ? 'border-red-300' : 'border-gray-300'
                     }`}
                     placeholder="Enter news title"
@@ -499,7 +499,7 @@ const NewsManagement = () => {
                     name="category"
                     value={newNews.category}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   >
                     {categories.map(category => (
                       <option key={category} value={category}>{category}</option>
@@ -517,7 +517,7 @@ const NewsManagement = () => {
                   value={newNews.shortContent}
                   onChange={handleInputChange}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="Brief summary of the news"
                 />
               </div>
@@ -532,7 +532,7 @@ const NewsManagement = () => {
                   onChange={handleInputChange}
                   required
                   rows={6}
-                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                     formErrors.content ? 'border-red-300' : 'border-gray-300'
                   }`}
                   placeholder="Enter full news content"
@@ -551,7 +551,7 @@ const NewsManagement = () => {
                     name="priority"
                     value={newNews.priority}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   >
                     {priorities.map(priority => (
                       <option key={priority} value={priority}>{priority}</option>
@@ -568,7 +568,7 @@ const NewsManagement = () => {
                     name="source"
                     value={newNews.source}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     placeholder="News source"
                   />
                 </div>
@@ -582,7 +582,7 @@ const NewsManagement = () => {
                     name="tags"
                     value={newNews.tags}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     placeholder="tag1, tag2, tag3"
                   />
                 </div>
@@ -599,7 +599,7 @@ const NewsManagement = () => {
                     value={newNews.author.name}
                     onChange={handleInputChange}
                     required
-                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       formErrors.authorName ? 'border-red-300' : 'border-gray-300'
                     }`}
                     placeholder="Author name"
@@ -618,7 +618,7 @@ const NewsManagement = () => {
                     name="author.email"
                     value={newNews.author.email}
                     onChange={handleInputChange}
-                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent ${
                       formErrors.authorEmail ? 'border-red-300' : 'border-gray-300'
                     }`}
                     placeholder="author@example.com"
@@ -637,7 +637,7 @@ const NewsManagement = () => {
                     name="author.title"
                     value={newNews.author.title}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     placeholder="Author title"
                   />
                 </div>
@@ -652,7 +652,7 @@ const NewsManagement = () => {
                   multiple
                   accept="image/*"
                   onChange={handleImageChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                 />
                 
                 {imagePreviews.length > 0 && (
@@ -684,7 +684,7 @@ const NewsManagement = () => {
                     name="isFeatured"
                     checked={newNews.isFeatured}
                     onChange={handleInputChange}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-gray-300 text-blue-900 focus:ring-blue-900"
                   />
                   <span className="ml-2 text-sm text-gray-700">Featured</span>
                 </label>
@@ -695,7 +695,7 @@ const NewsManagement = () => {
                     name="isBreaking"
                     checked={newNews.isBreaking}
                     onChange={handleInputChange}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-gray-300 text-blue-900 focus:ring-blue-900"
                   />
                   <span className="ml-2 text-sm text-gray-700">Breaking News</span>
                 </label>
@@ -714,7 +714,7 @@ const NewsManagement = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                  className="px-6 py-2 bg-blue-900 text-white rounded-lg hover:bg-blue-900"
                 >
                   {editingNews ? 'Update News' : 'Create News'}
                 </button>

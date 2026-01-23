@@ -124,7 +124,7 @@ const AnnouncementsManagement = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
       </div>
     );
   }
@@ -140,7 +140,7 @@ const AnnouncementsManagement = () => {
           </div>
           <button
             onClick={() => setShowForm(true)}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2"
+            className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors flex items-center space-x-2"
           >
             <PlusIcon className="h-5 w-5" />
             <span>Add Announcement</span>
@@ -164,7 +164,7 @@ const AnnouncementsManagement = () => {
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData({...formData, title: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   required
                 />
               </div>
@@ -177,7 +177,7 @@ const AnnouncementsManagement = () => {
                   value={formData.shortContent}
                   onChange={(e) => setFormData({...formData, shortContent: e.target.value})}
                   rows={2}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   placeholder="Brief summary for preview..."
                 />
               </div>
@@ -190,7 +190,7 @@ const AnnouncementsManagement = () => {
                   value={formData.content}
                   onChange={(e) => setFormData({...formData, content: e.target.value})}
                   rows={6}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   required
                 />
               </div>
@@ -204,7 +204,7 @@ const AnnouncementsManagement = () => {
                     type="date"
                     value={formData.publishDate}
                     onChange={(e) => setFormData({...formData, publishDate: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                     required
                   />
                 </div>
@@ -216,7 +216,7 @@ const AnnouncementsManagement = () => {
                     type="date"
                     value={formData.expiryDate}
                     onChange={(e) => setFormData({...formData, expiryDate: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                   />
                 </div>
               </div>
@@ -228,7 +228,7 @@ const AnnouncementsManagement = () => {
                 <select
                   value={formData.priority}
                   onChange={(e) => setFormData({...formData, priority: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-900"
                 >
                   <option value="Low">Low</option>
                   <option value="Medium">Medium</option>
@@ -243,7 +243,7 @@ const AnnouncementsManagement = () => {
                     id="featured"
                     checked={formData.featured}
                     onChange={(e) => setFormData({...formData, featured: e.target.checked})}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded"
                   />
                   <label htmlFor="featured" className="ml-2 block text-sm text-gray-900">
                     Featured Announcement
@@ -255,7 +255,7 @@ const AnnouncementsManagement = () => {
                     id="isActive"
                     checked={formData.isActive}
                     onChange={(e) => setFormData({...formData, isActive: e.target.checked})}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="h-4 w-4 text-blue-900 focus:ring-blue-900 border-gray-300 rounded"
                   />
                   <label htmlFor="isActive" className="ml-2 block text-sm text-gray-900">
                     Active
@@ -286,7 +286,7 @@ const AnnouncementsManagement = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 bg-blue-900 text-white rounded-md hover:bg-blue-900 transition-colors"
                 >
                   {editingAnnouncement ? 'Update' : 'Create'}
                 </button>
@@ -375,7 +375,7 @@ const AnnouncementsManagement = () => {
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <button
                         onClick={() => handleEdit(announcement)}
-                        className="text-blue-600 hover:text-blue-900 mr-3"
+                        className="text-blue-900 hover:text-blue-900 mr-3"
                       >
                         <PencilIcon className="h-4 w-4" />
                       </button>

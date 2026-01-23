@@ -183,7 +183,7 @@ const ClubsManagement = () => {
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2"
+          className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors flex items-center space-x-2"
         >
           <PlusIcon className="h-5 w-5" />
           <span>Create Club</span>
@@ -201,7 +201,7 @@ const ClubsManagement = () => {
                 placeholder="Search clubs..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
               />
             </div>
           </div>
@@ -213,7 +213,7 @@ const ClubsManagement = () => {
         {filteredClubs.map((club) => (
           <div key={club.id} className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
             {/* Club Image */}
-            <div className="h-48 bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
+            <div className="h-48 bg-gradient-to-br from-green-400 to-blue-900 flex items-center justify-center">
               <UserGroupIcon className="h-16 w-16 text-white opacity-80" />
             </div>
             
@@ -251,7 +251,7 @@ const ClubsManagement = () => {
                 <h4 className="text-sm font-medium text-gray-700 mb-2">Activities:</h4>
                 <div className="flex flex-wrap gap-1">
                   {club.activities.slice(0, 3).map((activity, index) => (
-                    <span key={index} className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                    <span key={index} className="px-2 py-1 bg-blue-100 text-blue-900 text-xs rounded-full">
                       {activity}
                     </span>
                   ))}
@@ -281,7 +281,7 @@ const ClubsManagement = () => {
               <div className="flex space-x-2">
                 <button
                   onClick={() => handleEditClub(club)}
-                  className="flex-1 bg-blue-600 text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1"
+                  className="flex-1 bg-blue-900 text-white py-2 px-3 rounded-lg text-sm font-medium hover:bg-blue-900 transition-colors flex items-center justify-center space-x-1"
                 >
                   <PencilIcon className="h-4 w-4" />
                   <span>Edit</span>
@@ -313,7 +313,7 @@ const ClubsManagement = () => {
                   type="text"
                   value={newClub.name}
                   onChange={(e) => setNewClub({...newClub, name: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="Enter club name"
                 />
               </div>
@@ -324,7 +324,7 @@ const ClubsManagement = () => {
                   value={newClub.description}
                   onChange={(e) => setNewClub({...newClub, description: e.target.value})}
                   rows="3"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="Enter club description"
                 />
               </div>
@@ -336,7 +336,7 @@ const ClubsManagement = () => {
                     type="text"
                     value={newClub.ageRange}
                     onChange={(e) => setNewClub({...newClub, ageRange: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     placeholder="e.g., 10-15"
                   />
                 </div>
@@ -346,7 +346,7 @@ const ClubsManagement = () => {
                     type="number"
                     value={newClub.maxMembers}
                     onChange={(e) => setNewClub({...newClub, maxMembers: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     placeholder="Enter max members"
                   />
                 </div>
@@ -359,7 +359,7 @@ const ClubsManagement = () => {
                     type="text"
                     value={newClub.meetingTime}
                     onChange={(e) => setNewClub({...newClub, meetingTime: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     placeholder="e.g., Saturdays 2:00 PM"
                   />
                 </div>
@@ -369,7 +369,7 @@ const ClubsManagement = () => {
                     type="text"
                     value={newClub.location}
                     onChange={(e) => setNewClub({...newClub, location: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                     placeholder="Enter meeting location"
                   />
                 </div>
@@ -381,7 +381,7 @@ const ClubsManagement = () => {
                   type="text"
                   value={newClub.leader}
                   onChange={(e) => setNewClub({...newClub, leader: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                   placeholder="Enter leader name"
                 />
               </div>
@@ -395,7 +395,7 @@ const ClubsManagement = () => {
                         type="text"
                         value={activity}
                         onChange={(e) => handleActivityChange(index, e.target.value)}
-                        className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent"
                         placeholder="Enter activity"
                       />
                       <button
@@ -408,7 +408,7 @@ const ClubsManagement = () => {
                   ))}
                   <button
                     onClick={addActivity}
-                    className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                    className="text-blue-900 hover:text-blue-900 text-sm font-medium"
                   >
                     + Add Activity
                   </button>
@@ -438,7 +438,7 @@ const ClubsManagement = () => {
               </button>
               <button
                 onClick={editingClub ? handleUpdateClub : handleAddClub}
-                className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                className="flex-1 bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors"
               >
                 {editingClub ? 'Update Club' : 'Create Club'}
               </button>

@@ -43,7 +43,7 @@ const BackToTop = () => {
         <div className="fixed bottom-6 right-6 lg:bottom-8 lg:right-8 z-[100]">
           <button
             onClick={scrollToTop}
-            className="relative bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 rounded-full shadow-2xl hover:from-blue-700 hover:to-indigo-700 transform hover:scale-110 active:scale-95 transition-all duration-300 hover-lift hover-glow group gpu-accelerated"
+            className="relative bg-gradient-to-r from-blue-900 to-indigo-600 text-white p-4 rounded-full shadow-2xl hover:from-blue-900 hover:to-indigo-700 transform hover:scale-110 active:scale-95 transition-all duration-300 hover-lift hover-glow group gpu-accelerated"
             aria-label="Back to top"
             style={{
               opacity: isVisible ? 1 : 0,

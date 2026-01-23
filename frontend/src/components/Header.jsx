@@ -58,8 +58,8 @@ const Header = () => {
     {
       name: "Adventurers",
       path: "/clubs/adventurers",
-      color: "text-blue-600",
-      gradient: "from-blue-500 to-blue-600"
+      color: "text-blue-900",
+      gradient: "from-blue-900 to-blue-900"
     },
     {
       name: "Pathfinders", 
@@ -97,8 +97,8 @@ const Header = () => {
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
         scrolled 
-          ? 'bg-white/95 backdrop-blur-xl shadow-2xl border-b border-blue-200/50 py-2' 
-          : 'bg-white/80 backdrop-blur-md shadow-lg border-b border-blue-100/30 py-3'
+          ? 'bg-white/95 backdrop-blur-xl shadow-2xl border-b border-blue-900/20 py-2' 
+          : 'bg-white/80 backdrop-blur-md shadow-lg border-b border-blue-900/10 py-3'
       }`}
       style={{
         background: scrolled 
@@ -124,7 +124,7 @@ const Header = () => {
               className="flex items-center space-x-2 sm:space-x-3 group relative"
             >
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500 animate-pulse"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-blue-900 rounded-full opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500 animate-pulse"></div>
               <img
                 src={youthLogo}
                 alt="Adventist Youth Logo"
@@ -135,7 +135,7 @@ const Header = () => {
               </div>
               <div className="text-left">
                 <div className="relative">
-                  <span className={`text-sm sm:text-base md:text-lg lg:text-xl font-black bg-gradient-to-r from-blue-900 via-blue-700 to-blue-900 bg-clip-text text-transparent leading-tight transition-all duration-300 group-hover:scale-105 inline-block ${
+                  <span className={`text-sm sm:text-base md:text-lg lg:text-xl font-black bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 bg-clip-text text-transparent leading-tight transition-all duration-300 group-hover:scale-105 inline-block ${
                     scrolled ? 'text-sm' : ''
                   }`}
                   style={{
@@ -144,9 +144,9 @@ const Header = () => {
                   }}>
                     Adventist Youth
                   </span>
-                  <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-blue-400 group-hover:w-full transition-all duration-500"></div>
+                  <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-900 to-blue-900 group-hover:w-full transition-all duration-500"></div>
                 </div>
-                <span className={`text-xs sm:text-sm text-blue-700/80 font-semibold leading-tight transition-all duration-300 ${
+                <span className={`text-xs sm:text-sm text-blue-900/80 font-semibold leading-tight transition-all duration-300 ${
                   scrolled ? 'text-xs' : ''
                 }`}>
                   Rwanda Union Mission
@@ -169,15 +169,15 @@ const Header = () => {
                 <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
                   isActive(item.path)
                     ? 'text-white scale-105' 
-                    : 'text-blue-900 hover:text-blue-700 scale-100'
+                    : 'text-blue-900 hover:text-blue-900 scale-100'
                 }`}>
                   {/* Active state background */}
                   {isActive(item.path) && (
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 rounded-xl shadow-lg shadow-blue-500/50 animate-pulse-slow"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 rounded-xl shadow-lg shadow-blue-900/50 animate-pulse-slow"></div>
                   )}
                   
                   {/* Hover effect background */}
-                  <div className={`absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                  <div className={`absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-200 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
                     isActive(item.path) ? 'hidden' : ''
                   }`}></div>
                   
@@ -187,12 +187,12 @@ const Header = () => {
                   </span>
                   
                   {/* Animated underline */}
-                  <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500 ${
+                  <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-900 to-blue-900 rounded-full transition-all duration-500 ${
                     isActive(item.path) ? 'w-3/4' : 'w-0 group-hover:w-3/4'
                   }`}></div>
                   
                   {/* Ripple effect on click */}
-                  <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-300 transition-opacity duration-200"></div>
+                  <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-800 transition-opacity duration-200"></div>
                 </div>
             </Link>
             ))}
@@ -209,18 +209,18 @@ const Header = () => {
                 className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform flex items-center space-x-2 ${
                   isActive('/clubs') || location.pathname.includes('/clubs/') || location.pathname.includes('/pcm')
                     ? 'text-white scale-105' 
-                    : 'text-blue-900 hover:text-blue-700 scale-100'
+                    : 'text-blue-900 hover:text-blue-900 scale-100'
                 }`}
                 onMouseEnter={() => setIsClubsDropdownOpen(true)}
                 onClick={() => setIsClubsDropdownOpen(!isClubsDropdownOpen)}
               >
                 {/* Active state background */}
                 {(isActive('/clubs') || location.pathname.includes('/clubs/') || location.pathname.includes('/pcm')) && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 rounded-xl shadow-lg shadow-blue-500/50"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 rounded-xl shadow-lg shadow-blue-900/50"></div>
                 )}
                 
                 {/* Hover effect background */}
-                <div className={`absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                <div className={`absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-200 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
                   (isActive('/clubs') || location.pathname.includes('/clubs/') || location.pathname.includes('/pcm')) ? 'hidden' : ''
                 }`}></div>
                 
@@ -242,7 +242,7 @@ const Header = () => {
               
               {/* Enhanced Dropdown Menu */}
               <div 
-                className={`absolute top-full left-0 mt-3 w-80 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-blue-200/50 overflow-hidden z-50 transition-all duration-500 ${
+                className={`absolute top-full left-0 mt-3 w-80 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-blue-900/20 overflow-hidden z-50 transition-all duration-500 ${
                   isClubsDropdownOpen 
                     ? 'opacity-100 visible translate-y-0 scale-100' 
                     : 'opacity-0 invisible -translate-y-4 scale-95 pointer-events-none'
@@ -251,7 +251,7 @@ const Header = () => {
                 onMouseLeave={() => setIsClubsDropdownOpen(false)}
               >
                 {/* Gradient header */}
-                <div className="px-6 py-4 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-600 text-white relative overflow-hidden">
+                <div className="px-6 py-4 bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 text-white relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer"></div>
                   <h3 className="text-base font-bold relative z-10">AY Clubs & PCM</h3>
                   <p className="text-xs text-blue-100 relative z-10 mt-0.5">Choose your club or ministry</p>
@@ -263,7 +263,7 @@ const Header = () => {
                   <Link
                     key={index}
                     to={club.path}
-                      className="block px-6 py-3.5 group relative overflow-hidden transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100"
+                      className="block px-6 py-3.5 group relative overflow-hidden transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-100 hover:to-blue-200"
                     onClick={() => setIsClubsDropdownOpen(false)}
                       style={{
                         animation: isClubsDropdownOpen ? `slideInLeft 0.4s ease-out ${index * 0.1 + 0.2}s both` : 'none'
@@ -275,7 +275,7 @@ const Header = () => {
                       <div className="relative flex items-center space-x-3">
                         <div className={`w-2 h-2 rounded-full bg-gradient-to-br ${club.gradient} shadow-md transform group-hover:scale-125 transition-all duration-300`}></div>
                         <div className="flex-1">
-                          <span className="text-sm font-semibold text-gray-900 group-hover:text-blue-700 transition-colors duration-300">
+                          <span className="text-sm font-semibold text-gray-900 group-hover:text-blue-900 transition-colors duration-300">
                             {club.name}
                           </span>
                           <div className={`h-0.5 w-0 bg-gradient-to-r ${club.gradient} group-hover:w-full transition-all duration-500 mt-1`}></div>
@@ -301,15 +301,15 @@ const Header = () => {
               <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
                 isActive('/events')
                   ? 'text-white scale-105' 
-                  : 'text-blue-900 hover:text-blue-700 scale-100'
+                  : 'text-blue-900 hover:text-blue-900 scale-100'
               }`}>
                 {/* Active state background */}
                 {isActive('/events') && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 rounded-xl shadow-lg shadow-blue-500/50 animate-pulse-slow"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 rounded-xl shadow-lg shadow-blue-900/50 animate-pulse-slow"></div>
                 )}
                 
                 {/* Hover effect background */}
-                <div className={`absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                <div className={`absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-200 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
                   isActive('/events') ? 'hidden' : ''
                 }`}></div>
                 
@@ -319,12 +319,12 @@ const Header = () => {
                 </span>
                 
                 {/* Animated underline */}
-                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500 ${
+                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-800 to-blue-900 rounded-full transition-all duration-500 ${
                   isActive('/events') ? 'w-3/4' : 'w-0 group-hover:w-3/4'
                 }`}></div>
                 
                 {/* Ripple effect on click */}
-                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-300 transition-opacity duration-200"></div>
+                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-800 transition-opacity duration-200"></div>
               </div>
             </Link>
 
@@ -339,15 +339,15 @@ const Header = () => {
               <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
                 isActive('/library')
                   ? 'text-white scale-105' 
-                  : 'text-blue-900 hover:text-blue-700 scale-100'
+                  : 'text-blue-900 hover:text-blue-900 scale-100'
               }`}>
                 {/* Active state background */}
                 {isActive('/library') && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 rounded-xl shadow-lg shadow-blue-500/50 animate-pulse-slow"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 rounded-xl shadow-lg shadow-blue-900/50 animate-pulse-slow"></div>
                 )}
                 
                 {/* Hover effect background */}
-                <div className={`absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                <div className={`absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-200 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
                   isActive('/library') ? 'hidden' : ''
                 }`}></div>
                 
@@ -357,12 +357,12 @@ const Header = () => {
                 </span>
                 
                 {/* Animated underline */}
-                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500 ${
+                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-800 to-blue-900 rounded-full transition-all duration-500 ${
                   isActive('/library') ? 'w-3/4' : 'w-0 group-hover:w-3/4'
                 }`}></div>
                 
                 {/* Ripple effect on click */}
-                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-300 transition-opacity duration-200"></div>
+                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-800 transition-opacity duration-200"></div>
               </div>
             </Link>
 
@@ -377,15 +377,15 @@ const Header = () => {
               <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
                 isActive('/news')
                   ? 'text-white scale-105' 
-                  : 'text-blue-900 hover:text-blue-700 scale-100'
+                  : 'text-blue-900 hover:text-blue-900 scale-100'
               }`}>
                 {/* Active state background */}
                 {isActive('/news') && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 rounded-xl shadow-lg shadow-blue-500/50 animate-pulse-slow"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 rounded-xl shadow-lg shadow-blue-900/50 animate-pulse-slow"></div>
                 )}
                 
                 {/* Hover effect background */}
-                <div className={`absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                <div className={`absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-200 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
                   isActive('/news') ? 'hidden' : ''
                 }`}></div>
                 
@@ -395,12 +395,12 @@ const Header = () => {
                 </span>
                 
                 {/* Animated underline */}
-                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500 ${
+                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-800 to-blue-900 rounded-full transition-all duration-500 ${
                   isActive('/news') ? 'w-3/4' : 'w-0 group-hover:w-3/4'
                 }`}></div>
                 
                 {/* Ripple effect on click */}
-                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-300 transition-opacity duration-200"></div>
+                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-800 transition-opacity duration-200"></div>
               </div>
             </Link>
 
@@ -415,15 +415,15 @@ const Header = () => {
               <div className={`relative px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform ${
                 isActive('/contact')
                   ? 'text-white scale-105' 
-                  : 'text-blue-900 hover:text-blue-700 scale-100'
+                  : 'text-blue-900 hover:text-blue-900 scale-100'
               }`}>
                 {/* Active state background */}
                 {isActive('/contact') && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 rounded-xl shadow-lg shadow-blue-500/50 animate-pulse-slow"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 rounded-xl shadow-lg shadow-blue-900/50 animate-pulse-slow"></div>
                 )}
                 
                 {/* Hover effect background */}
-                <div className={`absolute inset-0 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                <div className={`absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-200 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
                   isActive('/contact') ? 'hidden' : ''
                 }`}></div>
                 
@@ -433,12 +433,12 @@ const Header = () => {
                 </span>
                 
                 {/* Animated underline */}
-                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-500 ${
+                <div className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-800 to-blue-900 rounded-full transition-all duration-500 ${
                   isActive('/contact') ? 'w-3/4' : 'w-0 group-hover:w-3/4'
                 }`}></div>
                 
                 {/* Ripple effect on click */}
-                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-300 transition-opacity duration-200"></div>
+                <div className="absolute inset-0 rounded-xl opacity-0 group-active:opacity-30 group-active:bg-blue-800 transition-opacity duration-200"></div>
               </div>
             </Link>
           </nav>
@@ -447,17 +447,17 @@ const Header = () => {
           <div className="lg:hidden mr-16 sm:mr-20 md:mr-24">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="relative flex items-center space-x-2 px-3 py-2 rounded-xl text-blue-900 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-105 active:scale-95 border border-blue-200"
+              className="relative flex items-center space-x-2 px-3 py-2 rounded-xl text-blue-900 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 transition-all duration-300 transform hover:scale-105 active:scale-95 border border-blue-200"
               aria-label="Toggle mobile menu"
             >
               <div className="w-5 h-5 flex flex-col justify-center space-y-1 relative">
-                <span className={`h-0.5 w-full bg-gradient-to-r from-blue-600 to-blue-800 rounded-full transform transition-all duration-500 origin-center ${
+                <span className={`h-0.5 w-full bg-gradient-to-r from-blue-900 to-blue-800 rounded-full transform transition-all duration-500 origin-center ${
                   isMenuOpen ? 'rotate-45 translate-y-1.5' : 'translate-y-0'
                 }`}></span>
-                <span className={`h-0.5 w-full bg-gradient-to-r from-blue-600 to-blue-800 rounded-full transform transition-all duration-300 ${
+                <span className={`h-0.5 w-full bg-gradient-to-r from-blue-900 to-blue-800 rounded-full transform transition-all duration-300 ${
                   isMenuOpen ? 'opacity-0 scale-0' : 'opacity-100 scale-100'
                 }`}></span>
-                <span className={`h-0.5 w-full bg-gradient-to-r from-blue-600 to-blue-800 rounded-full transform transition-all duration-500 origin-center ${
+                <span className={`h-0.5 w-full bg-gradient-to-r from-blue-900 to-blue-800 rounded-full transform transition-all duration-500 origin-center ${
                   isMenuOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-0'
                 }`}></span>
               </div>
@@ -477,8 +477,8 @@ const Header = () => {
                 to={item.path}
                 className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 transform ${
                   isActive(item.path) 
-                    ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-105' 
-                    : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-700 hover:scale-102 hover:shadow-md'
+                    ? 'bg-gradient-to-r from-blue-900 to-blue-900 text-white shadow-lg scale-105' 
+                    : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:scale-102 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
                 style={{
@@ -499,7 +499,7 @@ const Header = () => {
                   <Link
                     key={index}
                     to={club.path}
-                    className="block px-4 py-2.5 text-sm text-gray-800 hover:bg-white hover:text-blue-900 rounded-lg transition-all duration-300 transform hover:translate-x-2 hover:shadow-md border border-transparent hover:border-blue-300"
+                    className="block px-4 py-2.5 text-sm text-gray-800 hover:bg-white hover:text-blue-900 rounded-lg transition-all duration-300 transform hover:translate-x-2 hover:shadow-md border border-transparent hover:border-blue-800"
                     onClick={() => setIsMenuOpen(false)}
                     style={{
                       animation: isMenuOpen ? `slideInLeft 0.4s ease-out ${(navItems.length * 0.1) + (index * 0.1) + 0.2}s both` : 'none'
@@ -519,8 +519,8 @@ const Header = () => {
               to="/events"
               className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 transform ${
                 isActive('/events') 
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-105' 
-                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-700 hover:scale-102 hover:shadow-md'
+                  ? 'bg-gradient-to-r from-blue-900 to-blue-900 text-white shadow-lg scale-105' 
+                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:scale-102 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
               style={{
@@ -535,8 +535,8 @@ const Header = () => {
               to="/library"
               className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 transform ${
                 isActive('/library') 
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-105' 
-                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-700 hover:scale-102 hover:shadow-md'
+                  ? 'bg-gradient-to-r from-blue-900 to-blue-900 text-white shadow-lg scale-105' 
+                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:scale-102 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
               style={{
@@ -551,8 +551,8 @@ const Header = () => {
               to="/news"
               className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 transform ${
                 isActive('/news') 
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-105' 
-                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-700 hover:scale-102 hover:shadow-md'
+                  ? 'bg-gradient-to-r from-blue-900 to-blue-900 text-white shadow-lg scale-105' 
+                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:scale-102 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
               style={{
@@ -567,8 +567,8 @@ const Header = () => {
               to="/contact"
               className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 transform ${
                 isActive('/contact') 
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg scale-105' 
-                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-700 hover:scale-102 hover:shadow-md'
+                  ? 'bg-gradient-to-r from-blue-900 to-blue-900 text-white shadow-lg scale-105' 
+                  : 'text-blue-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 hover:text-blue-900 hover:scale-102 hover:shadow-md'
               }`}
               onClick={() => setIsMenuOpen(false)}
               style={{

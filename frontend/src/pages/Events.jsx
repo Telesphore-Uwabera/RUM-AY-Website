@@ -130,8 +130,8 @@ const Events = () => {
     },
     {
       title: "This Month",
-      color: "text-blue-600",
-      events: mapEventsForDisplay(thisMonthEvents, [], "bg-blue-600")
+      color: "text-blue-900",
+      events: mapEventsForDisplay(thisMonthEvents, [], "bg-blue-900")
     },
     {
       title: "Past Events",
@@ -235,7 +235,7 @@ const Events = () => {
               {/* Loading State */}
               {loading && (
                 <div className="text-center py-16">
-                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900 mx-auto"></div>
                   <p className="text-gray-600 mt-4">Loading events...</p>
                 </div>
               )}
@@ -252,7 +252,7 @@ const Events = () => {
                   <p className="text-gray-500 mb-4">{error}</p>
                   <button 
                     onClick={() => window.location.reload()} 
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors"
                   >
                     Try Again
                   </button>
@@ -291,7 +291,7 @@ const Events = () => {
               {/* Loading State */}
               {newsLoading && (
                 <div className="text-center py-4">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600 mx-auto"></div>
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-900 mx-auto"></div>
                   <p className="text-gray-600 text-sm mt-2">Loading news...</p>
                 </div>
               )}
@@ -327,7 +327,7 @@ const Events = () => {
                       </div>
                       <a 
                         href={`/news/${item._id}`} 
-                        className="text-blue-900 text-sm font-medium hover:text-blue-700 transition-colors"
+                        className="text-blue-900 text-sm font-medium hover:text-blue-900 transition-colors"
                       >
                         Read More
                       </a>
