@@ -135,7 +135,7 @@ const Header = () => {
               </div>
               <div className="text-left">
                 <div className="relative">
-                  <span className={`text-sm sm:text-base md:text-lg lg:text-xl font-black bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 bg-clip-text text-transparent leading-tight transition-all duration-300 group-hover:scale-105 inline-block ${
+                  <span className={`text-sm sm:text-base md:text-lg lg:text-xl font-black bg-gradient-to-r from-blue-900 via-blue-900 to-blue-900 bg-clip-text text-transparent leading-tight transition-all duration-300 group-hover:scale-105 group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:via-blue-600 group-hover:to-blue-600 inline-block ${
                     scrolled ? 'text-sm' : ''
                   }`}
                   style={{
@@ -144,9 +144,9 @@ const Header = () => {
                   }}>
                     Adventist Youth
                   </span>
-                  <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-900 to-blue-900 group-hover:w-full transition-all duration-500"></div>
+                  <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-blue-600 group-hover:w-full transition-all duration-500"></div>
                 </div>
-                <span className={`text-xs sm:text-sm text-blue-900/80 font-semibold leading-tight transition-all duration-300 ${
+                <span className={`text-xs sm:text-sm text-blue-900/80 font-semibold leading-tight transition-all duration-300 group-hover:text-blue-600 ${
                   scrolled ? 'text-xs' : ''
                 }`}>
                   Rwanda Union Mission

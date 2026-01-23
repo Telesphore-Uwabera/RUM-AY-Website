@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPinIcon, PhoneIcon, EnvelopeIcon, GlobeAltIcon } from '@heroicons/react/24/solid'
 import apiService from '../services/api'
+import youthLogo from '../assets/Youth-logos.webp'
 
 // Custom Social Media Icon Components
 const FacebookIcon = ({ className = "w-6 h-6" }) => (
@@ -85,8 +86,29 @@ const Footer = () => {
     <footer className="bg-blue-900 text-white pr-4 sm:pr-8 md:pr-16 lg:pr-24 xl:pr-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-5 sm:gap-6">
-          {/* Verse of the Day */}
+          {/* Logo, Mission Statement, and Verse of the Day */}
           <div className="space-y-3 sm:space-y-4">
+            {/* Logo and Mission Statement */}
+            <div className="flex flex-col items-center sm:items-start mb-4 sm:mb-6">
+              <div className="flex items-center space-x-3 mb-3">
+                <div className="relative group">
+                  <div className="absolute inset-0 bg-gradient-to-r from-white to-white rounded-full opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500 animate-pulse"></div>
+                  <img 
+                    src={youthLogo} 
+                    alt="Adventist Youth Logo" 
+                    className="relative w-12 h-12 sm:w-16 sm:h-16 object-contain transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
+                  />
+                </div>
+                <div className="text-center sm:text-left">
+                  <h3 className="text-sm sm:text-base md:text-lg font-bold text-white mb-0.5">Adventist Youth</h3>
+                  <p className="text-[10px] sm:text-xs text-blue-100">Rwanda Union Mission</p>
+                </div>
+              </div>
+              <p className="text-[10px] sm:text-xs md:text-sm text-blue-100 italic font-semibold text-center sm:text-left">
+                "For the love of Christ impels us."
+              </p>
+            </div>
+            
             <h3 className="text-ayGold text-[10px] sm:text-xs md:text-sm font-bold">Verse of the Day</h3>
             {loading ? (
               <div className="text-blue-100 text-[10px] sm:text-xs md:text-sm">Loading verse...</div>
