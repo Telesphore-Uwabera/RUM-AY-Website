@@ -9,9 +9,9 @@
   "description": "Official Adventist Youth Rwanda Union Mission platform for events, devotions, clubs, and leadership resources.",
   "icons": [
     {
-      "src": "/ay-logo.png",
+      "src": "/ay-logo.webp",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/webp"
     }
   ]
 }

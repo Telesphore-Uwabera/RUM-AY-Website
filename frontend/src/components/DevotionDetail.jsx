@@ -115,7 +115,7 @@ const DevotionDetail = () => {
   const heroImage =
     devotion.images && devotion.images.length > 0
       ? devotion.images[0].url
-      : 'https://rum-ay-website.vercel.app/20221227_175934.jpg';
+      : 'https://rum-ay-website.vercel.app/20221227_175934.webp';
   const canonicalPath = `/devotions/${devotion.slug || devotion._id}`;
 
   return (

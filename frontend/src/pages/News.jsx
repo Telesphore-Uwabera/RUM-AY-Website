@@ -122,7 +122,7 @@ const News = () => {
         <PageHero 
           title="Latest News"
           subtitle="Stay updated with the latest happenings in our Adventist Youth community"
-          backgroundImage="/20221227_175934.jpg"
+          backgroundImage="/20221227_175934.webp"
           icon={NewspaperIcon}
           gradient="from-purple-900 via-indigo-800 to-blue-900"
         />

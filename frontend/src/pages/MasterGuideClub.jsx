@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import masterGuideImage from '../assets/Master-guide.png';
+import masterGuideImage from '../assets/Master-guide.webp';
 import SEO from '../components/SEO';
 import { 
   AcademicCapIcon, 

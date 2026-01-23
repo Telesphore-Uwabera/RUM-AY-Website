@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import adventurersImage from '../assets/Adventurer-Club.png';
+import adventurersImage from '../assets/Adventurer-Club.webp';
 import SEO from '../components/SEO';
 import { 
   StarIcon, 

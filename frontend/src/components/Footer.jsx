@@ -87,42 +87,42 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-5 sm:gap-6">
           {/* Verse of the Day */}
           <div className="space-y-3 sm:space-y-4">
-            <h3 className="text-ayGold text-base sm:text-lg md:text-xl font-bold">Verse of the Day</h3>
+            <h3 className="text-ayGold text-[10px] sm:text-xs md:text-sm font-bold">Verse of the Day</h3>
             {loading ? (
-              <div className="text-blue-100 text-xs sm:text-sm">Loading verse...</div>
+              <div className="text-blue-100 text-[10px] sm:text-xs md:text-sm">Loading verse...</div>
             ) : dailyVerse ? (
               <>
-                <blockquote className="text-xs sm:text-sm md:text-base leading-relaxed text-blue-100">
+                <blockquote className="text-[10px] sm:text-xs md:text-sm leading-relaxed text-blue-100">
                   "{dailyVerse.text}"
                 </blockquote>
-                <cite className="text-sm sm:text-base md:text-lg font-semibold text-white">{dailyVerse.reference}</cite>
+                <cite className="text-[10px] sm:text-xs md:text-sm font-semibold text-white">{dailyVerse.reference}</cite>
               </>
             ) : (
               <div className="text-blue-100">
-                <p className="text-xs sm:text-sm md:text-base">Unable to load verse of the day</p>
-                <p className="text-[10px] sm:text-xs text-blue-200">Please check your connection and try again</p>
+                <p className="text-[10px] sm:text-xs md:text-sm">Unable to load verse of the day</p>
+                <p className="text-[10px] sm:text-xs md:text-sm text-blue-200">Please check your connection and try again</p>
               </div>
             )}
           </div>
 
           {/* Quick Links */}
           <div className="space-y-3 sm:space-y-4">
-            <h3 className="text-ayGold text-base sm:text-lg md:text-xl font-bold">Quick Links</h3>
+            <h3 className="text-ayGold text-[10px] sm:text-xs md:text-sm font-bold">Quick Links</h3>
             <nav className="space-y-2.5 sm:space-y-3">
-              <Link to="/" className="block text-xs sm:text-sm md:text-base font-semibold text-blue-100 hover:text-ayGold transition-colors">Home</Link>
-              <Link to="/library" className="block text-xs sm:text-sm md:text-base font-semibold text-blue-100 hover:text-ayGold transition-colors">Library</Link>
-              <Link to="/events" className="block text-xs sm:text-sm md:text-base font-semibold text-blue-100 hover:text-ayGold transition-colors">Events</Link>
-              <Link to="/clubs" className="block text-xs sm:text-sm md:text-base font-semibold text-blue-100 hover:text-ayGold transition-colors">AY Clubs</Link>
-              <Link to="/news" className="block text-xs sm:text-sm md:text-base font-semibold text-blue-100 hover:text-ayGold transition-colors">News</Link>
-              <Link to="/contact" className="block text-xs sm:text-sm md:text-base font-semibold text-blue-100 hover:text-ayGold transition-colors">Contact Us</Link>
-              <Link to="/about" className="block text-xs sm:text-sm md:text-base font-semibold text-blue-100 hover:text-ayGold transition-colors">About Us</Link>
+              <Link to="/" className="block text-[10px] sm:text-xs md:text-sm font-semibold text-blue-100 hover:text-ayGold transition-colors">Home</Link>
+              <Link to="/library" className="block text-[10px] sm:text-xs md:text-sm font-semibold text-blue-100 hover:text-ayGold transition-colors">Library</Link>
+              <Link to="/events" className="block text-[10px] sm:text-xs md:text-sm font-semibold text-blue-100 hover:text-ayGold transition-colors">Events</Link>
+              <Link to="/clubs" className="block text-[10px] sm:text-xs md:text-sm font-semibold text-blue-100 hover:text-ayGold transition-colors">AY Clubs</Link>
+              <Link to="/news" className="block text-[10px] sm:text-xs md:text-sm font-semibold text-blue-100 hover:text-ayGold transition-colors">News</Link>
+              <Link to="/contact" className="block text-[10px] sm:text-xs md:text-sm font-semibold text-blue-100 hover:text-ayGold transition-colors">Contact Us</Link>
+              <Link to="/about" className="block text-[10px] sm:text-xs md:text-sm font-semibold text-blue-100 hover:text-ayGold transition-colors">About Us</Link>
             </nav>
           </div>
 
           {/* Contact Us */}
           <div className="space-y-3 sm:space-y-4">
-            <h3 className="text-ayGold text-base sm:text-lg md:text-xl font-bold">Contact Us</h3>
-            <div className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm md:text-base text-blue-100">
+            <h3 className="text-ayGold text-[10px] sm:text-xs md:text-sm font-bold">Contact Us</h3>
+            <div className="space-y-2.5 sm:space-y-3 text-[10px] sm:text-xs md:text-sm text-blue-100">
               <p className="font-semibold flex items-center"><MapPinIcon className="w-4 h-4 mr-2" /> KN 15 Ave, Kigali, Rwanda</p>
               <p className="font-semibold flex items-center"><PhoneIcon className="w-4 h-4 mr-2" /> +250 788 842 405</p>
               <p className="font-semibold flex items-center"><EnvelopeIcon className="w-4 h-4 mr-2" /> info@ayrwandaunion.org</p>
@@ -132,8 +132,8 @@ const Footer = () => {
 
           {/* Development Team */}
           <div className="space-y-3 sm:space-y-4">
-            <h3 className="text-ayGold text-base sm:text-lg md:text-xl font-bold">Development Team</h3>
-            <div className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs md:text-sm text-blue-100">
+            <h3 className="text-ayGold text-[10px] sm:text-xs md:text-sm font-bold">Development Team</h3>
+            <div className="space-y-1.5 sm:space-y-2 text-[10px] sm:text-xs md:text-sm text-blue-100">
               <div>
                 <a href="https://uwaberatelesphore.netlify.app/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100 hover:text-ayGold transition-colors">
                   MG Telesphore Uwabera

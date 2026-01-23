@@ -63,7 +63,7 @@ const YouthDevotions = () => {
       return devotion.image
     }
     // Fallback to default images
-    return devotion.image || "/20221227_175934.jpg"
+    return devotion.image || "/20221227_175934.webp"
   }
 
   // Get devotion description

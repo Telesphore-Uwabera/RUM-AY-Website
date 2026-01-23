@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import pathfindersImage from '../assets/Pathfinder-Club.png';
+import pathfindersImage from '../assets/Pathfinder-Club.webp';
 import SEO from '../components/SEO';
 import { 
   HomeIcon, 

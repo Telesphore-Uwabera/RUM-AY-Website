@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import ambassadorsImage from '../assets/Ambassadors.png';
+import ambassadorsImage from '../assets/Ambassadors.webp';
 import SEO from '../components/SEO';
 import { 
   SparklesIcon, 

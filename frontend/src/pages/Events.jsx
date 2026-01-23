@@ -199,7 +199,7 @@ const Events = () => {
         <PageHero 
           title="News & Events"
           subtitle="Stay updated with upcoming events and announcements from the AY movement across Rwanda."
-          backgroundImage="/20221230_123722.jpg"
+          backgroundImage="/20221230_123722.webp"
           icon={CalendarDaysIcon}
           gradient="from-green-900 via-teal-800 to-blue-900"
         />

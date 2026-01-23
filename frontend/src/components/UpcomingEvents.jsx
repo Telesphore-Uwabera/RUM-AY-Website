@@ -102,7 +102,7 @@ const UpcomingEvents = () => {
             >
               <div className="relative">
                 <img
-                  src={event.images?.[0]?.url || event.image || "/20221227_175624.jpg"}
+                  src={event.images?.[0]?.url || event.image || "/20221227_175624.webp"}
                   alt={event.title}
                   className="w-full h-48 object-cover hover:scale-105 transition-transform duration-500"
                 />

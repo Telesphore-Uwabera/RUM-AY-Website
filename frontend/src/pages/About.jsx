@@ -106,7 +106,7 @@ const About = () => {
         <PageHero 
           title="About Adventist Youth"
           subtitle="Empowering young people to grow in Christ, serve their communities, and prepare for eternity."
-          backgroundImage="/20221227_175624.jpg"
+          backgroundImage="/20221227_175624.webp"
           icon={InformationCircleIcon}
           gradient="from-blue-900 via-indigo-800 to-purple-900"
         />
@@ -147,14 +147,14 @@ const About = () => {
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
               <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 mx-auto mb-4 sm:mb-6 transform group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500">
                 <img 
-                  src="/20221227_175624.jpg" 
+                  src="/20221227_175624.webp" 
                   alt="Community Service - Youth Activities" 
                   className="w-full h-full object-cover rounded-full shadow-xl border-2 sm:border-4 border-orange-200 group-hover:border-orange-400 transition-all duration-300"
                   onError={(e) => {
-                    console.error('Failed to load 20221227_175624.jpg:', e.target.src);
+                    console.error('Failed to load 20221227_175624.webp:', e.target.src);
                     e.target.style.display = 'none';
                   }}
-                  onLoad={() => console.log('Successfully loaded 20221227_175624.jpg')}
+                  onLoad={() => console.log('Successfully loaded 20221227_175624.webp')}
                 />
               </div>
               <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-orange-800 mb-3 sm:mb-4 group-hover:text-orange-600 transition-colors duration-300">Community Service</h3>
@@ -166,14 +166,14 @@ const About = () => {
             <div className="text-center group transform hover:scale-105 transition-all duration-300">
               <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 mx-auto mb-4 sm:mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
                 <img 
-                  src="/Pr.jpeg" 
+                  src="/Pr.webp" 
                   alt="Pastor Rukundo Isaie - Leadership Development" 
                   className="w-full h-full object-cover rounded-full shadow-xl border-2 sm:border-4 border-purple-200 group-hover:border-purple-400 transition-all duration-300"
                   onError={(e) => {
-                    console.error('Failed to load Pr.jpeg:', e.target.src);
+                    console.error('Failed to load Pr.webp:', e.target.src);
                     e.target.style.display = 'none';
                   }}
-                  onLoad={() => console.log('Successfully loaded Pr.jpeg')}
+                  onLoad={() => console.log('Successfully loaded Pr.webp')}
                 />
               </div>
               <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-purple-800 mb-3 sm:mb-4 group-hover:text-purple-600 transition-colors duration-300">Leadership Development</h3>

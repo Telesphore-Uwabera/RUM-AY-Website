@@ -88,7 +88,7 @@ const DailyDevotion = () => {
     if (devotion?.images && devotion.images.length > 0) {
       return devotion.images[0].url;
     }
-    return '/20221227_175934.jpg';
+    return '/20221227_175934.webp';
   };
 
   const getDevotionExcerpt = () => {

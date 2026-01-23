@@ -86,7 +86,7 @@ const Contact = () => {
         <PageHero 
           title="Contact Us"
           subtitle="Get in touch with us. We'd love to hear from you and answer any questions you may have."
-          backgroundImage="/DSC_0649.JPG"
+          backgroundImage="/DSC_0649.webp"
           icon={ChatBubbleLeftRightIcon}
           gradient="from-teal-900 via-cyan-800 to-blue-900"
         />

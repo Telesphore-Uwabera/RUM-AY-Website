@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import ayLogo from '../assets/AY-Logo.png'
+import ayLogo from '../assets/AY-Logo.webp'
 
 const Sidebar = () => {
   const [scrolled, setScrolled] = useState(false)

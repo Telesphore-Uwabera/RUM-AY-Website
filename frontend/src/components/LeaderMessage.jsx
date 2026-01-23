@@ -10,14 +10,14 @@ const LeaderMessage = () => {
           <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-4 sm:mb-6">
             {!imageError ? (
               <img 
-                src="/Pr.jpeg" 
+                src="/Pr.webp" 
                 alt="Pastor Rukundo Isaie" 
                 className="w-full h-full object-cover rounded-full shadow-lg border-4 border-purple-200"
                 onError={() => {
-                  console.error('Failed to load Pr.jpeg in LeaderMessage');
+                  console.error('Failed to load Pr.webp in LeaderMessage');
                   setImageError(true);
                 }}
-                onLoad={() => console.log('Successfully loaded Pr.jpeg in LeaderMessage')}
+                onLoad={() => console.log('Successfully loaded Pr.webp in LeaderMessage')}
               />
             ) : (
               <div className="w-full h-full bg-purple-200 rounded-full shadow-lg border-4 border-purple-200 flex items-center justify-center">

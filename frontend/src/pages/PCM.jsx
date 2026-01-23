@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import pcmImage from '../assets/PCM.jpg';
+import pcmImage from '../assets/PCM.webp';
 import SEO from '../components/SEO';
 import {
   BuildingOfficeIcon,
