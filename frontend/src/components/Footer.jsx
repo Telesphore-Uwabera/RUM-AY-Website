@@ -252,21 +252,7 @@ const Footer = () => {
           </Link>
         </div>
         
-        {/* Developer Contact */}
-        <div className="text-center mb-4">
-          <p className="text-[10px] sm:text-xs md:text-sm font-medium text-blue-100 leading-relaxed">
-            Feel free to{' '}
-            <a 
-              href="https://uwaberatelesphore.netlify.app/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="text-yellow-400 hover:text-yellow-300 font-semibold transition-colors underline"
-            >
-              contact developer
-            </a>
-          </p>
-        </div>
-        
+                
         <div className="text-center">
           <p className="text-[10px] sm:text-xs md:text-sm font-medium text-blue-100 leading-relaxed">
             © 2025 Adventist Youth Rwanda Union Mission - Seventh-day Adventist Church. All rights reserved.
